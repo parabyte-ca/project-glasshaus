@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 - Release images are now signed with cosign (keyless, from the release workflow), and the release fails if the signature does not verify.
+- The dependency scan ignores four orjson advisories (PYSEC-2026-4403 to 4406) until a fixed orjson is released; remove the ignores in `ci.yml` then.
 - Every GitHub Action in the workflows is pinned to a full commit SHA, with the version in a comment. `scripts/pin-actions.sh` re-pins after you add one, and Dependabot keeps them current.
 
 ## [0.30.0] - 2026-12-11
