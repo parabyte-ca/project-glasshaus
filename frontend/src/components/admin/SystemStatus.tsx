@@ -50,9 +50,9 @@ export function SystemStatus() {
       title="System status"
       intro={
         <>
-          LANTIX Projects checks the database, Redis, the background worker, live updates, integrations, backups and
-          disk space every five minutes, and tells owners and admins (in the app, and by email when it is set
-          up) when something needs attention. Prometheus can scrape the same numbers from{' '}
+          LANTIX Projects checks the database, Redis, the background worker, live updates, integrations,
+          backups and disk space every five minutes, and tells owners and admins (in the app, and by email
+          when it is set up) when something needs attention. Prometheus can scrape the same numbers from{' '}
           <code>/metrics</code>.
         </>
       }

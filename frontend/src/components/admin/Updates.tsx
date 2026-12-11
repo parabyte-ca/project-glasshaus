@@ -56,8 +56,8 @@ export function Updates() {
       title="Updates"
       intro={
         <>
-          LANTIX Projects checks once a day for a new release and tells owners and admins. Owners can upgrade from
-          here: a helper on the server backs up the database, tries the new release on a copy first, then
+          LANTIX Projects checks once a day for a new release and tells owners and admins. Owners can upgrade
+          from here: a helper on the server backs up the database, tries the new release on a copy first, then
           upgrades, and goes back to this version if anything fails.
         </>
       }
@@ -177,8 +177,8 @@ export function Updates() {
                   <div className="text-sm">
                     <p>
                       To upgrade from here, set up the upgrade helper on the server once (it runs every 15
-                      minutes and only acts when you press Upgrade). In the LANTIX Projects folder on the server,
-                      run:
+                      minutes and only acts when you press Upgrade). In the LANTIX Projects folder on the
+                      server, run:
                     </p>
                     <p className="mt-1">
                       <Copyable value={AGENT} />
