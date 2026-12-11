@@ -1,6 +1,6 @@
 [project]
 name = "glasshaus"
-version = "0.30.0"
+version = "0.30.1"
 description = "LANTIX Projects — self-hosted project management platform (API, worker, MCP server)"
 authors = [
     { name = "Parabyte" }
