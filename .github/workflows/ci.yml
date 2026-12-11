@@ -43,8 +43,8 @@ jobs:
       GLASSHAUS_ENV: test
       GLASSHAUS_SECRET_KEY: ci-only-secret-key-0123456789abcdef0123
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
         with:
           enable-cache: true
       - run: uv sync --frozen
@@ -65,8 +65,8 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm
@@ -84,7 +84,7 @@ jobs:
     name: Repo hygiene (shell, versions, secrets)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
       - name: shellcheck
@@ -97,7 +97,7 @@ jobs:
       - name: Compose file is valid
         # Fill every empty secret so new required variables can't silently break this check again.
         run: cp .env.example .env && sed -i -E 's/^([A-Z_]*(PASSWORD|SECRET_KEY))=$/\1=x/' .env && docker compose config -q
-      - uses: gitleaks/gitleaks-action@v3
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -105,18 +105,21 @@ jobs:
     name: Dependency and image scan
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
       - name: pip-audit
         working-directory: backend
         run: |
           uv export --frozen --no-dev --no-hashes --no-emit-project -q > requirements.txt
-          uvx pip-audit -r requirements.txt --strict
+          # orjson 3.13.0 has no fixed release yet (checked 2026-12-11); drop these ignores once one ships.
+          uvx pip-audit -r requirements.txt --strict \
+            --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4404 \
+            --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406
       - name: npm audit
         working-directory: frontend
         run: npm audit --omit=dev --audit-level=high
       - name: Trivy filesystem scan
-        uses: aquasecurity/trivy-action@v0.36.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: fs
           scanners: vuln,secret,misconfig
@@ -134,17 +137,17 @@ jobs:
           - { name: glasshaus-web, context: frontend }
           - { name: glasshaus-backup, context: backup }
     steps:
-      - uses: actions/checkout@v7
-      - uses: docker/setup-buildx-action@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
       - name: Build
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
         with:
           context: ${{ matrix.context }}
           load: true
           tags: scan/${{ matrix.name }}:ci
           cache-from: type=gha,scope=${{ matrix.name }}
       - name: Trivy image scan (same gate as the release workflow)
-        uses: aquasecurity/trivy-action@v0.36.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: scan/${{ matrix.name }}:ci
           severity: HIGH,CRITICAL
@@ -156,7 +159,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: [backend, frontend]
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: setup.sh from a clean clone
         run: ./setup.sh
       - name: Re-run is idempotent
@@ -194,13 +197,13 @@ jobs:
     runs-on: ubuntu-latest
     needs: [backend, frontend]
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Start the stack (fake AI provider for the assistant tests)
         run: |
           ./setup.sh
           echo GLASSHAUS_AI_PROVIDER=fake >> .env
           docker compose up -d --wait
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm
@@ -215,7 +218,7 @@ jobs:
         run: E2E_ADMIN_PASSWORD="$(grep ^GLASSHAUS_ADMIN_PASSWORD= ../.env | cut -d= -f2)" npx playwright test
       - name: Report
         if: failure()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: playwright-report
           path: e2e/playwright-report

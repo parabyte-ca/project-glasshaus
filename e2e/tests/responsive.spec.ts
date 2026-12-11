@@ -27,7 +27,7 @@ test('phone navigation menu', async ({ page }) => {
   await expect(nav).toBeVisible();
   await expectAccessible(page, 'open menu (phone)');
   await nav.getByRole('link', { name: 'Home', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Projects', level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Projects', level: 1, exact: true })).toBeVisible();
   await expect(nav).toBeHidden();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow, 'header scrolls sideways at 375 px').toBeLessThanOrEqual(1);

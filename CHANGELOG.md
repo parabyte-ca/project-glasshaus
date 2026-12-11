@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.30.1] - 2026-12-11
+
+### Changed
+- Release images are now signed with cosign (keyless, from the release workflow), and the release fails if the signature does not verify.
+- The dependency scan ignores four orjson advisories (PYSEC-2026-4403 to 4406) until a fixed orjson is released; remove the ignores in `ci.yml` then.
+- Every GitHub Action in the workflows is pinned to a full commit SHA, with the version in a comment. `scripts/pin-actions.sh` re-pins after you add one, and Dependabot keeps them current.
+
 ## [0.30.0] - 2026-12-11
 
 ### Changed
@@ -1009,7 +1016,8 @@ Phase 0 — scaffold.
   smoke test, dependency/filesystem/image scanning and multi-arch image publishing on tags.
 - Dark mode, skip link and version display in the web shell.
 
-[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.30.0...HEAD
+[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.30.1...HEAD
+[0.30.1]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.30.0...v0.30.1
 [0.30.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.29.1...v0.30.0
 [0.29.1]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.29.0...v0.29.1
 [0.29.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.28.1...v0.29.0

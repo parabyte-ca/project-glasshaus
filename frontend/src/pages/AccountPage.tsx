@@ -118,9 +118,9 @@ export function AccountPage() {
           Your data
         </h2>
         <p className="text-sm text-slate-600 dark:text-slate-400">
-          Download everything LANTIX Projects holds about you: your profile, work assigned to or created by you,
-          comments, time, sign-ins, notifications and the activity you caused. To have your account erased,
-          ask an organization admin. See{' '}
+          Download everything LANTIX Projects holds about you: your profile, work assigned to or created by
+          you, comments, time, sign-ins, notifications and the activity you caused. To have your account
+          erased, ask an organization admin. See{' '}
           <TextLink to="/about" className="underline">
             About and privacy
           </TextLink>

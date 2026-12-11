@@ -36,7 +36,8 @@ export function Backups() {
           role="note"
           className="max-w-3xl rounded border border-slate-300 p-3 text-sm dark:border-slate-600"
         >
-          The backup folder is not visible to LANTIX Projects on this server, so backup health cannot be shown.
+          The backup folder is not visible to LANTIX Projects on this server, so backup health cannot be
+          shown.
         </p>
       )}
       {s?.available && (

@@ -200,8 +200,8 @@ export function TeamPage() {
       {team.error && <LoadError error={team.error} what="your team" onRetry={() => void team.refetch()} />}
       {team.data && team.data.people.length === 0 && (
         <p className="text-slate-600 dark:text-slate-400">
-          Nobody reports to you yet. LANTIX Projects learns who reports to whom from your organization’s directory;
-          if this looks wrong, ask your administrator.
+          Nobody reports to you yet. LANTIX Projects learns who reports to whom from your organization’s
+          directory; if this looks wrong, ask your administrator.
         </p>
       )}
       {team.data && team.data.people.length > 0 && (
