@@ -28,7 +28,7 @@ project admins plus workspace admins. Deactivated people are skipped.
 
 ## What a digest contains
 
-Always (computed by Glasshaus, no AI needed):
+Always (computed by LANTIX Projects, no AI needed):
 
 - health, percent complete, open and overdue counts;
 - **Overdue** tasks with how many days late, **Due today**, **Due soon** (next 3 days; 7 for the weekly
@@ -58,7 +58,7 @@ Digests page. Turn this off with **Suggest follow-ups, new dates and owners** in
 
 | Suggestion | Made by the rules (no AI needed) | With AI write-ups allowed |
 | --- | --- | --- |
-| **Follow-up comment** | On overdue work ("this was due Oct 6. What's a realistic new date…?") and in-progress work with no update for the stale threshold, addressed to the owner | A more specific, friendly note; the owner is always mentioned by Glasshaus, never by the model |
+| **Follow-up comment** | On overdue work ("this was due Oct 6. What's a realistic new date…?") and in-progress work with no update for the stale threshold, addressed to the owner | A more specific, friendly note; the owner is always mentioned by LANTIX Projects, never by the model |
 | **New due date** | Work 7+ days overdue that has not started: one week from today | A realistic date for clearly slipping work (must be in the next year and after the start date) |
 | **New owner** | Unassigned work due within a week (or overdue): the project editor with the fewest open tasks | The person it judges best placed, from the project's editors and admins |
 | **New task** | From **Turn meeting notes or an email into tasks**: lines starting with `- [ ]`, `TODO:`, `Action:` or `AI:` | Real action items from free-form notes, with priority and, when the notes say so, a date and owner |

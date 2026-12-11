@@ -10,7 +10,7 @@ admins), or type "import" in the command palette.
    automatically.
 2. **File:** pick the `.csv` or `.xlsx` file. For Excel files with several sheets, pick the sheet. The
    first row must be the column names. At most 5,000 rows per file.
-3. **Columns:** each column shows an example value and what it will be imported as. Glasshaus guesses
+3. **Columns:** each column shows an example value and what it will be imported as. LANTIX Projects guesses
    from the column names; change any choice, or pick *Don't import*.
 
    | Import as | Notes |
@@ -29,7 +29,7 @@ admins), or type "import" in the command palette.
    | Custom fields | The project's custom fields; select options are matched by their label. |
 
 4. **Dates:** when a file writes dates like `03/04/2026`, choose whether that is day/month or
-   month/day (Glasshaus picks it when a date such as `15/10/2026` makes it clear).
+   month/day (LANTIX Projects picks it when a date such as `15/10/2026` makes it clear).
 5. **Statuses and priorities:** each different value in the file is listed with the status or priority
    it will become. Values like *Closed* or *Major* are matched automatically.
 6. **Check** runs the whole import without changing anything and shows what would happen: how many tasks
@@ -38,13 +38,13 @@ admins), or type "import" in the command palette.
 
 ## Importing again
 
-With an **ID** column, Glasshaus remembers which task each item became (per project and per *Exported
+With an **ID** column, LANTIX Projects remembers which task each item became (per project and per *Exported
 from* choice). Importing the same or a newer file again:
 
 - updates the tasks whose rows changed, and adds new rows as new tasks;
-- changes only the fields the file has columns for, so edits made in Glasshaus to other fields stay;
+- changes only the fields the file has columns for, so edits made in LANTIX Projects to other fields stay;
 - adds each comment once;
-- skips items whose task was deleted in Glasshaus.
+- skips items whose task was deleted in LANTIX Projects.
 
 This lets a team keep working in the old tool for a while and import again before switching over.
 Without an ID column, every import adds the tasks again.

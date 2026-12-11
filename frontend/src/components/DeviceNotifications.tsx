@@ -7,13 +7,13 @@ import { toast } from '../lib/toast';
 import { Button, ErrorText, GhostButton } from './ui';
 
 const TEXT: Record<PushState, string> = {
-  unsupported: 'This browser cannot show Glasshaus notifications.',
+  unsupported: 'This browser cannot show LANTIX Projects notifications.',
   'needs-install':
-    'On iPhone and iPad, first add Glasshaus to your Home Screen (Share → Add to Home Screen), then open it from there and turn notifications on.',
+    'On iPhone and iPad, first add LANTIX Projects to your Home Screen (Share → Add to Home Screen), then open it from there and turn notifications on.',
   blocked:
     'Notifications are blocked for this site. Allow them in your browser or phone settings, then try again.',
   off: 'Get a notification on this device when someone mentions you, assigns you a task, or a report alert goes off.',
-  on: 'This device gets your Glasshaus notifications.',
+  on: 'This device gets your LANTIX Projects notifications.',
 };
 
 /** Turn phone or desktop notifications on or off for this device. */

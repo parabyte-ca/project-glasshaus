@@ -3,7 +3,7 @@
 # use this file when your environment requires a custom connector (e.g. API-key access over a gateway).
 swagger: '2.0'
 info:
-  title: Project Glasshaus
+  title: LANTIX Projects
   description: >-
     Project management: search, create and update tasks and projects, link dependencies, log time,
     run reports and automations, and pull status-summary data.
@@ -17,8 +17,8 @@ produces: []
 paths:
   /mcp:
     post:
-      summary: Project Glasshaus MCP server
-      description: Glasshaus tools, resources and prompts over MCP Streamable HTTP.
+      summary: LANTIX Projects MCP server
+      description: LANTIX Projects tools, resources and prompts over MCP Streamable HTTP.
       x-ms-agentic-protocol: mcp-streamable-1.0
       operationId: InvokeMCP
       responses:

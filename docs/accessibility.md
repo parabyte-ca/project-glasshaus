@@ -1,6 +1,6 @@
 # Accessibility
 
-Glasshaus targets **WCAG 2.1 level AA**.
+LANTIX Projects targets **WCAG 2.1 level AA**.
 
 ## How it is checked
 

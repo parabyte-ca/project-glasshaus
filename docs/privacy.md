@@ -1,7 +1,7 @@
 # Privacy and compliance
 
-Glasshaus is self-hosted: the organization that runs it is the controller of the personal data in it and
-decides what is turned on. This page lists what Glasshaus stores, where data can go, how long it is kept,
+LANTIX Projects is self-hosted: the organization that runs it is the controller of the personal data in it and
+decides what is turned on. This page lists what LANTIX Projects stores, where data can go, how long it is kept,
 and the tools for people's rights (access, erasure) and for audits. People can read a short version in
 the app under **About, privacy and source code** (footer).
 
@@ -86,7 +86,7 @@ be restored without it.
 
 ## Source code and licences
 
-Glasshaus is licensed under the AGPL-3.0. People using a server can find its source from the footer
+LANTIX Projects is licensed under the AGPL-3.0. People using a server can find its source from the footer
 (**About, privacy and source code**), `GET /api/v1/version` (`source`) and the MCP `server_info` tool. If
 you run a modified version, set `GLASSHAUS_SOURCE_URL` to where your changes are published. The same page
 lists the third-party packages in the server (`GET /api/v1/licenses`, signed in) and the web app (`/licenses.json`)

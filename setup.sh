@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Project Glasshaus first-run installer. Idempotent: safe to re-run at any time.
+# LANTIX Projects first-run installer. Idempotent: safe to re-run at any time.
 #   ./setup.sh [--demo] [--pull] [--no-start]
 set -euo pipefail
 # shellcheck source=scripts/lib.sh
@@ -65,7 +65,7 @@ if [[ "$DEMO" == 1 ]]; then
   info "Generating demo data"; compose run --rm --no-deps migrate glasshaus seed --demo
 fi
 
-ok "Project Glasshaus $(get_env GLASSHAUS_VERSION) is running"
+ok "LANTIX Projects $(get_env GLASSHAUS_VERSION) is running"
 public="$(get_env GLASSHAUS_PUBLIC_URL)"
 cat <<MSG
   Web UI : ${public:-http://localhost:$(get_env GLASSHAUS_WEB_PORT)}

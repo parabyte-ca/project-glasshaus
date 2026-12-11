@@ -62,7 +62,7 @@ async def test_daily_check_notifies_admins_once(
     assert await updates.daily_check() == 1
     await updates.daily_check()  # the same release again: no second notification
     notes = (await client.get("/api/v1/notifications", headers=world.headers)).json()["items"]
-    mine = [n for n in notes if n["title"] == "Glasshaus 99.0.0 is available"]
+    mine = [n for n in notes if n["title"] == "LANTIX Projects 99.0.0 is available"]
     assert len(mine) == 1 and mine[0]["link"] == "/admin?tab=updates"
     member_notes = (await client.get("/api/v1/notifications", headers=auth(await token_for(member)))).json()
     assert not [n for n in member_notes["items"] if "is available" in n["title"]]

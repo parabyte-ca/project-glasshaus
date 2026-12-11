@@ -1,6 +1,6 @@
 # Health and monitoring
 
-Glasshaus watches itself. Every five minutes the worker checks everything it depends on, and you can see
+LANTIX Projects watches itself. Every five minutes the worker checks everything it depends on, and you can see
 the result three ways: **Admin → System status**, alerts to owners and admins, and Prometheus gauges on
 `/metrics`. Like backups and upgrades, this is server-wide, so the page and alerts are only offered when
 the server hosts a single organization.
@@ -69,17 +69,17 @@ Example alert rules:
 groups:
   - name: glasshaus
     rules:
-      - alert: GlasshausDown
+      - alert: LANTIX ProjectsDown
         expr: up{job="glasshaus"} == 0
         for: 5m
-      - alert: GlasshausCheckFailing
+      - alert: LANTIX ProjectsCheckFailing
         expr: glasshaus_check_state >= 3
         for: 10m
-        annotations: { summary: "Glasshaus {{ $labels.check }} has a problem" }
-      - alert: GlasshausStatusStale
+        annotations: { summary: "LANTIX Projects {{ $labels.check }} has a problem" }
+      - alert: LANTIX ProjectsStatusStale
         expr: glasshaus_status_age_seconds > 900
-        annotations: { summary: "The Glasshaus worker has stopped checking" }
-      - alert: GlasshausSlowRequests
+        annotations: { summary: "The LANTIX Projects worker has stopped checking" }
+      - alert: LANTIX ProjectsSlowRequests
         expr: histogram_quantile(0.95, sum by (le) (rate(glasshaus_http_request_duration_seconds_bucket[5m]))) > 1
         for: 15m
 ```

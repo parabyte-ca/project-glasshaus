@@ -3,7 +3,7 @@
     {
       "type": "promptString",
       "id": "glasshaus-token",
-      "description": "Glasshaus API token (Account > API tokens)",
+      "description": "LANTIX Projects API token (Account > API tokens)",
       "password": true
     }
   ],

@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.30.0] - 2026-12-11
+
+### Changed
+- **Project Glasshaus is now LANTIX Projects.** The name changes everywhere people see it: the sign-in page,
+  header, browser tab, installed-app name, emails, notifications, Slack and Teams messages, the API and MCP
+  server titles, the docs and the README. Nothing needs to change on your server: settings (`GLASSHAUS_*`),
+  the `glasshaus` and `glasshaus-mcp` commands, image names, the database, API paths and webhook headers
+  (`X-Glasshaus-*`) keep their names for now, and a later release will rename them with the old names still
+  accepted. Earlier entries in this file keep the name they were written under.
+
 ## [0.29.1] - 2026-10-12
 
 ### Added
@@ -999,7 +1009,8 @@ Phase 0 — scaffold.
   smoke test, dependency/filesystem/image scanning and multi-arch image publishing on tags.
 - Dark mode, skip link and version display in the web shell.
 
-[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.29.1...HEAD
+[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.30.0...HEAD
+[0.30.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.29.1...v0.30.0
 [0.29.1]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.29.0...v0.29.1
 [0.29.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.28.1...v0.29.0
 [0.28.1]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.28.0...v0.28.1

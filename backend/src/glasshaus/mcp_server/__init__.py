@@ -1,1 +1,1 @@
-"""MCP server exposing the Glasshaus service layer (tools, resources, prompts)."""
+"""MCP server exposing the LANTIX Projects service layer (tools, resources, prompts)."""

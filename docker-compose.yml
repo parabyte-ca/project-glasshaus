@@ -1,4 +1,4 @@
-# Project Glasshaus — production-style stack. Configure via .env (run ./setup.sh to create it).
+# LANTIX Projects — production-style stack. Configure via .env (run ./setup.sh to create it).
 name: glasshaus
 
 x-backend: &backend

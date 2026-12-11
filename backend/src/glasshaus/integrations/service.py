@@ -146,7 +146,7 @@ class IntegrationRead(Schema):
 
 
 class IntegrationCreated(IntegrationRead):
-    signing_secret: str | None = Field(description="Shown once when Glasshaus generated it.")
+    signing_secret: str | None = Field(description="Shown once when LANTIX Projects generated it.")
 
 
 class DeliveryRead(Schema):
@@ -722,10 +722,10 @@ async def calendar_ics(session: AsyncSession, raw: str) -> str:
     lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//Project Glasshaus//Tasks//EN",
+        "PRODID:-//LANTIX Projects//Tasks//EN",
         "CALSCALE:GREGORIAN",
         "METHOD:PUBLISH",
-        f"X-WR-CALNAME:{_ics_escape(f'Glasshaus: {user.name}')}",
+        f"X-WR-CALNAME:{_ics_escape(f'LANTIX Projects: {user.name}')}",
         "REFRESH-INTERVAL;VALUE=DURATION:PT1H",
         "X-PUBLISHED-TTL:PT1H",
     ]

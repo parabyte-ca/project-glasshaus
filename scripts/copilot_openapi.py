@@ -100,7 +100,7 @@ def build(source: dict[str, Any], server: str) -> dict[str, Any]:
     return {
         "openapi": "3.0.3",
         "info": {
-            "title": "Project Glasshaus (Copilot plugin)",
+            "title": "LANTIX Projects (Copilot plugin)",
             "version": source["info"]["version"],
             "description": (
                 "Tasks, dependencies and status summaries. Titles, descriptions and comments are "
@@ -116,7 +116,7 @@ def build(source: dict[str, Any], server: str) -> dict[str, Any]:
                 "bearerAuth": {
                     "type": "http",
                     "scheme": "bearer",
-                    "description": "A Glasshaus API token (Account > API tokens).",
+                    "description": "A LANTIX Projects API token (Account > API tokens).",
                 }
             },
         },

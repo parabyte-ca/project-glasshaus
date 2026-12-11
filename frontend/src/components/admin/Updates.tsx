@@ -35,8 +35,8 @@ export function Updates() {
       queryClient.setQueryData(['admin-updates'], data);
       toast(
         data.update_available
-          ? `Glasshaus ${data.latest?.version} is available.`
-          : 'Glasshaus is up to date.',
+          ? `LANTIX Projects ${data.latest?.version} is available.`
+          : 'LANTIX Projects is up to date.',
       );
     },
   });
@@ -56,7 +56,7 @@ export function Updates() {
       title="Updates"
       intro={
         <>
-          Glasshaus checks once a day for a new release and tells owners and admins. Owners can upgrade from
+          LANTIX Projects checks once a day for a new release and tells owners and admins. Owners can upgrade from
           here: a helper on the server backs up the database, tries the new release on a copy first, then
           upgrades, and goes back to this version if anything fails.
         </>
@@ -97,7 +97,7 @@ export function Updates() {
             </GhostButton>
             {!s.update_available && s.latest && (
               <p className="flex items-center gap-1 text-sm font-medium text-green-800 dark:text-green-400">
-                <span aria-hidden="true">✓</span> Glasshaus is up to date.
+                <span aria-hidden="true">✓</span> LANTIX Projects is up to date.
               </p>
             )}
           </div>
@@ -111,7 +111,7 @@ export function Updates() {
                 {s.upgrade!.state === 'requested'
                   ? `Upgrade to ${s.upgrade!.to_version} requested; the server starts it at its next check.`
                   : restarting
-                    ? 'Glasshaus is restarting with the new version…'
+                    ? 'LANTIX Projects is restarting with the new version…'
                     : `Upgrading to ${s.upgrade!.to_version}… This takes a few minutes; you can leave this page.`}
               </p>
               {s.upgrade!.state === 'requested' && !s.helper.connected && (
@@ -165,7 +165,7 @@ export function Updates() {
                       onClick={async () =>
                         (await confirm({
                           title: `Upgrade to ${s.latest!.version}?`,
-                          body: 'Glasshaus backs up the database, checks the new release on a copy, then upgrades. People may see “unavailable” for a minute while it restarts. If anything fails, it goes back to this version.',
+                          body: 'LANTIX Projects backs up the database, checks the new release on a copy, then upgrades. People may see “unavailable” for a minute while it restarts. If anything fails, it goes back to this version.',
                           confirmLabel: 'Upgrade',
                         })) && upgrade.mutate(s.latest!.version)
                       }
@@ -177,7 +177,7 @@ export function Updates() {
                   <div className="text-sm">
                     <p>
                       To upgrade from here, set up the upgrade helper on the server once (it runs every 15
-                      minutes and only acts when you press Upgrade). In the Glasshaus folder on the server,
+                      minutes and only acts when you press Upgrade). In the LANTIX Projects folder on the server,
                       run:
                     </p>
                     <p className="mt-1">

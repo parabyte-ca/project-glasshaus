@@ -232,7 +232,7 @@ describe('chart scale', () => {
 
 describe('plainStatus', () => {
   it('says what happened in plain words, not status codes', () => {
-    expect(plainStatus(0)).toMatch(/Can't reach Glasshaus/);
+    expect(plainStatus(0)).toMatch(/Can't reach LANTIX Projects/);
     expect(plainStatus(429)).toMatch(/Too many requests/);
     for (const code of [502, 503, 504]) expect(plainStatus(code)).toMatch(/unavailable right now/);
     expect(plainStatus(500)).toMatch(/went wrong on the server/);

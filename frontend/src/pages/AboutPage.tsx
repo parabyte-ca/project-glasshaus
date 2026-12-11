@@ -51,7 +51,7 @@ export function AboutPage() {
       <h1 className="text-2xl font-bold">About and privacy</h1>
       <section aria-labelledby="about-h" className="flex flex-col gap-2">
         <h2 id="about-h" className="text-lg font-semibold">
-          Project Glasshaus
+          LANTIX Projects
         </h2>
         {version.data && (
           <p>
@@ -79,7 +79,7 @@ export function AboutPage() {
         </h2>
         <p>
           Your organization runs this server and decides how it is used; ask its admins about its privacy
-          policy. Glasshaus itself keeps:
+          policy. LANTIX Projects itself keeps:
         </p>
         <ul className="list-disc pl-5">
           <li>
@@ -113,7 +113,7 @@ export function AboutPage() {
           Third-party software
         </h2>
         <p className="text-sm">
-          Glasshaus is built on open-source software. Each package keeps its own licence.
+          LANTIX Projects is built on open-source software. Each package keeps its own licence.
         </p>
         <Packages title="Server" packages={server.data} />
         <Packages title="Web app" packages={web.data} />

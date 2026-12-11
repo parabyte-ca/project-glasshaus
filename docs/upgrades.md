@@ -25,7 +25,7 @@ See [Upgrading](../README.md#upgrading).
 The app runs in containers and can't run `update.sh` itself. A small helper on the server does it for
 you:
 
-1. Set it up once, in the Glasshaus folder on the server:
+1. Set it up once, in the LANTIX Projects folder on the server:
 
    ```bash
    sudo ./scripts/upgrade-agent.sh --install
@@ -40,7 +40,7 @@ you:
 2. **Admin → Updates** shows "helper connected" after its first check-in (the install runs one straight away).
 3. When a new release is out, an owner presses **Upgrade to x.y.z** and confirms. At its next check (up to 15 minutes) the
    helper runs `update.sh` (backup, check on a copy, upgrade, health check, roll back on failure). The page
-   shows progress and the log; Glasshaus is unavailable for about a minute while it restarts. Reload the
+   shows progress and the log; LANTIX Projects is unavailable for about a minute while it restarts. Reload the
    page when it says the upgrade is done.
 
 ### How it is kept safe

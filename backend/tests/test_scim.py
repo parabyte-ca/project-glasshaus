@@ -172,7 +172,7 @@ async def test_scim_cannot_take_over_privileged_or_local_accounts(client: AsyncC
         }
         assert (await client.put(f"/scim/v2/Users/{target.id}", json=same, headers=h)).status_code == 200
 
-    # Accounts created in Glasshaus: SCIM may adopt them (externalId) before changing the email.
+    # Accounts created in LANTIX Projects: SCIM may adopt them (externalId) before changing the email.
     r = await client.patch(f"/scim/v2/Users/{local.id}", json=op("userName", "new@example.com"), headers=h)
     assert r.status_code == 400 and "externalId" in r.json()["detail"]
     assert (
@@ -185,7 +185,7 @@ async def test_scim_cannot_take_over_privileged_or_local_accounts(client: AsyncC
     r = await client.patch(f"/scim/v2/Users/{local.id}", json=op("userName", "new@example.com"), headers=h)
     assert r.status_code == 200 and r.json()["userName"] == "new@example.com"
 
-    # An account an admin deactivated in Glasshaus is not reactivated by SCIM.
+    # An account an admin deactivated in LANTIX Projects is not reactivated by SCIM.
     other = await make_user(world.tenant)
     r = await client.patch(f"/api/v1/users/{other.id}", json={"is_active": False}, headers=world.headers)
     assert r.status_code == 200

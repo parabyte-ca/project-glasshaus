@@ -158,7 +158,7 @@ def build_mail(
     lines += [
         "",
         *([more] if more else []),
-        f"Open in Glasshaus: {link}",
+        f"Open in LANTIX Projects: {link}",
         "",
         "You get this because you asked for it on the report. Change or stop it there.",
     ]
@@ -195,7 +195,7 @@ def build_mail(
         + (f'<p style="margin:0 0 12px;color:#525252">{e(period)}</p>' if period else "")
         + table
         + (f'<p style="color:#525252">{e(more)}</p>' if more else "")
-        + f'<p><a href="{e(link)}" style="color:#1c75bc">Open in Glasshaus</a></p>'
+        + f'<p><a href="{e(link)}" style="color:#1c75bc">Open in LANTIX Projects</a></p>'
         + '<p style="font-size:12px;color:#525252">You get this because you asked for it on the report. '
         "Change or stop it there.</p></div>"
     )

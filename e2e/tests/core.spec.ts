@@ -95,7 +95,7 @@ test('command palette and keyboard shortcuts', async ({ page }) => {
 test('installable: manifest and offline shell', async ({ page }) => {
   await page.goto('/');
   const manifest = await (await page.request.get('/manifest.webmanifest')).json();
-  expect(manifest).toMatchObject({ name: 'Project Glasshaus', display: 'standalone', start_url: '/' });
+  expect(manifest).toMatchObject({ name: 'LANTIX Projects', display: 'standalone', start_url: '/' });
   const scope = await page.evaluate(async () => (await navigator.serviceWorker.ready).scope);
   expect(scope).toMatch(/\/$/);
   // The worker never caches API responses.

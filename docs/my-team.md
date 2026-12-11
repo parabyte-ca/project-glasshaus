@@ -31,7 +31,7 @@ Guests (contractors, partners) who manage someone always get the first setting. 
 
 ## Where managers come from
 
-Reporting lines are not edited in Glasshaus; they come from your identity provider.
+Reporting lines are not edited in LANTIX Projects; they come from your identity provider.
 
 1. **SCIM** (recommended). Microsoft Entra ID's default SCIM mapping already sends each person's manager,
    job title and department (the SCIM enterprise extension). Turn on provisioning as in
@@ -43,7 +43,7 @@ Reporting lines are not edited in Glasshaus; they come from your identity provid
    2. **API permissions → Add → Microsoft Graph → Application permissions → `User.Read.All`**, then
       **Grant admin consent**.
    3. **Certificates & secrets → New client secret**; copy the value.
-   4. In Glasshaus, **Admin → Provisioning → Managers from Microsoft Entra ID**: enter the directory
+   4. In LANTIX Projects, **Admin → Provisioning → Managers from Microsoft Entra ID**: enter the directory
       (tenant) ID or primary domain, the application (client) ID and the secret, then **Save**,
       **Sync now**, and tick **Sync every night**.
 

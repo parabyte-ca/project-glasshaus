@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Example agent: drive Project Glasshaus through its MCP server only.
+"""Example agent: drive LANTIX Projects through its MCP server only.
 
 Creates two tasks, makes the second wait for the first, completes the first, and prints the
 status-summary facts an LLM would turn into a weekly update. Every call is audited as you.
@@ -55,7 +55,7 @@ def main() -> None:
     args = parser.parse_args()
     token = os.getenv("GLASSHAUS_TOKEN")
     if not token:
-        raise SystemExit("set GLASSHAUS_TOKEN to a Glasshaus API token")
+        raise SystemExit("set GLASSHAUS_TOKEN to a LANTIX Projects API token")
     print(json.dumps(asyncio.run(run(args.url, token, args.project)), indent=2, default=str))
 
 

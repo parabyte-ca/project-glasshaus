@@ -8,7 +8,7 @@ from glasshaus.tasks.models import Priority
 
 MAX_ROWS = 5000
 
-# Glasshaus fields a column can be mapped to; custom fields are "cf:<field id>".
+# LANTIX Projects fields a column can be mapped to; custom fields are "cf:<field id>".
 ImportField = Literal[
     "external_id",
     "title",
@@ -27,7 +27,7 @@ ImportField = Literal[
 
 
 class ImportRow(Schema):
-    """One spreadsheet row, already mapped to Glasshaus fields. Values are the cells' text."""
+    """One spreadsheet row, already mapped to LANTIX Projects fields. Values are the cells' text."""
 
     row: int = Field(ge=1, description="Row number in the file, used in messages.")
     external_id: str | None = Field(None, max_length=200, description="The source's own id for this item.")

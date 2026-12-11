@@ -379,7 +379,7 @@ async def update_user(ctx: ServiceContext, user_id: uuid.UUID, data: UserUpdate)
     if user is None:
         raise NotFound("user not found")
     if is_assistant(user):
-        raise InvalidInput("the project assistant account is managed by Glasshaus")
+        raise InvalidInput("the project assistant account is managed by LANTIX Projects")
     if user.erased_at is not None:
         raise InvalidInput("this person was erased; add them again as a new person if they return")
     changes = data.model_dump(exclude_unset=True)

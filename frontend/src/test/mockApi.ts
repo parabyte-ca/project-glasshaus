@@ -115,7 +115,7 @@ export const baseRoutes: Route[] = [
     method: 'GET',
     path: '/api/v1/version',
     body: {
-      name: 'Project Glasshaus',
+      name: 'LANTIX Projects',
       version: '9.9.9',
       build: 'abc',
       license: 'AGPL-3.0-only',

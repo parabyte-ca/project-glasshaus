@@ -1,10 +1,12 @@
-# Project Glasshaus
+# LANTIX Projects
+
+> Formerly Project Glasshaus. Commands, settings, image names and API paths still use `glasshaus` for now (see [Upgrading](#upgrading)).
 
 Self-hosted, web-based project management with first-class AI and MCP extensibility.
 Every capability is delivered through one service layer and exposed identically via REST (OpenAPI 3.1),
 webhooks and an MCP server.
 
-> **Status:** v0.29.1. See [CHANGELOG.md](CHANGELOG.md) for what each release added and the [roadmap](#roadmap) for what is next.
+> **Status:** v0.30.0. See [CHANGELOG.md](CHANGELOG.md) for what each release added and the [roadmap](#roadmap) for what is next.
 
 ## Contents
 
@@ -323,7 +325,7 @@ command palette. Everything is remembered per account. See [docs/onboarding.md](
 ## Importing tasks
 
 **Import** on a project brings in tasks from a CSV or Excel (.xlsx) file, including exports from
-**Nimble** and other tools. Pick what each column becomes (Glasshaus guesses from the names), match
+**Nimble** and other tools. Pick what each column becomes (LANTIX Projects guesses from the names), match
 statuses and priorities, **Check**, then import. Owners are matched by email; people who can't be matched
 are listed. With an ID column, importing the file again updates the same tasks instead of duplicating
 them. Imported tasks don't notify anyone. See [docs/import.md](docs/import.md).
@@ -397,7 +399,7 @@ On a slow host, give the copy longer to start with `GLASSHAUS_PREFLIGHT_TIMEOUT=
 The upgrade then applies migrations, restarts and health-checks the stack; if any step fails it restores
 the pre-update backup and restarts the previous version automatically.
 
-**From the app.** Glasshaus checks once a day for a new release; owners and admins get a notification,
+**From the app.** LANTIX Projects checks once a day for a new release; owners and admins get a notification,
 and **Admin → Updates** shows the release notes. Owners can upgrade from there once the upgrade helper is
 set up on the server (once):
 
@@ -478,10 +480,10 @@ ago is still untagged.
 | 25 | 0.28.0 | Code review of everything since 0.21 (security, correctness, speed) and fixes; teal headings and card surfaces | ✅ |
 | 26 | 0.29.0 | Teams through the Microsoft 365 Copilot agent: expanded for team members (timers, time logging, standup prep), project managers (critical path, workload/capacity balancing, action items), and executives (portfolio health, OKRs, burn rates); tuned instructions, starter prompts, and guide in [docs/integrations/teams-agent-guide.md](docs/integrations/teams-agent-guide.md) | ✅ || ✅ |
 | 27 | later | Nimble REST API connector: import straight from Nimble, no export (waiting on Nimble's API reference) | ⏳ |
-| 28 | later | Smartsheet alongside Glasshaus: an import preset for Smartsheet exports, a short "using Glasshaus alongside Smartsheet" guide, then a REST API connector (waiting for a sample sheet export; the team is moving from Nimble to Smartsheet) | ⏳ |
+| 28 | later | Smartsheet alongside LANTIX Projects: an import preset for Smartsheet exports, a short "using LANTIX Projects alongside Smartsheet" guide, then a REST API connector (waiting for a sample sheet export; the team is moving from Nimble to Smartsheet) | ⏳ |
 | 29 | later | Teams bot with interactive Adaptive Cards: click-to-start / stop timer buttons, quick time-logging inputs, and interactive timesheet approval widgets for channel digests and 1:1 chats | ⏳ |
-| 30 | later | Personal appearance: each person picks colours for individual elements (headings, tiles, and so on) from a set of choices that fit the Glasshaus brand and keep text readable, in light and dark | ⏳ |
-| 31 | later | Plan to project: upload a project plan as Word, Excel or plain text and have it turned into a Glasshaus project. Glasshaus reads the plan, matches what it finds (tasks and subtasks, owners, dates and durations, dependencies, milestones, estimates, status, priorities) to the fields Glasshaus uses, shows what it understood for review, then asks you for whatever is missing or unclear (a start date, an owner, a duration) before anything is created | ⏳ |
+| 30 | later | Personal appearance: each person picks colours for individual elements (headings, tiles, and so on) from a set of choices that fit the LANTIX Projects brand and keep text readable, in light and dark | ⏳ |
+| 31 | later | Plan to project: upload a project plan as Word, Excel or plain text and have it turned into a LANTIX Projects project. LANTIX Projects reads the plan, matches what it finds (tasks and subtasks, owners, dates and durations, dependencies, milestones, estimates, status, priorities) to the fields LANTIX Projects uses, shows what it understood for review, then asks you for whatever is missing or unclear (a start date, an owner, a duration) before anything is created | ⏳ |
 | 32 | later | Hourly time tracking with ADP: first follow up with HR on what they need to see for hourly employees (clock in and out, breaks, overtime, approvals, pay periods) and how it should reach ADP (API, scheduled export or file import), then add a time view that complements ADP and sends approved hours to it, without replacing it as the payroll system of record | ⏳ |
 | 33 | later | Rename after creating: dashboards, saved reports, views, portfolios and similar items can be renamed from the screen where they are shown (the API already accepts a new name; only workspaces have a rename control today) | ⏳ |
 | 34 | later | Project types and lines of business: every project gets a Type that team members see (for example In-House Technical Training, Internal IT Work, R&D for developers only, Management for managers only), and each Type rolls up to a Line of business used only in reports and dashboards. Admins and owners add and change the lists and their "when to use it, with examples" guidance. Design draft in [docs/project-types-and-lob.md](docs/project-types-and-lob.md) | ⏳ |

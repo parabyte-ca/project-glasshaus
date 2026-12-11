@@ -1,6 +1,6 @@
 """Import tasks from a spreadsheet (CSV or Excel, including exports from other tools such as Nimble).
 
-The browser reads the file and sends rows already mapped to Glasshaus fields; this module checks them
+The browser reads the file and sends rows already mapped to LANTIX Projects fields; this module checks them
 and writes them in one transaction. Rows with an id from the source tool are remembered
 (``ImportLink``), so importing the same file again updates those tasks instead of duplicating them.
 
@@ -171,7 +171,7 @@ class _People:
             return False, None
         user = self.by_email.get(text.lower()) if "@" in text else self.by_name.get(text.lower())
         if user is None:
-            self._miss(text, "not found in Glasshaus")
+            self._miss(text, "not found in LANTIX Projects")
             return True, None
         if user.id not in self.access:
             probe = ServiceContext(
@@ -311,7 +311,7 @@ async def import_rows(ctx: ServiceContext, project_id: uuid.UUID, data: ImportRe
             if ext:
                 seen_ids.add(ext)
             if task is not None and task.deleted_at is not None:
-                raise RowError("skipped: this task was deleted in Glasshaus")
+                raise RowError("skipped: this task was deleted in LANTIX Projects")
             title = " ".join(_norm(row.title).split())
             if not title:
                 raise RowError("no title")
