@@ -14,7 +14,7 @@ export async function signIn(page: Page, email: string, password: string) {
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page.getByRole('heading', { name: 'Projects', level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Projects', level: 1, exact: true })).toBeVisible();
 }
 
 /** REST calls as the signed-in browser user (session cookie + CSRF header). */
