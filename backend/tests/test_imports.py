@@ -66,7 +66,7 @@ async def test_import_creates_matches_people_and_updates_in_place(client: AsyncC
     assert (result["created"], result["updated"], result["unchanged"], result["skipped"]) == (3, 0, 0, 1)
     assert result["problems"] == [{"row": 5, "message": "no title"}]
     assert {(p["value"], p["reason"]) for p in result["unmatched_people"]} == {
-        ("nobody@example.com", "not found in Glasshaus"),
+        ("nobody@example.com", "not found in LANTIX Projects"),
         ("outsider@example.com", "can't open this project"),
     }
     tasks = await _tasks(client, world)

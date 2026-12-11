@@ -23,7 +23,7 @@ from glasshaus.oauth.service import ALL_SCOPES
 from glasshaus.version import BUILD_SHA, __version__
 
 INSTRUCTIONS = (
-    "Project Glasshaus: projects, tasks, dependencies, time, automations, reports and goals. Refer to "
+    "LANTIX Projects: projects, tasks, dependencies, time, automations, reports and goals. Refer to "
     "projects by key (WEB) and tasks by reference (WEB-12). Destructive tools return a preview unless "
     "called with confirm=true; show the preview to the user and confirm before repeating the call. "
     "Use `status_summary` for status reports. " + UNTRUSTED
@@ -67,7 +67,7 @@ def build_server() -> MCPServer:
         }
     server: MCPServer = MCPServer(
         name="glasshaus",
-        title="Project Glasshaus",
+        title="LANTIX Projects",
         version=__version__,
         instructions=INSTRUCTIONS,
         website_url=settings.public_url,
@@ -76,11 +76,11 @@ def build_server() -> MCPServer:
 
     @server.tool(name="server_info", title="Server information")
     def server_info() -> dict[str, str]:
-        """Return the Glasshaus server name, version, build, licence and where its source code is."""
+        """Return the LANTIX Projects server name, version, build, licence and where its source code is."""
         from glasshaus.config import get_settings
 
         return {
-            "name": "Project Glasshaus",
+            "name": "LANTIX Projects",
             "version": __version__,
             "build": BUILD_SHA,
             "license": "AGPL-3.0-only",

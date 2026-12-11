@@ -100,7 +100,7 @@ def status(now: datetime | None = None) -> BackupStatus:
             problems=[
                 Problem(
                     code="folder_unreadable",
-                    message="Glasshaus cannot read the backup folder; check its permissions.",
+                    message="LANTIX Projects cannot read the backup folder; check its permissions.",
                 )
             ],
         )
@@ -226,10 +226,10 @@ async def watch(now: datetime | None = None) -> int:
                     await mail.send(
                         mail.Mail(
                             to=emails[uid],
-                            subject="Glasshaus backups need attention",
+                            subject="LANTIX Projects backups need attention",
                             text="\n".join(
                                 [
-                                    "Glasshaus found a problem with its backups:",
+                                    "LANTIX Projects found a problem with its backups:",
                                     "",
                                     *(f"- {m}" for m in messages),
                                     "",

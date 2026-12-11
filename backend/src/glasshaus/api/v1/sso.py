@@ -95,7 +95,7 @@ async def start(
             user_id = await _signed_in_user(request, session, provider)
             expected = request.cookies.get(CSRF_COOKIE, "")
             if not expected or not csrf or not secrets.compare_digest(expected, csrf):
-                raise Unauthenticated("start linking from Account in Glasshaus")
+                raise Unauthenticated("start linking from Account in LANTIX Projects")
             extra, target = {**extra, "link_user_id": str(user_id)}, "/account?sso_linked=1"
         url = await (
             oidc.start(provider, target, extra)

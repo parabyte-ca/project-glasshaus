@@ -1,6 +1,6 @@
 # Configuration reference
 
-Every setting a Glasshaus administrator can change, where it lives, and the choices for each.
+Every setting a LANTIX Projects administrator can change, where it lives, and the choices for each.
 
 - **`.env`**: server settings, read when the containers start. `./setup.sh` creates it from
   `.env.example` and fills in the secrets. After editing it, apply the change with
@@ -168,7 +168,7 @@ digests and system alerts. See [reports.md](reports.md).
 | `GLASSHAUS_SMTP_SECURITY` | `starttls` | `starttls`, `tls`, `none` | `none` only for a relay on your own network. |
 | `GLASSHAUS_SMTP_USERNAME` | *(empty)* | mailbox | Leave blank for a relay without sign-in. |
 | `GLASSHAUS_SMTP_PASSWORD` | *(empty)* | password | **Secret.** Gmail and Office 365 accounts with two-factor need an app password. |
-| `GLASSHAUS_SMTP_FROM` | `Glasshaus <glasshaus@localhost>` | `Name <address>` | Sender shown on emails. Must be an address the server may send as. |
+| `GLASSHAUS_SMTP_FROM` | `LANTIX Projects <glasshaus@localhost>` | `Name <address>` | Sender shown on emails. Must be an address the server may send as. |
 | `GLASSHAUS_SMTP_TIMEOUT_SECONDS` | `30` | seconds | Longest wait for the mail server. |
 
 ### Backups
@@ -208,7 +208,7 @@ See [monitoring.md](monitoring.md).
 
 ### Advanced (set by Compose; rarely changed)
 
-`docker-compose.yml` sets these for you. Override them only if you run Glasshaus without the bundled
+`docker-compose.yml` sets these for you. Override them only if you run LANTIX Projects without the bundled
 Compose file.
 
 | Variable | Set to | What it does |
@@ -244,7 +244,7 @@ Open **Admin** (owners and admins only). Every change is recorded in the audit l
 
 | Role | Can |
 | --- | --- |
-| **Owner** | Everything, including managing other owners and admins, upgrading Glasshaus and reading the upgrade log. Keep at least two. |
+| **Owner** | Everything, including managing other owners and admins, upgrading LANTIX Projects and reading the upgrade log. Keep at least two. |
 | **Admin** | Manage people, sign-in, integrations and organization settings. Can't change or remove owners. |
 | **Member** | Work in the projects they belong to. |
 | **Guest** | See only the projects they are added to; nothing organization-wide. |
@@ -387,7 +387,7 @@ Alma, openSUSE, Arch and others). Commands that differ by family are shown for b
 
    Also install Git: `sudo apt install git` or `sudo dnf install git`.
 
-2. **Create a user to run Glasshaus** (optional but tidy). Membership of the `docker` group is
+2. **Create a user to run LANTIX Projects** (optional but tidy). Membership of the `docker` group is
    equivalent to root, so give it only to this user:
 
    ```bash
@@ -453,9 +453,9 @@ Alma, openSUSE, Arch and others). Commands that differ by family are shown for b
    ```
 
    Then in `.env`: `GLASSHAUS_PUBLIC_URL=https://glasshaus.example.com`,
-   `GLASSHAUS_BIND_ADDRESS=127.0.0.1` (so only Caddy reaches Glasshaus) and `GLASSHAUS_UPSTREAM_PROXY`
+   `GLASSHAUS_BIND_ADDRESS=127.0.0.1` (so only Caddy reaches LANTIX Projects) and `GLASSHAUS_UPSTREAM_PROXY`
    set to the address Caddy's connections arrive from. For a proxy on the same host that is the gateway
-   of Glasshaus's Docker network:
+   of LANTIX Projects' Docker network:
 
    ```bash
    docker network inspect glasshaus_frontend -f '{{(index .IPAM.Config 0).Gateway}}'   # e.g. 172.18.0.1

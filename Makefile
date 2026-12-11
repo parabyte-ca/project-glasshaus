@@ -1,4 +1,4 @@
-# Project Glasshaus — common tasks. `make help` lists targets.
+# LANTIX Projects — common tasks. `make help` lists targets.
 SHELL := /usr/bin/env bash
 .DEFAULT_GOAL := help
 COMPOSE := docker compose

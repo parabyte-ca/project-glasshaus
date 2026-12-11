@@ -73,7 +73,7 @@ export function Layout() {
             to="/"
             className="truncate text-lg font-semibold tracking-tight text-sky-700 dark:text-sky-400"
           >
-            <span className="hidden text-slate-600 sm:inline dark:text-slate-400">Project </span>Glasshaus
+            <span className="text-slate-600 dark:text-slate-400">LANTIX </span>Projects
           </Link>
         </div>
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
@@ -191,7 +191,7 @@ export function Layout() {
             v{version.data.version} ({version.data.build})
           </span>
         )}
-        <span aria-live="polite">{version.isError && 'Glasshaus is unavailable right now.'}</span>
+        <span aria-live="polite">{version.isError && 'LANTIX Projects is unavailable right now.'}</span>
       </footer>
     </div>
   );

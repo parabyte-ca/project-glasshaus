@@ -55,7 +55,7 @@ export function LoginPage() {
         onSubmit={submit}
         className="flex w-full max-w-sm flex-col gap-4 rounded-lg border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
       >
-        <h1 className="text-xl font-semibold">Sign in to Project Glasshaus</h1>
+        <h1 className="text-xl font-semibold">Sign in to LANTIX Projects</h1>
         {params.get('signedOut') === 'password' && (
           <p
             role="status"

@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Project Glasshaus API",
-    "description": "REST API for Project Glasshaus. Every capability is also available as an MCP tool. Authenticate with `Authorization: Bearer <api token>` or the browser session cookies (unsafe methods then need the `X-CSRF-Token` header). Errors use RFC 9457 problem details.",
-    "version": "0.29.1"
+    "title": "LANTIX Projects API",
+    "description": "REST API for LANTIX Projects. Every capability is also available as an MCP tool. Authenticate with `Authorization: Bearer <api token>` or the browser session cookies (unsafe methods then need the `X-CSRF-Token` header). Errors use RFC 9457 problem details.",
+    "version": "0.30.0"
   },
   "paths": {
     "/healthz": {
@@ -434,7 +434,7 @@
         "tags": [
           "users"
         ],
-        "summary": "Download everything Glasshaus holds about you (a zip of JSON Lines files)",
+        "summary": "Download everything LANTIX Projects holds about you (a zip of JSON Lines files)",
         "operationId": "export_me",
         "responses": {
           "200": {
@@ -4711,7 +4711,7 @@
           "import"
         ],
         "summary": "Import tasks from spreadsheet rows",
-        "description": "Rows come from a CSV or Excel file (or another tool's export), already mapped to Glasshaus fields. Rows with an ID are remembered, so importing the same file again updates them. Use `dry_run` to check first. People are matched by email (or exact name); imported tasks don't notify anyone.",
+        "description": "Rows come from a CSV or Excel file (or another tool's export), already mapped to LANTIX Projects fields. Rows with an ID are remembered, so importing the same file again updates them. Use `dry_run` to check first. People are matched by email (or exact name); imported tasks don't notify anyone.",
         "operationId": "import_rows",
         "parameters": [
           {
@@ -23592,7 +23592,7 @@
           "row"
         ],
         "title": "ImportRow",
-        "description": "One spreadsheet row, already mapped to Glasshaus fields. Values are the cells' text."
+        "description": "One spreadsheet row, already mapped to LANTIX Projects fields. Values are the cells' text."
       },
       "IntegrationCreate": {
         "properties": {
@@ -23837,7 +23837,7 @@
               }
             ],
             "title": "Signing Secret",
-            "description": "Shown once when Glasshaus generated it."
+            "description": "Shown once when LANTIX Projects generated it."
           }
         },
         "additionalProperties": false,
@@ -32879,7 +32879,7 @@
           "name": {
             "type": "string",
             "title": "Name",
-            "default": "Project Glasshaus"
+            "default": "LANTIX Projects"
           },
           "version": {
             "type": "string",

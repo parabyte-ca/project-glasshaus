@@ -203,7 +203,7 @@ async def _notify(release: Release) -> None:
                 ctx,
                 list(admins),
                 kind=NotificationKind.SYSTEM,
-                title=f"Glasshaus {release.version} is available",
+                title=f"LANTIX Projects {release.version} is available",
                 link=LINK,
                 event_id=uuid.uuid5(uuid.NAMESPACE_URL, f"glasshaus:release:{tenant_id}:{release.version}"),
             )
@@ -338,7 +338,7 @@ async def request_upgrade(ctx: ServiceContext, data: UpgradeRequest) -> UpdateSt
     require_org(ctx, Permission.ORG_MANAGE)
     _require_single()
     if ctx.actor.org_role != OrgRole.OWNER:
-        raise PermissionDenied("only owners can upgrade Glasshaus")
+        raise PermissionDenied("only owners can upgrade LANTIX Projects")
     if ctx.actor.method != "session":
         raise PermissionDenied("upgrades are started from the web app")
     current = await get_status(ctx)
@@ -365,7 +365,7 @@ async def request_upgrade(ctx: ServiceContext, data: UpgradeRequest) -> UpdateSt
     except OSError as exc:
         tmp.unlink(missing_ok=True)
         raise InvalidInput(
-            "Glasshaus can't write to the upgrade folder; "
+            "LANTIX Projects can't write to the upgrade folder; "
             "run scripts/upgrade-agent.sh --install on the server"
         ) from exc
     events.emit(

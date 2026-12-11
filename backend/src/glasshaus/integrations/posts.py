@@ -231,7 +231,10 @@ def render_report(kind: str, name: str, report_id: uuid.UUID, result: ReportResu
             "text": f"{_clip(name, 100)} report",
             "blocks": [
                 {"type": "section", "text": {"type": "mrkdwn", "text": text}},
-                {"type": "context", "elements": [{"type": "mrkdwn", "text": f"<{link}|Open in Glasshaus>"}]},
+                {
+                    "type": "context",
+                    "elements": [{"type": "mrkdwn", "text": f"<{link}|Open in LANTIX Projects>"}],
+                },
             ],
             "unfurl_links": False,
         }
@@ -266,7 +269,7 @@ def _teams(summary: str, body: list[dict[str, Any]], link: str) -> dict[str, Any
         "type": "AdaptiveCard",
         "version": "1.4",
         "body": body,
-        "actions": [{"type": "Action.OpenUrl", "title": "Open in Glasshaus", "url": link}],
+        "actions": [{"type": "Action.OpenUrl", "title": "Open in LANTIX Projects", "url": link}],
     }
     return {
         "type": "message",
@@ -306,7 +309,10 @@ def render_status(kind: str, s: StatusSummary) -> dict[str, Any]:
             "text": title,
             "blocks": [
                 {"type": "section", "text": {"type": "mrkdwn", "text": "\n".join(parts)[:2900]}},
-                {"type": "context", "elements": [{"type": "mrkdwn", "text": f"<{link}|Open in Glasshaus>"}]},
+                {
+                    "type": "context",
+                    "elements": [{"type": "mrkdwn", "text": f"<{link}|Open in LANTIX Projects>"}],
+                },
             ],
             "unfurl_links": False,
         }

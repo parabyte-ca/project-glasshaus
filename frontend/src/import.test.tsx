@@ -99,7 +99,7 @@ describe('import page', () => {
             comments_added: 0,
             problems: [],
             unmatched_people: body.dry_run
-              ? [{ value: 'pat@example.com', rows: 1, reason: 'not found in Glasshaus' }]
+              ? [{ value: 'pat@example.com', rows: 1, reason: 'not found in LANTIX Projects' }]
               : [],
             warnings: [],
           };
@@ -130,7 +130,7 @@ describe('import page', () => {
     await userEvent.selectOptions(screen.getByLabelText('Import Labels as'), 'tags');
 
     await userEvent.click(screen.getByRole('button', { name: 'Check' }));
-    expect(await screen.findByText(/pat@example.com: not found in Glasshaus/)).toBeInTheDocument();
+    expect(await screen.findByText(/pat@example.com: not found in LANTIX Projects/)).toBeInTheDocument();
     expect(posts[0]).toMatchObject({
       source: 'nimble',
       file_name: 'export.csv',

@@ -78,7 +78,7 @@ async def test_slack_and_teams_messages(client: AsyncClient, outbox: Outbox) -> 
     by_url = {s["url"]: s for s in outbox.sent}
     slack_msg = by_url["https://hooks.slack.com/services/T0/B0/secret"]["payload"]
     assert "Fix &lt;login&gt; &amp; reset" in slack_msg["blocks"][0]["text"]["text"]
-    assert f"?task={task['key']}|Open in Glasshaus>" in slack_msg["blocks"][0]["text"]["text"]
+    assert f"?task={task['key']}|Open in LANTIX Projects>" in slack_msg["blocks"][0]["text"]["text"]
     teams_msg = by_url["https://example.webhook.office.com/x"]["payload"]
     card = teams_msg["attachments"][0]["content"]
     assert card["type"] == "AdaptiveCard" and task["key"] in card["body"][0]["text"]

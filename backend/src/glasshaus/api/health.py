@@ -18,7 +18,7 @@ router = APIRouter(tags=["system"])
 
 
 class VersionInfo(BaseModel):
-    name: str = "Project Glasshaus"
+    name: str = "LANTIX Projects"
     version: str
     build: str
     license: str = "AGPL-3.0-only"

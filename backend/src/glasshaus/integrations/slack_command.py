@@ -1,8 +1,8 @@
 """The /glasshaus Slack command. Answers only the person who asked (ephemeral), with their access.
 
-Slack signs every request; Glasshaus checks the signature and the timestamp, answers "working on
+Slack signs every request; LANTIX Projects checks the signature and the timestamp, answers "working on
 it" at once, then looks the person up by their Slack email (users.info, with the app's bot token),
-finds the Glasshaus account with that email and answers as that person with read-only access. People
+finds the LANTIX Projects account with that email and answers as that person with read-only access. People
 without a matching active account get a polite "not linked" answer and no data.
 
 Commands: help, my (your open tasks), a task key (WEB-12), report <name>, or a question (answered
@@ -137,7 +137,7 @@ def _text(text: str, *, link: str | None = None) -> dict[str, Any]:
     blocks: list[dict[str, Any]] = [{"type": "section", "text": {"type": "mrkdwn", "text": text[:2900]}}]
     if link:
         blocks.append(
-            {"type": "context", "elements": [{"type": "mrkdwn", "text": f"<{link}|Open in Glasshaus>"}]}
+            {"type": "context", "elements": [{"type": "mrkdwn", "text": f"<{link}|Open in LANTIX Projects>"}]}
         )
     return {"text": _clip(re.sub(r"[*_`]", "", text), 150), "blocks": blocks}
 
@@ -249,8 +249,8 @@ async def run(command: Command) -> None:
             await respond(
                 command.response_url,
                 _text(
-                    "Your Slack account isn't linked to a Glasshaus account: Glasshaus looks for an "
-                    "active account with the same email as your Slack profile."
+                    "Your Slack account isn't linked to a LANTIX Projects account: LANTIX Projects looks "
+                    "for an active account with the same email as your Slack profile."
                 ),
             )
             return

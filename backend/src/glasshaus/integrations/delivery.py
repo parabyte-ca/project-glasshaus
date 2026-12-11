@@ -65,7 +65,7 @@ async def describe(session: AsyncSession, event: dict[str, Any]) -> dict[str, An
         actor = user.name if user else None
     method = (event.get("actor") or {}).get("method")
     who = actor or {"automation": "An automation", "integration": "An integration"}.get(
-        method or "", "Glasshaus"
+        method or "", "LANTIX Projects"
     )
     data = event.get("data") or {}
     out: dict[str, Any] = {
@@ -123,7 +123,7 @@ async def describe(session: AsyncSession, event: dict[str, Any]) -> dict[str, An
     elif t.startswith("project."):
         out["text"] = f"{who} {t.split('.', 1)[1].replace('_', ' ')} project {out['project'] or ''}"
     elif t == "integration.test":
-        out["text"] = "✅ Test message from Project Glasshaus: this integration is working."
+        out["text"] = "✅ Test message from LANTIX Projects: this integration is working."
     else:
         out["text"] = f"{who}: {t} {subject}"
     return out
@@ -136,7 +136,7 @@ async def render(session: AsyncSession, integration: Integration, event: dict[st
     text = _clip(facts["text"])
     quote = _clip(facts["quote"], 500) if facts.get("quote") else None
     if integration.kind == "slack":
-        line = f"{_slack_escape(text)} — <{facts['url']}|Open in Glasshaus>"
+        line = f"{_slack_escape(text)} — <{facts['url']}|Open in LANTIX Projects>"
         blocks: list[dict[str, Any]] = [{"type": "section", "text": {"type": "mrkdwn", "text": line}}]
         if quote:
             blocks.append(
@@ -151,7 +151,7 @@ async def render(session: AsyncSession, integration: Integration, event: dict[st
         "type": "AdaptiveCard",
         "version": "1.4",
         "body": body,
-        "actions": [{"type": "Action.OpenUrl", "title": "Open in Glasshaus", "url": facts["url"]}],
+        "actions": [{"type": "Action.OpenUrl", "title": "Open in LANTIX Projects", "url": facts["url"]}],
     }
     return {
         "type": "message",
