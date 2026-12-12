@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.33.0] - 2026-12-12
+
+### Added
+- Two more colour palettes drawn from the stripes of the LANTIX mark: Gold (the gold bars as the main colour, violet as the highlight) and Slate (the cool grey bar, keeping the gold highlight). Pick them under Account, Appearance, or from the command palette.
+
 ## [0.32.1] - 2026-12-12
 
 ### Changed
@@ -1049,7 +1054,8 @@ Phase 0 — scaffold.
   smoke test, dependency/filesystem/image scanning and multi-arch image publishing on tags.
 - Dark mode, skip link and version display in the web shell.
 
-[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.32.1...HEAD
+[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.33.0...HEAD
+[0.33.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.32.1...v0.33.0
 [0.32.1]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.32.0...v0.32.1
 [0.32.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.31.0...v0.32.0
 [0.31.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.30.1...v0.31.0

@@ -154,6 +154,49 @@
   --glow: rgb(212 212 212 / 0.06);
 }
 
+/* Gold: the two gold bars of the LANTIX mark as the main colour, with violet as the highlight. */
+:root[data-palette='gold'] {
+  --color-sky-50: #fbf7ea;
+  --color-sky-100: #f5ecc9;
+  --color-sky-200: #ebd896;
+  --color-sky-300: #dcc063;
+  --color-sky-400: #c9a652;
+  --color-sky-500: #a8883a;
+  --color-sky-600: #8f7229;
+  --color-sky-700: #7a611f;
+  --color-sky-800: #5f4a17;
+  --color-sky-900: #473811;
+  --color-sky-950: #271e08;
+  --color-accent-400: #a888dc;
+  --color-accent-500: #8b62c8;
+  --color-accent-700: #5f3a94;
+  --color-heading: #7a611f;
+  --color-heading-dark: #dcc063;
+  --color-card: #faf7ee;
+  --color-card-dark: #1f1d17;
+  --glow: rgb(168 136 58 / 0.1);
+}
+
+/* Slate: the grey bar of the mark, a cool violet-tinted grey, keeping the gold highlight. */
+:root[data-palette='slate'] {
+  --color-sky-50: #f6f6f8;
+  --color-sky-100: #ececf0;
+  --color-sky-200: #dadae1;
+  --color-sky-300: #c0c0cb;
+  --color-sky-400: #9d9dad;
+  --color-sky-500: #666571;
+  --color-sky-600: #565563;
+  --color-sky-700: #484753;
+  --color-sky-800: #36353f;
+  --color-sky-900: #26252d;
+  --color-sky-950: #16151a;
+  --color-heading: #36353f;
+  --color-heading-dark: #dadae1;
+  --color-card: #f4f4f7;
+  --color-card-dark: #1d1c22;
+  --glow: rgb(102 101 113 / 0.1);
+}
+
 /* The page background follows the theme even where content is wider than the layout. */
 @layer base {
   body {
