@@ -881,8 +881,8 @@ export function AutomationRules({
             <div role="status" className="rounded-md bg-slate-50 p-3 text-sm dark:bg-slate-900">
               <p className="font-medium">
                 {test.data.matched
-                  ? 'Conditions match — it would:'
-                  : 'Conditions do not match — nothing would happen.'}
+                  ? 'Conditions match, so it would:'
+                  : 'Conditions do not match, so nothing would happen.'}
               </p>
               {test.data.matched && (
                 <ul className="list-disc pl-5">

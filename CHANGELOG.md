@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.32.1] - 2026-12-12
+
+### Changed
+- The README follows the standard section order (Overview, Features, Requirements, Setup, Update, Configuration, Changelog, Licence) and shows a version badge.
+- Removed em dashes from documentation and messages.
+
+### Added
+- `docs/ports.md` lists the ports the stack uses.
+- A `projex` project skill for working in this repository.
+
 ## [0.32.0] - 2026-12-12
 
 ### Added
@@ -1039,7 +1049,8 @@ Phase 0 — scaffold.
   smoke test, dependency/filesystem/image scanning and multi-arch image publishing on tags.
 - Dark mode, skip link and version display in the web shell.
 
-[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.32.0...HEAD
+[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.32.1...HEAD
+[0.32.1]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.32.0...v0.32.1
 [0.32.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.31.0...v0.32.0
 [0.31.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.30.1...v0.31.0
 [0.30.1]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.30.0...v0.30.1

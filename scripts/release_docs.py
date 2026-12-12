@@ -2,7 +2,7 @@
 """Keep release references in step with VERSION and CHANGELOG.md.
 
 - CHANGELOG.md: the compare links at the bottom are rebuilt from the "## [x.y.z]" headings.
-- README.md: the "> **Status:**" line names the current version.
+- README.md: the version badge names the current version.
 
     scripts/release_docs.py          rewrite both files
     scripts/release_docs.py --check  exit 1 if either is out of date (CI, pre-commit)
@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/parabyte-ca/project-glasshaus"
-STATUS = re.compile(r"^> \*\*Status:\*\* v\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?", re.M)
+BADGE = re.compile(r"(!\[Version\]\(https://img\.shields\.io/badge/version-)\d+\.\d+\.\d+(?:--?[0-9A-Za-z.]+)?(-blue\))")
 
 
 def changelog(text: str) -> str:
@@ -29,9 +29,9 @@ def changelog(text: str) -> str:
 
 
 def readme(text: str, version: str) -> str:
-    if not STATUS.search(text):
-        raise SystemExit("README.md has no '> **Status:** vX.Y.Z' line")
-    return STATUS.sub(f"> **Status:** v{version}", text, count=1)
+    if not BADGE.search(text):
+        raise SystemExit("README.md has no version badge (![Version](https://img.shields.io/badge/version-X.Y.Z-blue))")
+    return BADGE.sub(lambda m: f"{m[1]}{version.replace('-', '--')}{m[2]}", text, count=1)
 
 
 def main() -> int:

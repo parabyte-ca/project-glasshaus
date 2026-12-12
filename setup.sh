@@ -89,5 +89,5 @@ cat <<MSG
   Web UI : ${public:-http://localhost:$(get_env GLASSHAUS_WEB_PORT)}
   API    : http://localhost:$(get_env GLASSHAUS_API_PORT)/api/docs
   MCP    : http://localhost:$(get_env GLASSHAUS_MCP_PORT)/mcp
-  Sign in: $(get_env GLASSHAUS_ADMIN_EMAIL) (password: GLASSHAUS_ADMIN_PASSWORD in .env — change it after first login)
+  Sign in: $(get_env GLASSHAUS_ADMIN_EMAIL) (password: GLASSHAUS_ADMIN_PASSWORD in .env: change it after first login)
 MSG
