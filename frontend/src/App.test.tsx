@@ -1036,13 +1036,24 @@ describe('phone navigation', () => {
 });
 
 describe('theme', () => {
-  it('toggles dark mode', async () => {
+  it('changes mode and colours from the header menu', async () => {
+    localStorage.clear();
     mockApi([...baseRoutes, signedIn]);
     renderAt('/');
-    const button = (await screen.findAllByRole('button', { name: 'Dark mode' }))[0]!;
-    const before = document.documentElement.classList.contains('dark');
+    const button = (await screen.findAllByRole('button', { name: 'Appearance' }))[0]!;
+    expect(button).toHaveAttribute('aria-expanded', 'false');
     await userEvent.click(button);
-    expect(document.documentElement.classList.contains('dark')).toBe(!before);
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.click(screen.getByRole('radio', { name: 'Dark' }));
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    await userEvent.click(screen.getByRole('radio', { name: 'Ocean' }));
+    expect(document.documentElement.dataset.palette).toBe('ocean');
+    await userEvent.keyboard('{Escape}');
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('radio', { name: 'Ocean' })).toBeNull();
+    localStorage.clear();
+    document.documentElement.classList.remove('dark');
+    delete document.documentElement.dataset.palette;
   });
 
   it('saves the mode and the colour palette from the account page', async () => {

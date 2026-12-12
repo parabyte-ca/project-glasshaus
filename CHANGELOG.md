@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.37.0] - 2026-12-12
+
+### Changed
+- The header's **Dark mode** button is now an **Appearance** menu with the light, dark and system modes and all seven colour palettes, so themes are one click away from any page. On phones it opens inside the menu drawer. Account, Appearance still has the same choices.
+
 ## [0.36.2] - 2026-12-12
 
 ### Fixed
@@ -1088,7 +1093,8 @@ Phase 0 — scaffold.
   smoke test, dependency/filesystem/image scanning and multi-arch image publishing on tags.
 - Dark mode, skip link and version display in the web shell.
 
-[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.36.2...HEAD
+[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.37.0...HEAD
+[0.37.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.36.2...v0.37.0
 [0.36.2]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.36.1...v0.36.2
 [0.36.1]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.36.0...v0.36.1
 [0.36.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.35.0...v0.36.0
