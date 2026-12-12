@@ -2,7 +2,7 @@
   "name": "glasshaus-e2e",
   "private": true,
   "type": "module",
-  "description": "End-to-end and accessibility tests against a running LANTIX Projects stack",
+  "description": "End-to-end and accessibility tests against a running LANTIX Projex stack",
   "scripts": {
     "test": "playwright test",
     "report": "playwright show-report",

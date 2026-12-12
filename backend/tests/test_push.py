@@ -141,7 +141,7 @@ async def test_subscribe_push_and_clean_up(client: AsyncClient, service: PushSer
     assert mine[0]["headers"]["Content-Encoding"] == "aes128gcm"
     check_vapid(mine[0]["headers"]["Authorization"], phone.endpoint)
     assert phone.read(mine[0]["content"]) | {"tag": ""} == {
-        "title": "LANTIX Projects",
+        "title": "LANTIX Projex",
         "body": "Backups: <late>",
         "url": "/admin?tab=backups",
         "tag": "",

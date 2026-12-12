@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router';
 import { api, unwrap } from '../api/client';
 import { useAuth } from '../auth/useAuth';
 import { AccessSettings } from '../components/AccessSettings';
+import { AppearanceSettings } from '../components/AppearanceSettings';
 import { DeviceNotifications } from '../components/DeviceNotifications';
 import { Button, ErrorText, Field, Input, TextLink } from '../components/ui';
 import { usePageTitle } from '../lib/pageTitle';
@@ -110,6 +111,7 @@ export function AccountPage() {
         </form>
       </section>
 
+      <AppearanceSettings />
       <DeviceNotifications />
       <AccessSettings />
 
@@ -118,9 +120,9 @@ export function AccountPage() {
           Your data
         </h2>
         <p className="text-sm text-slate-600 dark:text-slate-400">
-          Download everything LANTIX Projects holds about you: your profile, work assigned to or created by
-          you, comments, time, sign-ins, notifications and the activity you caused. To have your account
-          erased, ask an organization admin. See{' '}
+          Download everything LANTIX Projex holds about you: your profile, work assigned to or created by you,
+          comments, time, sign-ins, notifications and the activity you caused. To have your account erased,
+          ask an organization admin. See{' '}
           <TextLink to="/about" className="underline">
             About and privacy
           </TextLink>

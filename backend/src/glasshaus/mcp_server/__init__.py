@@ -1,1 +1,1 @@
-"""MCP server exposing the LANTIX Projects service layer (tools, resources, prompts)."""
+"""MCP server exposing the LANTIX Projex service layer (tools, resources, prompts)."""

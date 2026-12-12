@@ -52,7 +52,7 @@ export function ConsentPage() {
 
   const shell = (body: ReactNode) => (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-5 p-6">
-      <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">LANTIX Projects</p>
+      <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">LANTIX Projex</p>
       {body}
     </main>
   );

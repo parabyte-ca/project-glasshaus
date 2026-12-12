@@ -15,7 +15,7 @@ router = APIRouter(prefix="/projects/{project_id}/import", tags=["import"])
     summary="Import tasks from spreadsheet rows",
     description=(
         "Rows come from a CSV or Excel file (or another tool's export), already mapped to "
-        "LANTIX Projects fields. "
+        "LANTIX Projex fields. "
         "Rows with an ID are remembered, so importing the same file again updates them. Use `dry_run` to "
         "check first. People are matched by email (or exact name); imported tasks don't notify anyone."
     ),

@@ -37,7 +37,7 @@ const SUMMARY: Record<State, string> = {
   unknown: 'Some checks could not run.',
 };
 
-/** Health of everything LANTIX Projects depends on, refreshed every minute while open. */
+/** Health of everything LANTIX Projex depends on, refreshed every minute while open. */
 export function SystemStatus() {
   const status = useQuery({
     queryKey: ['admin-status'],
@@ -50,9 +50,9 @@ export function SystemStatus() {
       title="System status"
       intro={
         <>
-          LANTIX Projects checks the database, Redis, the background worker, live updates, integrations,
-          backups and disk space every five minutes, and tells owners and admins (in the app, and by email
-          when it is set up) when something needs attention. Prometheus can scrape the same numbers from{' '}
+          LANTIX Projex checks the database, Redis, the background worker, live updates, integrations, backups
+          and disk space every five minutes, and tells owners and admins (in the app, and by email when it is
+          set up) when something needs attention. Prometheus can scrape the same numbers from{' '}
           <code>/metrics</code>.
         </>
       }

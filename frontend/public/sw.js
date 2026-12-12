@@ -1,4 +1,4 @@
-// LANTIX Projects service worker: makes the app installable and lets the shell open offline.
+// LANTIX Projex service worker: makes the app installable and lets the shell open offline.
 // It caches only static files (the page shell, hashed /assets/, icons). API, SCIM, health and
 // WebSocket traffic always goes to the network and is never stored, so no project data is cached.
 const CACHE = 'glasshaus-shell-v2';
@@ -100,7 +100,7 @@ self.addEventListener('push', (event) => {
     }
   }
   event.waitUntil(
-    self.registration.showNotification(data.title || 'LANTIX Projects', {
+    self.registration.showNotification(data.title || 'LANTIX Projex', {
       body: data.body || '',
       tag: data.tag || undefined,
       icon: '/icon.svg',

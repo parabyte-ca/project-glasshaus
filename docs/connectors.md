@@ -40,7 +40,7 @@ API: `GET/POST /api/v1/integrations/{id}/posts`, `DELETE /api/v1/integrations/{i
 
 ## Slack command: `/glasshaus`
 
-Ask LANTIX Projects from Slack. Answers are **private to the person asking** (ephemeral) and use **their**
+Ask LANTIX Projex from Slack. Answers are **private to the person asking** (ephemeral) and use **their**
 access, read-only.
 
 | Command | Answer |
@@ -56,14 +56,14 @@ Set-up (an organization admin):
 1. In Slack, **Create an app** → *From scratch*. Under **OAuth & Permissions** add the bot scopes
    `commands`, `users:read` and `users:read.email`, then install it to the workspace and copy the
    **Bot User OAuth Token** (`xoxb-…`). Copy the **Signing Secret** from *Basic Information*.
-2. In LANTIX Projects, **Admin → Integrations → Connect**, type *Slack command (/glasshaus)*, paste both.
+2. In LANTIX Projex, **Admin → Integrations → Connect**, type *Slack command (/glasshaus)*, paste both.
    **Test** checks the token.
 3. Back in Slack, **Slash Commands → Create New Command**: command `/glasshaus`, Request URL = the
    integration's **Request URL** (`https://<your server>/api/v1/integrations/<id>/slack`).
 
-LANTIX Projects matches people by the email on their Slack profile; someone without an active LANTIX Projects
+LANTIX Projex matches people by the email on their Slack profile; someone without an active LANTIX Projex
 account with that email gets a "not linked" reply and no data. Slack workspace admins can change
-profile emails, so only connect a workspace whose admins you trust as much as LANTIX Projects admins. Slack must be able to reach your server
+profile emails, so only connect a workspace whose admins you trust as much as LANTIX Projex admins. Slack must be able to reach your server
 over HTTPS (for a homelab, a reverse proxy or tunnel such as Cloudflare Tunnel that exposes only
 `/api/v1/integrations/*/slack`). Every request is checked against the signing secret and must be less
 than five minutes old.

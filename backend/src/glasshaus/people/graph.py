@@ -2,7 +2,7 @@
 
 For organizations whose identity provider does not send managers over SCIM. An org admin registers
 an app in Entra ID with the User.Read.All application permission and enters its IDs and secret in
-Admin > Provisioning. Each night (and on "Sync now") LANTIX Projects reads the directory and matches
+Admin > Provisioning. Each night (and on "Sync now") LANTIX Projex reads the directory and matches
 people by email. SCIM wins: someone whose manager came from SCIM is left alone.
 
 Only the two fixed Microsoft hosts are called, the directory ID is a plain name (no path tricks),

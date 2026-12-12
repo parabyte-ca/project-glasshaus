@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-export const APP_NAME = 'LANTIX Projects';
+export const APP_NAME = 'LANTIX Projex';
 
 /** Name the browser tab (and the page screen readers announce) after what is on screen. */
 export function usePageTitle(title: string | null | undefined) {

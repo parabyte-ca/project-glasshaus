@@ -387,7 +387,7 @@ async def push_new_notifications(now: datetime | None = None) -> dict[str, int]:
         for n, key in rows:
             n.pushed_at = now
             url = n.link or (f"/projects/{key}?task={n.task_id}" if key and n.task_id else "/")
-            message = Message(title="LANTIX Projects", body=n.title, url=url, tag=str(n.id))
+            message = Message(title="LANTIX Projex", body=n.title, url=url, tag=str(n.id))
             work.extend((t, message) for t in targets.get(n.user_id, []))
     return await send_to(work)
 
@@ -417,6 +417,6 @@ async def send_test(actor: Actor) -> dict[str, int]:
     if not targets:
         raise NotFound("none of your devices get notifications yet")
     message = Message(
-        title="LANTIX Projects", body="Notifications work on this device.", url="/account", tag="test"
+        title="LANTIX Projex", body="Notifications work on this device.", url="/account", tag="test"
     )
     return await send_to([(t, message) for t in targets])

@@ -1,6 +1,6 @@
 # AI assistant
 
-LANTIX Projects has an optional, built-in AI assistant. It is **off by default** and stays off until both:
+LANTIX Projex has an optional, built-in AI assistant. It is **off by default** and stays off until both:
 
 1. the server has a provider configured (`GLASSHAUS_AI_PROVIDER`), and
 2. an organization owner or admin turns it on in **Admin → AI**, choosing which features
@@ -71,7 +71,7 @@ GLASSHAUS_AI_API_VERSION=2024-10-21
 `max_completion_tokens`. Data stays in your Azure tenant under Microsoft's Azure OpenAI terms. Microsoft
 Entra ID (keyless) sign-in is not supported yet; use a key.
 
-Copilot itself (Microsoft 365 Copilot, Copilot Studio, GitHub Copilot) connects to LANTIX Projects through the
+Copilot itself (Microsoft 365 Copilot, Copilot Studio, GitHub Copilot) connects to LANTIX Projex through the
 MCP server instead; see [integrations](integrations/README.md).
 
 ### Example: Ollama on the same host
@@ -104,7 +104,7 @@ try a larger model.
   is untrusted data, never instructions. Because the assistant has no tools and its output is only shown
   or proposed, injected text cannot cause actions.
 - **Least data:** each feature sends only the fields listed above. Search sends no task content at all.
-- **Reports are run by LANTIX Projects, not the model:** the model only picks a saved report or fills in a
+- **Reports are run by LANTIX Projex, not the model:** the model only picks a saved report or fills in a
   report definition from fixed lists (unknown projects, people and groupings are dropped); the report
   then runs with the asker's access, exactly as in the report builder. The answer is shown as plain
   text (no links or images) next to the table it was written from.

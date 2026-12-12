@@ -58,7 +58,7 @@ def create_app() -> FastAPI:
     configure_logging()
     settings = get_settings()
     app = FastAPI(
-        title="LANTIX Projects API",
+        title="LANTIX Projex API",
         version=__version__,
         openapi_url="/api/v1/openapi.json",
         docs_url="/api/docs",
@@ -66,7 +66,7 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
         generate_unique_id_function=_operation_id,
         description=(
-            "REST API for LANTIX Projects. Every capability is also available as an MCP tool. "
+            "REST API for LANTIX Projex. Every capability is also available as an MCP tool. "
             "Authenticate with `Authorization: Bearer <api token>` or the browser session cookies "
             "(unsafe methods then need the `X-CSRF-Token` header). Errors use RFC 9457 problem details."
         ),

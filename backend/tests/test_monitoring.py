@@ -106,7 +106,7 @@ async def test_watch_alerts_once_per_window(
     member_notes = (await client.get("/api/v1/notifications", headers=auth(await token_for(member)))).json()
     assert not [n for n in member_notes["items"] if n["title"].startswith("Job queue:")]
     sent = [m for m in outbox if m["To"] == world.owner.email]
-    assert sent and sent[0]["Subject"] == "LANTIX Projects needs attention"
+    assert sent and sent[0]["Subject"] == "LANTIX Projex needs attention"
     assert "Job queue: 150 jobs waiting." in sent[0].get_content()
 
     # The snapshot feeds /metrics.

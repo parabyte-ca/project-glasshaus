@@ -730,7 +730,7 @@ def build_mail(to: str, b: BriefRead) -> mail.Mail:
         if c.ai_model
         else "Written by the project assistant."
     )
-    lines += [f"Open in LANTIX Projects: {link}", "", footer, CHANGE_IT]
+    lines += [f"Open in LANTIX Projex: {link}", "", footer, CHANGE_IT]
 
     e = html.escape
     p = 'style="margin:0 0 8px"'
@@ -752,7 +752,7 @@ def build_mail(to: str, b: BriefRead) -> mail.Mail:
         parts.append(f'<h2 style="font-size:15px;margin:12px 0 4px">{e(heading)}</h2>')
         bullets = "".join(f"<li>{e(x)}</li>" for x in items)
         parts.append(f'<ul style="margin:0;padding-left:20px">{bullets}</ul>')
-    anchor = f'<a href="{e(link)}" style="color:#1c75bc">Open in LANTIX Projects</a>'
+    anchor = f'<a href="{e(link)}" style="color:#1c75bc">Open in LANTIX Projex</a>'
     parts.append(f'<p style="margin-top:16px">{anchor}</p>')
     parts.append(f'<p style="font-size:12px;color:#525252">{e(footer)}</p></div>')
     return mail.Mail(to=to, subject=b.title, text="\n".join(lines), html="".join(parts))
@@ -782,7 +782,7 @@ def render_channel(kind: str, b: BriefRead) -> dict[str, Any]:
                     "elements": [
                         {
                             "type": "mrkdwn",
-                            "text": f"<{link}|Open in LANTIX Projects> · Written by the project assistant",
+                            "text": f"<{link}|Open in LANTIX Projex> · Written by the project assistant",
                         }
                     ],
                 },

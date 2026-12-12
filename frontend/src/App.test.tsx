@@ -1018,6 +1018,23 @@ describe('theme', () => {
     await userEvent.click(button);
     expect(document.documentElement.classList.contains('dark')).toBe(!before);
   });
+
+  it('saves the mode and the colour palette from the account page', async () => {
+    localStorage.clear();
+    mockApi([...baseRoutes, signedIn]);
+    renderAt('/account');
+    await userEvent.click(await screen.findByRole('radio', { name: 'Dark' }));
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    expect(localStorage.getItem('glasshaus.theme')).toBe('dark');
+    await userEvent.click(screen.getByRole('radio', { name: 'Forest' }));
+    expect(document.documentElement.dataset.palette).toBe('forest');
+    expect(localStorage.getItem('glasshaus.palette')).toBe('forest');
+    await userEvent.click(screen.getByRole('radio', { name: 'LANTIX' }));
+    expect(document.documentElement.dataset.palette).toBeUndefined();
+    expect(localStorage.getItem('glasshaus.palette')).toBeNull();
+    await userEvent.click(screen.getByRole('radio', { name: 'System' }));
+    expect(localStorage.getItem('glasshaus.theme')).toBeNull();
+  });
 });
 
 describe('automations', () => {

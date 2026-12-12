@@ -96,7 +96,7 @@ test('import tasks from CSV, then update them from an Excel file', async ({ page
 
   await page.getByRole('button', { name: 'Check' }).click();
   await expect(page.getByText(/2 new, 0 updated and 0 unchanged tasks would be imported/)).toBeVisible();
-  await expect(page.getByText(/someone@nowhere.example: not found in LANTIX Projects/)).toBeVisible();
+  await expect(page.getByText(/someone@nowhere.example: not found in LANTIX Projex/)).toBeVisible();
   await page.getByRole('button', { name: 'Import 2 rows' }).click();
   await expect(page.getByText(/2 new, 0 updated and 0 unchanged tasks were imported, with 1 comment\./)).toBeVisible();
 

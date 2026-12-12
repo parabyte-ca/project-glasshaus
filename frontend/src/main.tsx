@@ -6,6 +6,9 @@ import '@fontsource-variable/inter/wght.css';
 
 import App from './App';
 import './index.css';
+import { watchSystemTheme } from './lib/theme';
+
+watchSystemTheme();
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } },

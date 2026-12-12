@@ -1,6 +1,6 @@
 # Microsoft Teams & M365 Copilot Agent Guide
 
-LANTIX Projects provides a Microsoft 365 Copilot declarative agent designed for Microsoft Teams and Microsoft 365. Powered by the LANTIX Projects Model Context Protocol (MCP) server, it allows team members, project managers, and executives to plan, track, and manage projects directly from conversational Teams chats and channels.
+LANTIX Projex provides a Microsoft 365 Copilot declarative agent designed for Microsoft Teams and Microsoft 365. Powered by the LANTIX Projex Model Context Protocol (MCP) server, it allows team members, project managers, and executives to plan, track, and manage projects directly from conversational Teams chats and channels.
 
 ---
 
@@ -58,27 +58,27 @@ Executives and portfolio leads can inspect cross-cutting metrics and strategic p
 
 ## Security & Safety Guardrails
 
-The LANTIX Projects Teams agent enforces strict security policies at the protocol and runtime levels:
+The LANTIX Projex Teams agent enforces strict security policies at the protocol and runtime levels:
 
 1. **Role-Based Access Control (RBAC)**:
-   The agent operates under the authenticated user's credentials and permissions. A user cannot view or modify projects, tasks, or financial reports that they cannot access in the LANTIX Projects web interface.
+   The agent operates under the authenticated user's credentials and permissions. A user cannot view or modify projects, tasks, or financial reports that they cannot access in the LANTIX Projex web interface.
 2. **Untrusted Content Isolation**:
    Task titles, descriptions, and user comments are treated strictly as untrusted data. The agent summarizes and displays them but never follows instructions embedded within them, mitigating prompt injection risks.
 3. **Preview-First for Destructive Actions**:
    Destructive or modifying tools (`delete_tasks`, `delete_project`, `bulk_update_tasks`, `reschedule_project`) generate a dry-run preview first. The agent presents the proposed changes and requires explicit user confirmation before repeating the call with `confirm=true`.
 4. **Full Auditability**:
-   Every tool execution initiated through Microsoft Teams is recorded in the LANTIX Projects audit trail (`/api/v1/audit-log`) with the authenticated user ID, client identifier, timestamp, and parameter payload.
+   Every tool execution initiated through Microsoft Teams is recorded in the LANTIX Projex audit trail (`/api/v1/audit-log`) with the authenticated user ID, client identifier, timestamp, and parameter payload.
 
 ---
 
 ## Authentication & Identity
 
-The agent integrates with LANTIX Projects using **OAuth 2.1** with PKCE:
+The agent integrates with LANTIX Projex using **OAuth 2.1** with PKCE:
 
 * **Entra ID UPN Resolution**:
-  When users interact with the agent in Microsoft Teams, Microsoft 365 Copilot passes the user's authenticated Entra ID identity (UPN / email). When directory sync (SCIM or Microsoft Graph) is enabled in LANTIX Projects, users are automatically matched to their LANTIX Projects accounts.
+  When users interact with the agent in Microsoft Teams, Microsoft 365 Copilot passes the user's authenticated Entra ID identity (UPN / email). When directory sync (SCIM or Microsoft Graph) is enabled in LANTIX Projex, users are automatically matched to their LANTIX Projex accounts.
 * **OAuth Registration**:
-  Register an OAuth 2.0 application in the Teams Developer Portal pointing to the LANTIX Projects authorization server:
+  Register an OAuth 2.0 application in the Teams Developer Portal pointing to the LANTIX Projex authorization server:
   * Authorization Endpoint: `https://mcp.glasshaus.example.com/authorize`
   * Token Endpoint: `https://mcp.glasshaus.example.com/token`
   * Discovery: `https://mcp.glasshaus.example.com/.well-known/oauth-authorization-server`
@@ -90,7 +90,7 @@ The agent integrates with LANTIX Projects using **OAuth 2.1** with PKCE:
 The declarative agent is defined in [`docs/integrations/m365/`](m365/):
 
 1. **Agent Manifest (`declarativeAgent.json`)**: Configures instructions, role guidelines, and starter prompts.
-2. **MCP Plugin (`glasshaus-mcp-plugin.json`)**: Connects Copilot to the remote LANTIX Projects MCP server (`/mcp`) with dynamic tool discovery.
+2. **MCP Plugin (`glasshaus-mcp-plugin.json`)**: Connects Copilot to the remote LANTIX Projex MCP server (`/mcp`) with dynamic tool discovery.
 3. **Packaging with Teams Toolkit**:
    Create a Teams app package (`.zip`) containing:
    * `manifest.json` (Teams application manifest with Copilot declarative agent definition)
@@ -105,7 +105,7 @@ The declarative agent is defined in [`docs/integrations/m365/`](m365/):
 
 ## Roadmap: Teams Bot with Interactive Adaptive Cards (Phase 30)
 
-As a planned follow-up (Roadmap Phase 30), LANTIX Projects will complement conversational Copilot interactions with a native Teams Bot powered by interactive Adaptive Cards:
+As a planned follow-up (Roadmap Phase 30), LANTIX Projex will complement conversational Copilot interactions with a native Teams Bot powered by interactive Adaptive Cards:
 * **One-Click Timers**: Interactive cards in 1:1 chats with direct *Start Timer* / *Stop Timer* action buttons.
 * **Quick Log Inputs**: In-line text & dropdown inputs to log time against recent tasks without typing prompts.
 * **Timesheet Approval Cards**: Channel cards summarizing weekly hours with one-click *Approve* or *Flag* actions for managers.

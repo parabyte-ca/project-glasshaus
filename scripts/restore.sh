@@ -6,7 +6,7 @@ set -euo pipefail
 source "$(dirname "$0")/lib.sh"
 dump="${1:?usage: scripts/restore.sh <file.dump|file.dump.age> [--yes]}"
 if [[ "${2:-}" != "--yes" ]]; then
-  read -r -p "This REPLACES all LANTIX Projects data with $(basename "$dump"). Type 'restore' to continue: " answer
+  read -r -p "This REPLACES all LANTIX Projex data with $(basename "$dump"). Type 'restore' to continue: " answer
   [[ "$answer" == "restore" ]] || die "aborted"
 fi
 safety="$(backup_now pre-restore)" && ok "safety backup: $safety"

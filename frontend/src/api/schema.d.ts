@@ -164,7 +164,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Download everything LANTIX Projects holds about you (a zip of JSON Lines files) */
+    /** Download everything LANTIX Projex holds about you (a zip of JSON Lines files) */
     get: operations['export_me'];
     put?: never;
     post?: never;
@@ -680,7 +680,7 @@ export interface paths {
     put?: never;
     /**
      * Import tasks from spreadsheet rows
-     * @description Rows come from a CSV or Excel file (or another tool's export), already mapped to LANTIX Projects fields. Rows with an ID are remembered, so importing the same file again updates them. Use `dry_run` to check first. People are matched by email (or exact name); imported tasks don't notify anyone.
+     * @description Rows come from a CSV or Excel file (or another tool's export), already mapped to LANTIX Projex fields. Rows with an ID are remembered, so importing the same file again updates them. Use `dry_run` to check first. People are matched by email (or exact name); imported tasks don't notify anyone.
      */
     post: operations['import_rows'];
     delete?: never;
@@ -4743,7 +4743,7 @@ export interface components {
     };
     /**
      * ImportRow
-     * @description One spreadsheet row, already mapped to LANTIX Projects fields. Values are the cells' text.
+     * @description One spreadsheet row, already mapped to LANTIX Projex fields. Values are the cells' text.
      */
     ImportRow: {
       /**
@@ -4887,7 +4887,7 @@ export interface components {
       created_at: string;
       /**
        * Signing Secret
-       * @description Shown once when LANTIX Projects generated it.
+       * @description Shown once when LANTIX Projex generated it.
        */
       signing_secret: string | null;
     };
@@ -8348,7 +8348,7 @@ export interface components {
     VersionInfo: {
       /**
        * Name
-       * @default LANTIX Projects
+       * @default LANTIX Projex
        */
       name?: string;
       /** Version */
