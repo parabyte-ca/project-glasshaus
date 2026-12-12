@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.36.1] - 2026-12-12
+
+### Fixed
+- The phone menu now slides in and out from the left instead of popping into place.
+
 ## [0.36.0] - 2026-12-12
 
 ### Changed
@@ -1078,7 +1083,8 @@ Phase 0 — scaffold.
   smoke test, dependency/filesystem/image scanning and multi-arch image publishing on tags.
 - Dark mode, skip link and version display in the web shell.
 
-[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.36.0...HEAD
+[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.36.1...HEAD
+[0.36.1]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.36.0...v0.36.1
 [0.36.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.35.0...v0.36.0
 [0.35.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.34.1...v0.35.0
 [0.34.1]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.34.0...v0.34.1

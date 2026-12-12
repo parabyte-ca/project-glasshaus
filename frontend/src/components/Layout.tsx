@@ -115,7 +115,7 @@ export function Layout() {
           id="main-nav"
           aria-label="Main"
           // Phones: a drawer from the left, opened by "More" in the tab bar. Wider screens: a fixed column.
-          className={`fixed top-0 left-0 z-50 h-dvh w-72 max-w-[85vw] overflow-y-auto border-r border-slate-200 bg-white p-4 transition-[transform,visibility] duration-200 motion-reduce:transition-none md:static md:z-auto md:block md:h-auto md:w-60 md:max-w-none md:overflow-visible md:bg-transparent dark:border-slate-800 dark:bg-slate-950 md:dark:bg-transparent ${menuOpen ? '' : 'max-md:invisible max-md:-translate-x-full'}`}
+          className={`fixed top-0 left-0 z-50 h-dvh w-72 max-w-[85vw] overflow-y-auto border-r border-slate-200 bg-white p-4 transition-[translate,visibility] duration-200 motion-reduce:transition-none md:static md:z-auto md:block md:h-auto md:w-60 md:max-w-none md:overflow-visible md:bg-transparent dark:border-slate-800 dark:bg-slate-950 md:dark:bg-transparent ${menuOpen ? '' : 'max-md:invisible max-md:-translate-x-full'}`}
           style={{ paddingTop: 'max(1rem, env(safe-area-inset-top))' }}
         >
           <div className="mb-3 flex items-center justify-between md:hidden">
