@@ -13,7 +13,7 @@ import { NotificationsBell } from './NotificationsBell';
 import { OnboardingChecklist } from './onboarding/OnboardingChecklist';
 import { useStartTour } from './onboarding/useStartTour';
 import { LantixLogo } from './LantixMark';
-import { ThemeToggle } from './ThemeToggle';
+import { AppearanceMenu } from './AppearanceMenu';
 import { TimerIndicator } from './TimeTracking';
 import { GhostButton } from './ui';
 
@@ -95,7 +95,7 @@ export function Layout() {
           <TimerIndicator />
           <NotificationsBell />
           <span className="hidden sm:inline">
-            <ThemeToggle />
+            <AppearanceMenu />
           </span>
           <GhostButton onClick={logout} className="hidden sm:inline-block">
             Sign out
@@ -172,10 +172,8 @@ export function Layout() {
             >
               Account ({user.name})
             </Link>
-            <div className="flex items-center justify-between gap-2">
-              <ThemeToggle labelled />
-              <GhostButton onClick={logout}>Sign out</GhostButton>
-            </div>
+            <AppearanceMenu inline />
+            <GhostButton onClick={logout}>Sign out</GhostButton>
           </div>
         </nav>
         <main id="main" className="min-w-0 flex-1 p-4 md:p-6">
