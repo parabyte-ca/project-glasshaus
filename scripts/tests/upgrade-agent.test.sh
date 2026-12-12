@@ -15,6 +15,11 @@ cat > "$T/update.sh" <<'STUB'
 #!/usr/bin/env bash
 echo "$*" >> "$(dirname "$0")/calls.log"
 echo "stub update running"
+# shellcheck source=/dev/null
+source "$(dirname "$0")/scripts/lib.sh"
+progress "not a step; still written, the app ignores it"
+progress backup
+cp "$GLASSHAUS_PROGRESS_FILE" "$(dirname "$0")/progress.seen" 2>/dev/null || true
 [[ -f "$(dirname "$0")/fail" ]] && exit 1
 sed -i "s/^GLASSHAUS_VERSION=.*/GLASSHAUS_VERSION=$2/" "$(dirname "$0")/.env"
 STUB
@@ -49,6 +54,10 @@ check "the request is consumed" '[[ ! -e "$INBOX/request.json" ]]'
 check "status says succeeded" '[[ "$(state)" == succeeded ]]'
 check "the log is in the status folder" 'grep -q "stub update running" "$STATUS/upgrade.log"'
 check "history has one entry" '[[ "$(wc -l < "$STATUS/history.jsonl")" == 1 ]]'
+check "history records how long it took" 'grep -qE "\"seconds\": [0-9]+\}" "$STATUS/history.jsonl"'
+check "update.sh could report a step while running" 'grep -q "\"step\": \"backup\"" "$T/progress.seen"'
+check "the last step is kept in the final status" 'grep -q "\"step\": \"backup\"" "$STATUS/status.json"'
+check "the step file is gone once it finishes" '[[ ! -e "$STATUS/progress.json" ]]'
 
 : > "$T/calls.log"
 printf '{"id": "x"}' > "$T/outside.json"

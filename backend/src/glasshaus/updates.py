@@ -50,6 +50,10 @@ STALE_REQUEST = timedelta(hours=1)  # a request nobody picked up
 STALE_RUNNING = timedelta(hours=3)  # an upgrade whose helper stopped reporting
 MAX_LOG = 64 * 1024
 RECHECK_AFTER = timedelta(seconds=60)
+# The phases update.sh reports, in order ("rollback" only after a failure); anything else is ignored.
+STEPS = ("download", "backup", "test", "upgrade", "health", "rollback")
+HISTORY_SHOWN = 10
+ESTIMATE_FROM = 3  # the estimate averages this many recent successful upgrades
 
 
 class Release(Schema):
@@ -70,6 +74,18 @@ class UpgradeState(Schema):
     started_at: datetime | None = None
     finished_at: datetime | None = None
     message: str | None = None
+    step: Literal["download", "backup", "test", "upgrade", "health", "rollback"] | None = Field(
+        None, description="The phase update.sh is in (or was in when it stopped)."
+    )
+    step_at: datetime | None = Field(None, description="When that phase began.")
+
+
+class HistoryItem(Schema):
+    state: Literal["succeeded", "failed"]
+    from_version: str | None = None
+    to_version: str | None = None
+    at: datetime | None = None
+    seconds: int | None = Field(None, description="How long the upgrade took, when the helper recorded it.")
 
 
 class Helper(Schema):
@@ -89,6 +105,10 @@ class UpdateStatus(Schema):
     upgrade: UpgradeState | None
     can_upgrade: bool = Field(description="You may start an upgrade to the latest release now.")
     log: str | None = Field(None, description="The end of the last upgrade's log (owners only).")
+    history: list[HistoryItem] = Field(default_factory=list, description="Recent upgrades, newest first.")
+    estimate_seconds: int | None = Field(
+        None, description="About how long an upgrade takes, from the last few that succeeded."
+    )
 
 
 class UpgradeRequest(Schema):
@@ -287,7 +307,54 @@ def _upgrade(now: datetime) -> UpgradeState | None:
     if state.state == "running" and state.started_at is not None and now - state.started_at > STALE_RUNNING:
         state.state = "failed"
         state.message = "The upgrade helper stopped reporting. See the log, and check the server."
+    if status.get("step") in STEPS:  # where a finished upgrade got to
+        state.step = status["step"]
+    if state.state == "running":
+        progress = _read_json(status_folder / "progress.json") or {}
+        if progress.get("step") in STEPS and progress.get("id", state.id) == state.id:
+            state.step = progress["step"]
+            state.step_at = _when(progress.get("at"))
     return state
+
+
+def _history() -> list[HistoryItem]:
+    """The helper's record of past upgrades (history.jsonl), newest first."""
+    folder = _status_dir()
+    if folder is None:
+        return []
+    try:
+        with (folder / "history.jsonl").open("rb") as f:
+            f.seek(0, os.SEEK_END)
+            f.seek(max(0, f.tell() - 16 * 1024))
+            lines = f.read().decode("utf-8", "replace").splitlines()
+    except OSError:
+        return []
+    items: list[HistoryItem] = []
+    for line in reversed(lines):
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue  # the first line of a tail can be cut short
+        if not isinstance(row, dict) or row.get("state") not in ("succeeded", "failed"):
+            continue
+        seconds = row.get("seconds")
+        items.append(
+            HistoryItem(
+                state=row["state"],
+                from_version=_text(row.get("from"), 32),
+                to_version=_text(row.get("to"), 32),
+                at=_when(row.get("at")),
+                seconds=seconds if isinstance(seconds, int) and 0 < seconds < 86_400 else None,
+            )
+        )
+        if len(items) == HISTORY_SHOWN:
+            break
+    return items
+
+
+def _estimate(history: list[HistoryItem]) -> int | None:
+    times = [h.seconds for h in history if h.state == "succeeded" and h.seconds][:ESTIMATE_FROM]
+    return round(sum(times) / len(times)) if times else None
 
 
 def _log_tail() -> str | None:
@@ -320,6 +387,7 @@ async def get_status(ctx: ServiceContext, *, now: datetime | None = None) -> Upd
     upgrade = _upgrade(now)
     owner = ctx.actor.org_role == OrgRole.OWNER
     busy = upgrade is not None and upgrade.state in ("requested", "running")
+    history = _history()
     return UpdateStatus(
         current=__version__,
         latest=latest,
@@ -330,6 +398,8 @@ async def get_status(ctx: ServiceContext, *, now: datetime | None = None) -> Upd
         upgrade=upgrade,
         can_upgrade=owner and available and helper.connected and not busy,
         log=_log_tail() if owner else None,
+        history=history,
+        estimate_seconds=_estimate(history),
     )
 
 

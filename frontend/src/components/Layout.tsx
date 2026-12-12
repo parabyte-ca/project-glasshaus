@@ -7,6 +7,7 @@ import { useAuth } from '../auth/useAuth';
 import { useOnline } from '../lib/offline';
 import { useLiveUpdates } from '../lib/realtime';
 import { SHORTCUTS, useShortcuts } from '../lib/shortcuts';
+import { UpgradeStrip } from './admin/UpgradeStrip';
 import { NotificationsBell } from './NotificationsBell';
 import { OnboardingChecklist } from './onboarding/OnboardingChecklist';
 import { useStartTour } from './onboarding/useStartTour';
@@ -97,6 +98,7 @@ export function Layout() {
           </GhostButton>
         </div>
       </header>
+      <UpgradeStrip enabled={user.org_role === 'owner' || user.org_role === 'admin'} />
       <div className="flex flex-1 flex-col md:flex-row">
         <nav
           id="main-nav"

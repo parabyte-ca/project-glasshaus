@@ -11,8 +11,10 @@ test("Admin › Updates shows this version and how to set up upgrades", async ({
     async () => (await (await fetch("/api/v1/version")).json()).version,
   );
   await expect(
-    page.getByText("This server").locator("xpath=following-sibling::dd[1]"),
-  ).toHaveText(version);
+    page
+      .getByText("This server", { exact: true })
+      .locator("xpath=following-sibling::p[1]"),
+  ).toContainText(version);
   await expect(page.getByRole("button", { name: "Check now" })).toBeVisible();
   await expectAccessible(page, "updates");
 });

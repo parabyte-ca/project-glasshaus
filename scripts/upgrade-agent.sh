@@ -235,17 +235,24 @@ main() {
   rm -f "$STATUS/upgrade.log"
   (set -o noclobber; : > "$STATUS/upgrade.log") || die "cannot create $STATUS/upgrade.log"
   chmod 0644 "$STATUS/upgrade.log"
-  local result=failed message to="$version"
+  local result=failed message to="$version" t0 seconds laststep
+  t0="$(date +%s)"
+  rm -f "$STATUS/progress.json"
+  export GLASSHAUS_PROGRESS_FILE="$STATUS/progress.json" GLASSHAUS_PROGRESS_ID="$id"
   if "$ROOT_DIR/update.sh" --version "$version" ${args[@]+"${args[@]}"} >> "$STATUS/upgrade.log" 2>&1; then
     result=succeeded
     message="Upgraded to $(get_env GLASSHAUS_VERSION)."
   else
     message="The upgrade stopped; $(get_env GLASSHAUS_VERSION) is running. See the log."
   fi
+  seconds=$(( $(date +%s) - t0 ))
+  laststep="$(sed -n 's/.*"step": "\([a-z]*\)".*/\1/p' "$STATUS/progress.json" 2>/dev/null | head -n 1)"
+  unset GLASSHAUS_PROGRESS_FILE GLASSHAUS_PROGRESS_ID
+  rm -f "$STATUS/progress.json"
   write_json "$STATUS/status.json" id "$id" state "$result" from_version "$from" to_version "$to" \
-    requested_by "$by" started_at "$started" finished_at "$(now)" message "$message"
-  printf '{"id": "%s", "state": "%s", "from": "%s", "to": "%s", "at": "%s"}\n' \
-    "$id" "$result" "$from" "$version" "$(now)" >> "$STATUS/history.jsonl"
+    requested_by "$by" started_at "$started" finished_at "$(now)" step "$laststep" message "$message"
+  printf '{"id": "%s", "state": "%s", "from": "%s", "to": "%s", "at": "%s", "seconds": %s}\n' \
+    "$id" "$result" "$from" "$version" "$(now)" "$seconds" >> "$STATUS/history.jsonl"
   tail -n 50 "$STATUS/history.jsonl" > "$STATUS/history.jsonl.tmp" && mv -f "$STATUS/history.jsonl.tmp" "$STATUS/history.jsonl"
   chmod 0644 "$STATUS/history.jsonl"
   log_agent "upgrade $id $result"

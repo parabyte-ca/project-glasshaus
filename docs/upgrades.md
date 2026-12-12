@@ -60,8 +60,13 @@ you:
 2. **Admin → Updates** shows "helper connected" after its first check-in (the install runs one straight away).
 3. When a new release is out, an owner presses **Upgrade to x.y.z** and confirms. At its next check (up to 15 minutes) the
    helper runs `update.sh --version x.y.z` (verify, backup, check on a copy, upgrade, health check, roll back on
-   failure). The page shows progress and the log; LANTIX Projex is unavailable for about a minute while it
+   failure). The page shows a progress bar and the step it is on (download and verify, back up, try on a copy,
+   upgrade, health check) with a timer and how long upgrades usually take here, plus the log. Owners and admins
+   also see a slim progress strip on every page. LANTIX Projex is unavailable for about a minute while it
    restarts. Reload the page when it says the upgrade is done.
+
+   `update.sh` reports each step through `GLASSHAUS_PROGRESS_FILE`, which only the helper sets, so running it
+   by hand is unchanged. Past upgrades and their durations are kept in `upgrade-status/history.jsonl`.
 
 ### How it is kept safe
 

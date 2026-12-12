@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { api, unwrap } from '../../api/client';
 import { useAuth } from '../../auth/useAuth';
@@ -8,6 +8,9 @@ import { Markdown } from '../Markdown';
 import { Button, ErrorText, GhostButton } from '../ui';
 import { Copyable, Section } from './common';
 import { dateTime } from './format';
+import { ProgressBar, UpgradeSteps } from './UpgradeProgress';
+import { fractionDone, formatDuration, stepName, useElapsed } from './upgradeSteps';
+import { isUpgrading, UPDATES_KEY, useUpdates } from './useUpdates';
 
 const AGENT = 'sudo ./scripts/upgrade-agent.sh --install';
 
@@ -17,22 +20,11 @@ export function Updates() {
   const owner = user.org_role === 'owner';
   const confirm = useConfirm();
   const queryClient = useQueryClient();
-  const status = useQuery({
-    queryKey: ['admin-updates'],
-    queryFn: () => unwrap(api.GET('/api/v1/admin/updates')),
-    // While an upgrade runs, follow its progress. The server restarts near the end, so a failed poll
-    // just means "still restarting".
-    refetchInterval: (q) =>
-      q.state.data?.upgrade?.state === 'requested' || q.state.data?.upgrade?.state === 'running'
-        ? 4000
-        : false,
-    retry: (count) => count < 30,
-    retryDelay: 4000,
-  });
+  const status = useUpdates();
   const check = useMutation({
     mutationFn: () => unwrap(api.POST('/api/v1/admin/updates/check')),
     onSuccess: (data) => {
-      queryClient.setQueryData(['admin-updates'], data);
+      queryClient.setQueryData(UPDATES_KEY, data);
       toast(
         data.update_available
           ? `LANTIX Projex ${data.latest?.version} is available.`
@@ -43,13 +35,15 @@ export function Updates() {
   const upgrade = useMutation({
     mutationFn: (version: string) => unwrap(api.POST('/api/v1/admin/updates/upgrade', { body: { version } })),
     onSuccess: (data) => {
-      queryClient.setQueryData(['admin-updates'], data);
+      queryClient.setQueryData(UPDATES_KEY, data);
       toast('Upgrade requested. The server starts it at its next check.');
     },
   });
   const s = status.data;
-  const running = s?.upgrade?.state === 'requested' || s?.upgrade?.state === 'running';
+  const running = isUpgrading(s);
   const restarting = running && status.isError;
+  const elapsed = useElapsed(s?.upgrade, running);
+  const estimate = s?.estimate_seconds ?? null;
 
   return (
     <Section
@@ -65,29 +59,31 @@ export function Updates() {
       {!restarting && <ErrorText error={status.error ?? check.error ?? upgrade.error} />}
       {s && (
         <>
-          <dl className="grid max-w-3xl grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-            <dt className="font-medium">This server</dt>
-            <dd>{s.current}</dd>
-            <dt className="font-medium">Latest release</dt>
-            <dd>
-              {s.latest ? (
-                <>
-                  {s.latest.version}
-                  {s.latest.published_at && ` (${dateTime(s.latest.published_at)})`}
-                </>
-              ) : (
-                'Not checked yet'
-              )}
-            </dd>
-            <dt className="font-medium">Last checked</dt>
-            <dd>
-              {s.checked_at ? dateTime(s.checked_at) : 'Never'}
-              {s.check_error && (
-                <span className="text-amber-800 dark:text-amber-300"> (failed: {s.check_error})</span>
-              )}
-            </dd>
-          </dl>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="grid max-w-3xl gap-3 sm:grid-cols-2">
+            <VersionCard
+              title="This server"
+              version={s.current}
+              badge={
+                s.update_available ? (
+                  <Badge tone="amber">Update available</Badge>
+                ) : s.latest ? (
+                  <Badge tone="green">Up to date</Badge>
+                ) : null
+              }
+              detail={`Running version ${s.current}`}
+            />
+            <VersionCard
+              title="Latest release"
+              version={s.latest?.version ?? '–'}
+              badge={s.latest ? null : <Badge tone="slate">Not checked yet</Badge>}
+              detail={
+                s.latest?.published_at
+                  ? `Published ${dateTime(s.latest.published_at)}`
+                  : 'Press Check now to look for one.'
+              }
+            />
+          </div>
+          <div className="flex max-w-3xl flex-wrap items-center gap-3 text-sm">
             <GhostButton
               onClick={() => check.mutate()}
               disabled={check.isPending}
@@ -95,49 +91,96 @@ export function Updates() {
             >
               {check.isPending ? 'Checking…' : 'Check now'}
             </GhostButton>
-            {!s.update_available && s.latest && (
-              <p className="flex items-center gap-1 text-sm font-medium text-green-800 dark:text-green-400">
-                <span aria-hidden="true">✓</span> LANTIX Projex is up to date.
-              </p>
-            )}
+            <p className="text-slate-600 dark:text-slate-400">
+              Last checked: {s.checked_at ? dateTime(s.checked_at) : 'never'}
+              {s.check_error && (
+                <span className="text-amber-800 dark:text-amber-300"> (failed: {s.check_error})</span>
+              )}
+            </p>
           </div>
 
-          {running && (
-            <div
-              role="status"
-              className="max-w-3xl rounded border border-sky-300 p-3 text-sm dark:border-sky-800"
+          {running && s.upgrade && (
+            <section
+              aria-labelledby="upgrade-progress"
+              className="flex max-w-3xl flex-col gap-3 rounded-lg border border-sky-300 p-4 dark:border-sky-800"
             >
-              <p className="font-semibold">
-                {s.upgrade!.state === 'requested'
-                  ? `Upgrade to ${s.upgrade!.to_version} requested; the server starts it at its next check.`
-                  : restarting
-                    ? 'LANTIX Projex is restarting with the new version…'
-                    : `Upgrading to ${s.upgrade!.to_version}… This takes a few minutes; you can leave this page.`}
-              </p>
-              {s.upgrade!.state === 'requested' && !s.helper.connected && (
-                <p className="mt-1 font-normal">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 id="upgrade-progress" className="font-semibold">
+                  Upgrading {s.upgrade.from_version ?? s.current} → {s.upgrade.to_version}
+                </h3>
+                {elapsed !== null && s.upgrade.state === 'running' && (
+                  <p className="text-sm tabular-nums text-slate-600 dark:text-slate-400">
+                    {formatDuration(elapsed)} elapsed
+                    {estimate ? `, usually about ${formatDuration(estimate)}` : ''}
+                  </p>
+                )}
+              </div>
+              <ProgressBar
+                fraction={fractionDone(s.upgrade, elapsed, estimate)}
+                label="Upgrade progress"
+                tone={s.upgrade.step === 'rollback' ? 'red' : 'sky'}
+              />
+              <div role="status">
+                <p className="text-sm font-medium">
+                  {s.upgrade.state === 'requested'
+                    ? 'Requested. The server starts it at its next check.'
+                    : restarting
+                      ? 'LANTIX Projex is restarting with the new version…'
+                      : s.upgrade.step === 'rollback'
+                        ? 'The upgrade failed, so LANTIX Projex is going back to the previous version.'
+                        : `${stepName(s.upgrade.step) ?? 'Starting'}. You can leave this page.`}
+                </p>
+              </div>
+              <UpgradeSteps upgrade={s.upgrade} />
+              {s.upgrade.state === 'requested' && !s.helper.connected && (
+                <p className="text-sm">
                   The upgrade helper hasn’t checked in lately, so nothing will start until it runs again. On
                   the server, check that its schedule is installed (
                   <code>sudo ./scripts/upgrade-agent.sh --print</code>
                   shows the command), or run <code>sudo ./scripts/upgrade-agent.sh</code> once by hand.
                 </p>
               )}
-            </div>
+            </section>
           )}
           {s.upgrade?.state === 'succeeded' && (
-            <p role="status" className="text-sm font-medium text-green-800 dark:text-green-400">
-              {s.upgrade.message ?? 'Upgraded.'}{' '}
+            <section
+              aria-label="Last upgrade"
+              className="flex max-w-3xl flex-col gap-3 rounded-lg border border-green-600/50 bg-green-50 p-4 dark:bg-green-950/30"
+            >
+              <p role="status" className="font-semibold text-green-800 dark:text-green-400">
+                <span aria-hidden="true">✓</span> {s.upgrade.message ?? 'Upgraded.'}
+              </p>
+              <p className="text-sm text-slate-700 dark:text-slate-300">
+                {s.upgrade.from_version} → {s.upgrade.to_version}
+                {elapsed !== null && `, took ${formatDuration(elapsed)}`}
+              </p>
+              <UpgradeSteps upgrade={s.upgrade} />
               {s.upgrade.to_version && s.upgrade.to_version !== __APP_VERSION__ && (
-                <button type="button" className="underline" onClick={() => window.location.reload()}>
-                  Reload to use it
-                </button>
+                <div>
+                  <Button onClick={() => window.location.reload()}>Reload to use it</Button>
+                </div>
               )}
-            </p>
+            </section>
           )}
           {s.upgrade?.state === 'failed' && (
-            <p role="alert" className="text-sm text-red-700 dark:text-red-400">
-              {s.upgrade.message ?? 'The upgrade stopped.'}
-            </p>
+            <section
+              aria-label="Last upgrade"
+              className="flex max-w-3xl flex-col gap-3 rounded-lg border border-red-600/50 bg-red-50 p-4 dark:bg-red-950/30"
+            >
+              <p role="alert" className="font-semibold text-red-800 dark:text-red-300">
+                <span aria-hidden="true">✕</span> {s.upgrade.message ?? 'The upgrade stopped.'}
+              </p>
+              <p className="text-sm text-slate-700 dark:text-slate-300">
+                {s.upgrade.step && s.upgrade.step !== 'rollback'
+                  ? `It stopped during “${stepName(s.upgrade.step)}”. `
+                  : ''}
+                {s.upgrade.step === 'upgrade' || s.upgrade.step === 'health' || s.upgrade.step === 'rollback'
+                  ? 'LANTIX Projex went back to the previous version and your data was restored from the backup. '
+                  : 'Nothing was changed. '}
+                The log below says why.
+              </p>
+              <UpgradeSteps upgrade={s.upgrade} />
+            </section>
           )}
 
           {s.update_available && s.latest && (
@@ -201,6 +244,28 @@ export function Updates() {
             </section>
           )}
 
+          {s.history.length > 0 && (
+            <details className="max-w-3xl text-sm">
+              <summary className="cursor-pointer font-medium">Upgrade history ({s.history.length})</summary>
+              <ul className="mt-2 divide-y divide-slate-200 rounded-lg border border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+                {s.history.map((h, i) => (
+                  <li key={`${h.at}-${i}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2">
+                    <Badge tone={h.state === 'succeeded' ? 'green' : 'red'}>
+                      {h.state === 'succeeded' ? 'Succeeded' : 'Failed'}
+                    </Badge>
+                    <span className="font-medium">
+                      {h.from_version} → {h.to_version}
+                    </span>
+                    <span className="text-slate-600 dark:text-slate-400">
+                      {h.at ? dateTime(h.at) : ''}
+                      {h.seconds ? `, ${formatDuration(h.seconds)}` : ''}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+
           {owner && s.log && (
             <details className="max-w-3xl text-sm" open={running}>
               <summary className="cursor-pointer font-medium">Upgrade log</summary>
@@ -212,5 +277,41 @@ export function Updates() {
         </>
       )}
     </Section>
+  );
+}
+
+const TONES = {
+  green: 'bg-green-100 text-green-900 dark:bg-green-950 dark:text-green-300',
+  amber: 'bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300',
+  red: 'bg-red-100 text-red-900 dark:bg-red-950 dark:text-red-300',
+  slate: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
+};
+
+function Badge({ tone, children }: { tone: keyof typeof TONES; children: React.ReactNode }) {
+  return <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${TONES[tone]}`}>{children}</span>;
+}
+
+function VersionCard({
+  title,
+  version,
+  badge,
+  detail,
+}: {
+  title: string;
+  version: string;
+  badge: React.ReactNode;
+  detail: string;
+}) {
+  return (
+    <div className="flex flex-col gap-1 rounded-lg border border-slate-200 p-4 dark:border-slate-800">
+      <p className="text-xs font-semibold tracking-wide text-slate-600 uppercase dark:text-slate-400">
+        {title}
+      </p>
+      <p className="flex flex-wrap items-center gap-2">
+        <span className="text-2xl font-semibold tabular-nums">{version}</span>
+        {badge}
+      </p>
+      <p className="text-sm text-slate-600 dark:text-slate-400">{detail}</p>
+    </div>
   );
 }

@@ -32,6 +32,8 @@ const status = (over: Record<string, unknown> = {}) => ({
   upgrade: null,
   can_upgrade: true,
   log: null,
+  history: [],
+  estimate_seconds: null,
   ...over,
 });
 
@@ -61,7 +63,7 @@ describe('Admin › Updates', () => {
     await waitFor(() => expect(calls.some((c) => c.url.endsWith('/admin/updates/upgrade'))).toBe(true));
     const post = calls.find((c) => c.url.endsWith('/admin/updates/upgrade'))!;
     expect(await post.json()).toEqual({ version: '0.27.0' });
-    expect(await screen.findByText(/requested; the server starts it at its next check/)).toBeInTheDocument();
+    expect(await screen.findByText(/Requested\. The server starts it at its next check/)).toBeInTheDocument();
   });
 
   it('warns when a requested upgrade is waiting on a helper that has stopped', async () => {
@@ -112,5 +114,87 @@ describe('Admin › Updates', () => {
     ]);
     renderAt('/admin?tab=updates');
     expect((await screen.findAllByText('An owner can upgrade from this page.')).length).toBeGreaterThan(0);
+  });
+
+  it('shows the phase an upgrade is in, with a timer and an estimate', async () => {
+    mockApi([
+      ...baseRoutes,
+      { method: 'GET', path: '/api/v1/users/me', body: user } as Route,
+      {
+        method: 'GET',
+        path: '/api/v1/admin/updates',
+        body: status({
+          can_upgrade: false,
+          estimate_seconds: 180,
+          upgrade: {
+            id: 'x',
+            state: 'running',
+            from_version: '0.26.0',
+            to_version: '0.27.0',
+            started_at: new Date(Date.now() - 75_000).toISOString(),
+            step: 'backup',
+          },
+        }),
+      },
+    ]);
+    renderAt('/admin?tab=updates');
+    const panel = await screen.findByRole('region', { name: /Upgrading 0\.26\.0 → 0\.27\.0/ });
+    expect(within(panel).getByText(/Back up\. You can leave this page/)).toBeInTheDocument();
+    expect(within(panel).getByText(/elapsed, usually about 3:00/)).toBeInTheDocument();
+    const steps = within(panel).getByRole('list', { name: 'Upgrade steps' });
+    expect(within(steps).getByText('Download and verify').parentElement).toHaveTextContent('done');
+    expect(within(steps).getByText('Back up').parentElement).toHaveTextContent('in progress');
+    expect(within(steps).getByText('Upgrade').parentElement).toHaveTextContent('waiting');
+    expect(within(panel).getByRole('progressbar', { name: 'Upgrade progress' })).toHaveAttribute(
+      'aria-valuenow',
+      '30',
+    );
+    // The slim strip is on every page, not only this one.
+    expect(screen.getAllByRole('progressbar', { name: 'Upgrade progress' }).length).toBeGreaterThan(1);
+  });
+
+  it('says where a failed upgrade stopped and lists past upgrades', async () => {
+    mockApi([
+      ...baseRoutes,
+      { method: 'GET', path: '/api/v1/users/me', body: user } as Route,
+      {
+        method: 'GET',
+        path: '/api/v1/admin/updates',
+        body: status({
+          upgrade: {
+            id: 'x',
+            state: 'failed',
+            from_version: '0.26.0',
+            to_version: '0.27.0',
+            step: 'test',
+            message: 'The upgrade stopped; 0.26.0 is running. See the log.',
+          },
+          history: [
+            {
+              state: 'failed',
+              from_version: '0.26.0',
+              to_version: '0.27.0',
+              at: '2026-10-11T11:00:00Z',
+              seconds: 95,
+            },
+            {
+              state: 'succeeded',
+              from_version: '0.25.0',
+              to_version: '0.26.0',
+              at: '2026-09-01T11:00:00Z',
+              seconds: 130,
+            },
+          ],
+        }),
+      },
+    ]);
+    renderAt('/admin?tab=updates');
+    const last = await screen.findByRole('region', { name: 'Last upgrade' });
+    expect(within(last).getByRole('alert')).toHaveTextContent('0.26.0 is running');
+    expect(last).toHaveTextContent('It stopped during “Try on a copy”. Nothing was changed.');
+    expect(within(last).getByText('Try on a copy').parentElement).toHaveTextContent('stopped here');
+    await userEvent.click(screen.getByText('Upgrade history (2)'));
+    expect(screen.getByText('Succeeded')).toBeInTheDocument();
+    expect(screen.getByText(/2:10/)).toBeInTheDocument();
   });
 });

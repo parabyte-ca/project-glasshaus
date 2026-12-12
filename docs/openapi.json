@@ -3,7 +3,7 @@
   "info": {
     "title": "LANTIX Projex API",
     "description": "REST API for LANTIX Projex. Every capability is also available as an MCP tool. Authenticate with `Authorization: Bearer <api token>` or the browser session cookies (unsafe methods then need the `X-CSRF-Token` header). Errors use RFC 9457 problem details.",
-    "version": "0.34.1"
+    "version": "0.35.0"
   },
   "paths": {
     "/healthz": {
@@ -23252,6 +23252,74 @@
         ],
         "title": "Helper"
       },
+      "HistoryItem": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "succeeded",
+              "failed"
+            ],
+            "title": "State"
+          },
+          "from_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From Version"
+          },
+          "to_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "To Version"
+          },
+          "at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "At"
+          },
+          "seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seconds",
+            "description": "How long the upgrade took, when the helper recorded it."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "state",
+          "from_version",
+          "to_version",
+          "at",
+          "seconds"
+        ],
+        "title": "HistoryItem"
+      },
       "ImportProblem": {
         "properties": {
           "row": {
@@ -32453,6 +32521,26 @@
             ],
             "title": "Log",
             "description": "The end of the last upgrade's log (owners only)."
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/HistoryItem"
+            },
+            "type": "array",
+            "title": "History",
+            "description": "Recent upgrades, newest first."
+          },
+          "estimate_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimate Seconds",
+            "description": "About how long an upgrade takes, from the last few that succeeded."
           }
         },
         "additionalProperties": false,
@@ -32466,7 +32554,9 @@
           "helper",
           "upgrade",
           "can_upgrade",
-          "log"
+          "log",
+          "history",
+          "estimate_seconds"
         ],
         "title": "UpdateStatus"
       },
@@ -32581,6 +32671,39 @@
               }
             ],
             "title": "Message"
+          },
+          "step": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "download",
+                  "backup",
+                  "test",
+                  "upgrade",
+                  "health",
+                  "rollback"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step",
+            "description": "The phase update.sh is in (or was in when it stopped)."
+          },
+          "step_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step At",
+            "description": "When that phase began."
           }
         },
         "additionalProperties": false,
@@ -32594,7 +32717,9 @@
           "requested_at",
           "started_at",
           "finished_at",
-          "message"
+          "message",
+          "step",
+          "step_at"
         ],
         "title": "UpgradeState"
       },
