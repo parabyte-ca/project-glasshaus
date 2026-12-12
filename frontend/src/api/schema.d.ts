@@ -4687,6 +4687,11 @@ export interface components {
        * @description How long the upgrade took, when the helper recorded it.
        */
       seconds: number | null;
+      /**
+       * Mode
+       * @description Signed images from GitHub, or built on this server.
+       */
+      mode: ('pull' | 'build') | null;
     };
     /** ImportProblem */
     ImportProblem: {
@@ -8288,6 +8293,11 @@ export interface components {
        * @description When that phase began.
        */
       step_at: string | null;
+      /**
+       * Mode
+       * @description How a finished upgrade was installed: GitHub's signed images, or built on this server.
+       */
+      mode: ('pull' | 'build') | null;
     };
     /** UserCreate */
     UserCreate: {

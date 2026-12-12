@@ -194,7 +194,7 @@ See [upgrades.md](upgrades.md).
 | `GLASSHAUS_UPDATE_CHECK` | `true` | `true`, `false` | Check GitHub once a day for a new release and notify owners and admins. Only the version and notes come back; nothing about your server is sent. |
 | `GLASSHAUS_UPGRADE_FOLDER` | `./upgrade` | host path | Request inbox: the only folder the app can write, for upgrades started in **Admin → Updates**. |
 | `GLASSHAUS_UPGRADE_STATUS_FOLDER` | `./upgrade-status` | host path | Where the host's upgrade helper writes status and logs. The app mounts it read-only. |
-| `GLASSHAUS_UPGRADE_ARGS` | *(empty)* | `--pull`, `--build` and/or `--skip-preflight` | Extra `update.sh` options for upgrades started from the app. `--pull` refuses to build, `--build` skips the registry. Anything else is ignored. |
+| `GLASSHAUS_UPGRADE_ARGS` | *(empty)* | `--pull`, `--build` and/or `--skip-preflight` | Extra `update.sh` options for upgrades started from the app. Unless it says `--build`, upgrades use `--pull`: the signed images GitHub built, and nothing changes if they can't be verified. `--build` builds on the server instead. Anything else is ignored. |
 
 ### Monitoring
 

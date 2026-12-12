@@ -19,7 +19,9 @@
 #                                         15). An upgrade you start in the app begins within that time.
 #
 # Extra update.sh options for app-started upgrades: GLASSHAUS_UPGRADE_ARGS in .env (only --pull, --build
-# and --skip-preflight are accepted).
+# and --skip-preflight are accepted). Unless it says --build, upgrades use --pull: they take the signed
+# images built by GitHub and stop, changing nothing, if those can't be verified. They never build on the server
+# by surprise.
 set -euo pipefail
 # shellcheck source=scripts/lib.sh
 source "$(dirname "$(readlink -f "$0")")/lib.sh"
@@ -228,6 +230,9 @@ main() {
   for arg in ${raw[@]+"${raw[@]}"}; do
     case "$arg" in --pull|--build|--skip-preflight) args+=("$arg") ;; *) log_agent "ignoring GLASSHAUS_UPGRADE_ARGS option $arg" ;; esac
   done
+  local has_mode=0
+  for arg in ${args[@]+"${args[@]}"}; do [[ "$arg" == --pull || "$arg" == --build ]] && has_mode=1; done
+  (( has_mode )) || args+=(--pull)
   started="$(now)"
   write_json "$STATUS/status.json" id "$id" state running from_version "$from" to_version "$version" \
     requested_by "$by" started_at "$started"
@@ -235,13 +240,15 @@ main() {
   rm -f "$STATUS/upgrade.log"
   (set -o noclobber; : > "$STATUS/upgrade.log") || die "cannot create $STATUS/upgrade.log"
   chmod 0644 "$STATUS/upgrade.log"
-  local result=failed message to="$version" t0 seconds laststep
+  local result=failed message to="$version" t0 seconds laststep mode=
   t0="$(date +%s)"
   rm -f "$STATUS/progress.json"
   export GLASSHAUS_PROGRESS_FILE="$STATUS/progress.json" GLASSHAUS_PROGRESS_ID="$id"
   if "$ROOT_DIR/update.sh" --version "$version" ${args[@]+"${args[@]}"} >> "$STATUS/upgrade.log" 2>&1; then
     result=succeeded
     message="Upgraded to $(get_env GLASSHAUS_VERSION)."
+    mode="$(state_get current_mode)"  # pull = GitHub's signed images, build = built on this server
+    [[ "$mode" == pull || "$mode" == build ]] || mode=""
   else
     message="The upgrade stopped; $(get_env GLASSHAUS_VERSION) is running. See the log."
   fi
@@ -250,9 +257,9 @@ main() {
   unset GLASSHAUS_PROGRESS_FILE GLASSHAUS_PROGRESS_ID
   rm -f "$STATUS/progress.json"
   write_json "$STATUS/status.json" id "$id" state "$result" from_version "$from" to_version "$to" \
-    requested_by "$by" started_at "$started" finished_at "$(now)" step "$laststep" message "$message"
-  printf '{"id": "%s", "state": "%s", "from": "%s", "to": "%s", "at": "%s", "seconds": %s}\n' \
-    "$id" "$result" "$from" "$version" "$(now)" "$seconds" >> "$STATUS/history.jsonl"
+    requested_by "$by" started_at "$started" finished_at "$(now)" step "$laststep" mode "$mode" message "$message"
+  printf '{"id": "%s", "state": "%s", "from": "%s", "to": "%s", "at": "%s", "seconds": %s, "mode": "%s"}\n' \
+    "$id" "$result" "$from" "$version" "$(now)" "$seconds" "$mode" >> "$STATUS/history.jsonl"
   tail -n 50 "$STATUS/history.jsonl" > "$STATUS/history.jsonl.tmp" && mv -f "$STATUS/history.jsonl.tmp" "$STATUS/history.jsonl"
   chmod 0644 "$STATUS/history.jsonl"
   log_agent "upgrade $id $result"

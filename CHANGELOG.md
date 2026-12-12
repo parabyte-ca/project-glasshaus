@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.37.1] - 2026-12-12
+
+### Changed
+- Upgrades started in the app now install the signed images GitHub built, and stop with nothing changed if those can't be verified, instead of quietly building on the server. To build on the server on purpose, set `GLASSHAUS_UPGRADE_ARGS=--build`. `setup.sh` and a manual `./update.sh` keep their fallback to a local build.
+- The update screen marks a release that was built on the server with a "Built on this server" badge. Re-run `sudo ./scripts/upgrade-agent.sh --install` after upgrading so the helper records this.
+
 ## [0.37.0] - 2026-12-12
 
 ### Changed
@@ -1093,7 +1099,8 @@ Phase 0 — scaffold.
   smoke test, dependency/filesystem/image scanning and multi-arch image publishing on tags.
 - Dark mode, skip link and version display in the web shell.
 
-[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.37.0...HEAD
+[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.37.1...HEAD
+[0.37.1]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.37.0...v0.37.1
 [0.37.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.36.2...v0.37.0
 [0.36.2]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.36.1...v0.36.2
 [0.36.1]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.36.0...v0.36.1

@@ -84,6 +84,10 @@ The helper runs as root, so it treats everything the app can write as hostile.
   verifies the release before checking it out.
 - One upgrade runs at a time. The helper checks in every 15 minutes (it is shown as connected for a little over two intervals); if it stops, the page says so and the
   button is hidden.
+- Upgrades started in the app use the signed images GitHub built (`--pull`). If they can't be verified
+  (registry down, release still publishing), the upgrade stops with nothing changed and says so; try again later.
+  Nothing is built on the server unless you ask: put `--build` in `GLASSHAUS_UPGRADE_ARGS`, or run
+  `./update.sh --build` by hand. A release installed that way is marked "Built on this server" on the page.
 - Extra `update.sh` options for app-started upgrades go in `.env` as `GLASSHAUS_UPGRADE_ARGS` (only
   `--pull`, `--build` and `--skip-preflight` are accepted).
 

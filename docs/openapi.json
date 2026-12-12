@@ -3,7 +3,7 @@
   "info": {
     "title": "LANTIX Projex API",
     "description": "REST API for LANTIX Projex. Every capability is also available as an MCP tool. Authenticate with `Authorization: Bearer <api token>` or the browser session cookies (unsafe methods then need the `X-CSRF-Token` header). Errors use RFC 9457 problem details.",
-    "version": "0.37.0"
+    "version": "0.37.1"
   },
   "paths": {
     "/healthz": {
@@ -23307,6 +23307,22 @@
             ],
             "title": "Seconds",
             "description": "How long the upgrade took, when the helper recorded it."
+          },
+          "mode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pull",
+                  "build"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mode",
+            "description": "Signed images from GitHub, or built on this server."
           }
         },
         "additionalProperties": false,
@@ -23316,7 +23332,8 @@
           "from_version",
           "to_version",
           "at",
-          "seconds"
+          "seconds",
+          "mode"
         ],
         "title": "HistoryItem"
       },
@@ -32704,6 +32721,22 @@
             ],
             "title": "Step At",
             "description": "When that phase began."
+          },
+          "mode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pull",
+                  "build"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mode",
+            "description": "How a finished upgrade was installed: GitHub's signed images, or built on this server."
           }
         },
         "additionalProperties": false,
@@ -32719,7 +32752,8 @@
           "finished_at",
           "message",
           "step",
-          "step_at"
+          "step_at",
+          "mode"
         ],
         "title": "UpgradeState"
       },

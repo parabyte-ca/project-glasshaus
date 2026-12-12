@@ -196,5 +196,42 @@ describe('Admin › Updates', () => {
     await userEvent.click(screen.getByText('Upgrade history (2)'));
     expect(screen.getByText('Succeeded')).toBeInTheDocument();
     expect(screen.getByText(/2:10/)).toBeInTheDocument();
+    expect(screen.queryByText('Built on this server')).toBeNull();
+  });
+
+  it('marks an upgrade that was built on the server', async () => {
+    mockApi([
+      ...baseRoutes,
+      { method: 'GET', path: '/api/v1/users/me', body: user } as Route,
+      {
+        method: 'GET',
+        path: '/api/v1/admin/updates',
+        body: status({
+          update_available: false,
+          upgrade: {
+            id: 'x',
+            state: 'succeeded',
+            from_version: '0.26.0',
+            to_version: '0.27.0',
+            mode: 'build',
+            message: 'Upgraded to 0.27.0.',
+          },
+          history: [
+            {
+              state: 'succeeded',
+              from_version: '0.26.0',
+              to_version: '0.27.0',
+              at: '2026-10-11T11:00:00Z',
+              mode: 'build',
+            },
+          ],
+        }),
+      },
+    ]);
+    renderAt('/admin?tab=updates');
+    const last = await screen.findByRole('region', { name: 'Last upgrade' });
+    expect(within(last).getByText('Built on this server')).toBeInTheDocument();
+    await userEvent.click(screen.getByText('Upgrade history (1)'));
+    expect(screen.getAllByText('Built on this server')).toHaveLength(2);
   });
 });

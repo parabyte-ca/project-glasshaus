@@ -253,10 +253,27 @@ def test_progress_history_and_estimate_come_from_the_status_folder(
     failed = updates._upgrade(now)
     assert failed is not None and failed.step == "test"
 
+    # How a finished upgrade was installed; anything else is ignored.
+    (tmp_path / "status.json").write_text(json.dumps({"id": "r1", "state": "succeeded", "mode": "build"}))
+    built = updates._upgrade(now)
+    assert built is not None and built.mode == "build"
+    (tmp_path / "status.json").write_text(json.dumps({"id": "r1", "state": "succeeded", "mode": "rm -rf"}))
+    odd = updates._upgrade(now)
+    assert odd is not None and odd.mode is None
+
     # History is newest first, tolerates a cut first line and junk, and drives the estimate.
     rows = [
         '{"id": "cut", "state": "succ',
-        json.dumps({"state": "succeeded", "from": "0.1.0", "to": "0.2.0", "at": started, "seconds": 100}),
+        json.dumps(
+            {
+                "state": "succeeded",
+                "from": "0.1.0",
+                "to": "0.2.0",
+                "at": started,
+                "seconds": 100,
+                "mode": "build",
+            }
+        ),
         "not json",
         json.dumps({"state": "failed", "from": "0.2.0", "to": "0.3.0", "at": started, "seconds": 40}),
         json.dumps({"state": "succeeded", "from": "0.2.0", "to": "0.3.0", "at": started, "seconds": 200}),
@@ -267,5 +284,6 @@ def test_progress_history_and_estimate_come_from_the_status_folder(
     history = updates._history()
     assert [h.to_version for h in history] == ["0.4.0", "0.4.0", "0.3.0", "0.3.0", "0.2.0"]
     assert [h.seconds for h in history] == [None, None, 200, 40, 100]
+    assert history[-1].mode == "build" and history[0].mode is None
     assert updates._estimate(history) == 150  # the two good successful runs: (200 + 100) / 2
     assert updates._estimate([]) is None
