@@ -36,8 +36,8 @@ One release per PR. Minor version for features, patch for fixes.
    The AI spec needs `GLASSHAUS_AI_PROVIDER=fake`. Use `{ exact: true }` for labels that are
    substrings of region names ("Question" vs "Ask a question").
 6. **Commit, push, draft PR.** After merge, the *Tag release* workflow tags the merge `vX.Y.Z` and
-   starts *Release* (images, GitHub Release) within a few minutes; the owner then runs `update.sh` (or
-   `update.sh --pull`) on the server. No manual tagging. If it ever fails: `scripts/release-tags.sh`
+   starts *Release* (images, GitHub Release) within a few minutes; the owner then runs `update.sh` (it verifies the signed images, or
+   `update.sh --pull` to refuse a source build) on the server. No manual tagging. If it ever fails: `scripts/release-tags.sh`
    lists every release and its tag, `--tag --push` adds missing ones (push one tag at a time: more than
    three at once starts no workflows). CI (Repo hygiene, and a daily *Release tags* run) fails when a
    release merged over a day ago has no tag. Only the newest version's tag publishes; older tags just
