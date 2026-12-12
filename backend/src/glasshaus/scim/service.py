@@ -1,7 +1,7 @@
 """SCIM 2.0 (RFC 7643/7644) provisioning: Users map to accounts, Groups map to workspaces.
 
 Deleting or deactivating a user disables the account (history is kept). Group members become
-workspace members with the "member" role; workspace admins are managed in LANTIX Projects.
+workspace members with the "member" role; workspace admins are managed in LANTIX Projex.
 """
 
 import re
@@ -334,12 +334,12 @@ PROTECTED_ROLES = (OrgRole.OWNER, OrgRole.ADMIN)
 
 
 def _guard(user: User, change: str) -> None:
-    """SCIM manages ordinary accounts only. Owners and admins are changed in LANTIX Projects itself, so a
+    """SCIM manages ordinary accounts only. Owners and admins are changed in LANTIX Projex itself, so a
     leaked SCIM token or a compromised IdP cannot take them over (email change) or lock them out."""
     if user.org_role in PROTECTED_ROLES:
         raise ScimError(
             400,
-            f"{user.org_role.value} accounts are managed in LANTIX Projects, not through SCIM ({change})",
+            f"{user.org_role.value} accounts are managed in LANTIX Projex, not through SCIM ({change})",
             "mutability",
         )
 
@@ -377,7 +377,7 @@ async def _set_active(ctx: ServiceContext, user: User, active: bool) -> None:
     _guard(user, "active")
     if active and user.external_id is None:
         raise ScimError(
-            400, "this account was deactivated in LANTIX Projects; reactivate it there", "mutability"
+            400, "this account was deactivated in LANTIX Projex; reactivate it there", "mutability"
         )
     user.is_active = active
     if not active:

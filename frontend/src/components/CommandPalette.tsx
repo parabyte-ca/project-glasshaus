@@ -7,7 +7,7 @@ import { useAuth } from '../auth/useAuth';
 import { useAiStatus } from '../lib/ai';
 import { useOnboarding } from '../lib/onboarding';
 import { GO_TO } from '../lib/shortcuts';
-import { toggleTheme } from '../lib/theme';
+import { PALETTES, setPalette, toggleTheme } from '../lib/theme';
 import { Dialog } from './Dialog';
 import { useStartTour } from './onboarding/useStartTour';
 import { ErrorText } from './ui';
@@ -133,6 +133,15 @@ export function CommandPalette({ onClose, onHelp }: { onClose: () => void; onHel
     }
     const actions: Item[] = [
       { id: 'theme', label: 'Toggle dark mode', group: 'Actions', run: () => toggleTheme() },
+      ...PALETTES.map((p) => ({
+        id: `palette-${p.id}`,
+        label: `Colours: ${p.label}`,
+        group: 'Actions',
+        run: () => {
+          setPalette(p.id);
+          onClose();
+        },
+      })),
       {
         id: 'help',
         label: 'Keyboard shortcuts',

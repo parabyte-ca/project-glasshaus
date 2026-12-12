@@ -1,6 +1,6 @@
 # Security baseline (OWASP ASVS 4.0 Level 2)
 
-How LANTIX Projects meets the ASVS L2 areas that apply to it, and what operators must do.
+How LANTIX Projex meets the ASVS L2 areas that apply to it, and what operators must do.
 
 | Area | Implementation |
 | --- | --- |

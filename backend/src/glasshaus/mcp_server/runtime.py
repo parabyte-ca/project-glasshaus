@@ -62,7 +62,7 @@ async def current_actor() -> Actor:
                 _stdio_actor = resolved[0]
     if _stdio_actor is not None:
         return _stdio_actor
-    raise Unauthenticated("authentication required: sign in with OAuth or send a LANTIX Projects API token")
+    raise Unauthenticated("authentication required: sign in with OAuth or send a LANTIX Projex API token")
 
 
 def has_scope(actor: Actor, scope: Scope) -> bool:

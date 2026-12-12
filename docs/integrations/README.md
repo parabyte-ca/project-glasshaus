@@ -1,6 +1,6 @@
 # Connecting AI assistants (MCP)
 
-LANTIX Projects runs a Model Context Protocol server in its own container (`mcp`, port **8472**,
+LANTIX Projex runs a Model Context Protocol server in its own container (`mcp`, port **8472**,
 endpoint `/mcp`, Streamable HTTP). It exposes the same capabilities as the REST API through the same
 service layer, so permissions are identical: an assistant can only see and change what you can, limited
 further by the scopes you grant it. See [the coverage matrix](../coverage-matrix.md) for every tool.
@@ -12,7 +12,7 @@ are exercised by the conformance suite in `backend/tests/test_mcp_conformance.py
 
 | Method | When | How |
 | --- | --- | --- |
-| **OAuth 2.1** (recommended) | The MCP server is reached over **HTTPS**, or on `localhost` | The client discovers everything from `/mcp`: it registers itself (dynamic client registration), sends you to the LANTIX Projects consent page, and gets short-lived tokens (PKCE, rotating refresh tokens). Manage or disconnect apps under **Account → Connected apps**. |
+| **OAuth 2.1** (recommended) | The MCP server is reached over **HTTPS**, or on `localhost` | The client discovers everything from `/mcp`: it registers itself (dynamic client registration), sends you to the LANTIX Projex consent page, and gets short-lived tokens (PKCE, rotating refresh tokens). Manage or disconnect apps under **Account → Connected apps**. |
 | **API token** | Plain HTTP on your LAN, scripts, CI | Create one under **Account → API tokens** and send `Authorization: Bearer ghp_…`. |
 
 OAuth needs an HTTPS issuer. Put the MCP port behind your reverse proxy (Caddy, Traefik, nginx) and set
@@ -75,7 +75,7 @@ and `GLASSHAUS_MCP_URL` from the environment.
 
 Preferred: **Tools → Add a tool → New tool → Model Context Protocol**, server URL
 `https://mcp.glasshaus.example.com/mcp`, authentication **OAuth 2.0 → Dynamic discovery**. Copilot Studio
-registers itself and users approve access on the LANTIX Projects consent page.
+registers itself and users approve access on the LANTIX Projex consent page.
 
 If your tenant requires a custom connector, import
 [`copilot-studio/glasshaus-mcp-connector.yaml`](copilot-studio/glasshaus-mcp-connector.yaml) in Power

@@ -122,10 +122,10 @@ export const api = createClient<paths>({ baseUrl: window.location.origin, fetch:
 /** Unwrap an openapi-fetch result, throwing ApiError (RFC 9457 detail) on failure. */
 /** What to tell people when a request fails for a reason they can't fix by changing their input. */
 export function plainStatus(status: number): string {
-  if (status === 0) return "Can't reach LANTIX Projects. Check your connection and try again.";
+  if (status === 0) return "Can't reach LANTIX Projex. Check your connection and try again.";
   if (status === 429) return 'Too many requests at once. Wait a moment and try again.';
   if (status === 502 || status === 503 || status === 504)
-    return 'LANTIX Projects is unavailable right now (it may be updating). Try again in a minute.';
+    return 'LANTIX Projex is unavailable right now (it may be updating). Try again in a minute.';
   if (status >= 500)
     return 'Something went wrong on the server. Try again, or tell your administrator if it keeps happening.';
   if (status === 404) return "That couldn't be found. It may have been deleted or moved.";

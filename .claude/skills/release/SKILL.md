@@ -1,9 +1,9 @@
 ---
 name: release
-description: Cut a LANTIX Projects release (version bump, changelog, generated files, checks, local stack and e2e, PR). Use when finishing a feature batch or when asked to "release", "bump the version" or "ship 0.x".
+description: Cut a LANTIX Projex release (version bump, changelog, generated files, checks, local stack and e2e, PR). Use when finishing a feature batch or when asked to "release", "bump the version" or "ship 0.x".
 ---
 
-# Releasing LANTIX Projects
+# Releasing LANTIX Projex
 
 One release per PR. Minor version for features, patch for fixes.
 

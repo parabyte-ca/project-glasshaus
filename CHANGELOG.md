@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.31.0] - 2026-12-12
+
+### Added
+- Choose a colour palette alongside light, dark and system mode: LANTIX (the default), Ocean (the earlier blue and orange), Forest, Rose and Graphite. Pick them under Account, Appearance, or from the command palette. The choice is saved in this browser.
+- Mode now has a System option that follows your device and changes with it.
+
+### Changed
+- The app is now called LANTIX Projex and uses the LANTIX look: the five-bar mark, violet and gold on warm near-black, in the header, sign-in screen and app icon. Commands, settings and image names are unchanged.
+
 ## [0.30.1] - 2026-12-11
 
 ### Changed
@@ -1016,7 +1025,8 @@ Phase 0 — scaffold.
   smoke test, dependency/filesystem/image scanning and multi-arch image publishing on tags.
 - Dark mode, skip link and version display in the web shell.
 
-[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.30.1...HEAD
+[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.31.0...HEAD
+[0.31.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.30.1...v0.31.0
 [0.30.1]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.30.0...v0.30.1
 [0.30.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.29.1...v0.30.0
 [0.29.1]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.29.0...v0.29.1

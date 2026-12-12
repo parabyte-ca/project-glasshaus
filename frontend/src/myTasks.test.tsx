@@ -134,7 +134,7 @@ describe('device notifications', () => {
         <DeviceNotifications />
       </QueryClientProvider>,
     );
-    expect(await screen.findByText(/cannot show LANTIX Projects notifications/)).toBeInTheDocument();
+    expect(await screen.findByText(/cannot show LANTIX Projex notifications/)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Turn on notifications' })).not.toBeInTheDocument();
   });
 
@@ -147,6 +147,6 @@ describe('device notifications', () => {
         <DeviceNotifications />
       </QueryClientProvider>,
     );
-    expect(await screen.findByText(/add LANTIX Projects to your Home Screen/)).toBeInTheDocument();
+    expect(await screen.findByText(/add LANTIX Projex to your Home Screen/)).toBeInTheDocument();
   });
 });

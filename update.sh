@@ -110,7 +110,7 @@ main() {
   compose up -d --remove-orphans || { compose logs --tail 50 migrate; rollback; }
   wait_healthy 180 api worker mcp web || { compose logs --tail 50 migrate api; rollback; }
   rm -f "$GLASSHAUS_ROLLBACK_COMPOSE"
-  ok "LANTIX Projects ${new_version} is healthy (pre-update backup: $backup)"
+  ok "LANTIX Projex ${new_version} is healthy (pre-update backup: $backup)"
 }
 
 main "$@"

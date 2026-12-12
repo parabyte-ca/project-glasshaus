@@ -95,7 +95,7 @@ async def backup_watch(ctx: dict[str, Any]) -> int:
 
 
 async def release_check(ctx: dict[str, Any]) -> int:
-    """Look for a new LANTIX Projects release once a day and tell owners and admins."""
+    """Look for a new LANTIX Projex release once a day and tell owners and admins."""
     from glasshaus.updates import daily_check
 
     return await daily_check()

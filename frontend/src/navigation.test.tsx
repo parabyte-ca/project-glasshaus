@@ -37,11 +37,11 @@ describe('pages', () => {
     renderAt('/projects/WEB');
     await screen.findByText('Task 1');
     // The title is set in an effect, which can run after the page's first paint.
-    await waitFor(() => expect(document.title).toBe('Website · LANTIX Projects'));
+    await waitFor(() => expect(document.title).toBe('Website · LANTIX Projex'));
     window.history.pushState({}, '', '/nowhere');
     window.dispatchEvent(new PopStateEvent('popstate'));
     expect(await screen.findByRole('heading', { name: 'Not found' })).toBeInTheDocument();
-    await waitFor(() => expect(document.title).toBe('Not found · LANTIX Projects'));
+    await waitFor(() => expect(document.title).toBe('Not found · LANTIX Projex'));
   });
 
   it('says a missing project was not found instead of loading forever', async () => {

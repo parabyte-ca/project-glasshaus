@@ -91,7 +91,7 @@ class Settings(BaseSettings):
     smtp_security: Literal["starttls", "tls", "none"] = "starttls"
     smtp_username: str = ""
     smtp_password: SecretStr | None = None
-    smtp_from: str = "LANTIX Projects <glasshaus@localhost>"
+    smtp_from: str = "LANTIX Projex <glasshaus@localhost>"
     smtp_timeout_seconds: float = 30.0
 
     # Backup folder as seen inside the app containers (read-only), for Admin > Backups and the daily

@@ -1,4 +1,4 @@
-"""LANTIX Projects — self-hosted project management platform."""
+"""LANTIX Projex — self-hosted project management platform."""
 
 from glasshaus.version import __version__
 

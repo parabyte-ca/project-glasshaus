@@ -1,6 +1,6 @@
 # Phone: My tasks offline and notifications
 
-LANTIX Projects works as an app on phones and desktops (install it from the browser: **Add to Home Screen**
+LANTIX Projex works as an app on phones and desktops (install it from the browser: **Add to Home Screen**
 on iPhone and iPad, **Install app** in Chrome, Edge and Android).
 
 ## My tasks
@@ -28,7 +28,7 @@ browser's storage.
 
 ## Notifications on this device
 
-**Account → Notifications on this device → Turn on notifications** sends your LANTIX Projects notifications
+**Account → Notifications on this device → Turn on notifications** sends your LANTIX Projex notifications
 (mentions, assignments, report alerts, backup notices for admins) to this phone or computer, even when
 the app is closed. Tapping one opens the right page. **Send a test** checks it works; **Turn off on this
 device** stops it. Turn it on separately on each device (up to 10 per person; turning on an 11th
@@ -38,8 +38,8 @@ off all their devices.
 Requirements:
 
 - **HTTPS.** Browsers only allow notifications on an `https://` address (or `localhost`). Put
-  LANTIX Projects behind your reverse proxy with a certificate and set `GLASSHAUS_PUBLIC_URL` to it.
-- **iPhone and iPad** (iOS 16.4 or later): add LANTIX Projects to the Home Screen first, open it from there,
+  LANTIX Projex behind your reverse proxy with a certificate and set `GLASSHAUS_PUBLIC_URL` to it.
+- **iPhone and iPad** (iOS 16.4 or later): add LANTIX Projex to the Home Screen first, open it from there,
   then turn notifications on. Safari tabs cannot get notifications.
 - **Outbound access** from the worker container to the browsers' push services:
   `fcm.googleapis.com` / `android.googleapis.com` (Chrome, Edge on Android, Android),

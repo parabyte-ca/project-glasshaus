@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router';
 
 import { api, unwrap } from '../api/client';
+import { LantixLogo } from '../components/LantixMark';
 import { Button, ErrorText, Field, Input } from '../components/ui';
 import { usePageTitle } from '../lib/pageTitle';
 
@@ -55,7 +56,8 @@ export function LoginPage() {
         onSubmit={submit}
         className="flex w-full max-w-sm flex-col gap-4 rounded-lg border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
       >
-        <h1 className="text-xl font-semibold">Sign in to LANTIX Projects</h1>
+        <LantixLogo className="text-xl" />
+        <h1 className="text-xl font-semibold">Sign in</h1>
         {params.get('signedOut') === 'password' && (
           <p
             role="status"

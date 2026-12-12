@@ -1,4 +1,4 @@
-"""System status: is everything LANTIX Projects depends on working, and is anything falling behind?
+"""System status: is everything LANTIX Projex depends on working, and is anything falling behind?
 
 ``collect()`` runs a set of checks (database, Redis, the worker, the job queue, event delivery,
 integrations, backups, disk space, updates). They feed three things:
@@ -214,7 +214,7 @@ def _backups(now: datetime) -> Check | None:
         return None
     found = backups.status(now)
     if not found.available:
-        return _check("backups", "Backups", "unknown", "The backup folder is not visible to LANTIX Projects.")
+        return _check("backups", "Backups", "unknown", "The backup folder is not visible to LANTIX Projex.")
     newest = found.latest[0] if found.latest else None
     age = (now - newest.created_at).total_seconds() if newest else -1.0
     metrics: dict[str, float] = {"newest_age_seconds": age, "count": found.count}
@@ -340,10 +340,10 @@ async def _alert(problems: list[Check], now: datetime) -> int:
                     await mail.send(
                         mail.Mail(
                             to=emails[uid],
-                            subject="LANTIX Projects needs attention",
+                            subject="LANTIX Projex needs attention",
                             text="\n".join(
                                 [
-                                    "LANTIX Projects found a problem:",
+                                    "LANTIX Projex found a problem:",
                                     "",
                                     *(f"- {m}" for m in lines),
                                     "",

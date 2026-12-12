@@ -43,14 +43,14 @@ install_schedule() {
   if [[ "$mode" == print ]]; then
     print_schedule "$self"
   elif [[ -d /etc/cron.d && -w /etc/cron.d ]] && { command -v cron || command -v crond; } >/dev/null 2>&1; then
-    printf '# LANTIX Projects upgrade helper (see %s)\n%s * * * * root %s --every %s >/dev/null 2>&1\n' \
+    printf '# LANTIX Projex upgrade helper (see %s)\n%s * * * * root %s --every %s >/dev/null 2>&1\n' \
       "$self" "$(cron_spec)" "$self" "$EVERY" > "$CRON_FILE"
     chmod 0644 "$CRON_FILE"
     ok "installed $CRON_FILE (every $EVERY minute(s))"
   elif [[ -d /run/systemd/system && -w "$UNIT_DIR" ]] && command -v systemctl >/dev/null; then
-    printf '[Unit]\nDescription=LANTIX Projects upgrade helper\n\n[Service]\nType=oneshot\nExecStart=%s --every %s\n' \
+    printf '[Unit]\nDescription=LANTIX Projex upgrade helper\n\n[Service]\nType=oneshot\nExecStart=%s --every %s\n' \
       "$self" "$EVERY" > "$UNIT_DIR/$UNIT.service"
-    printf '[Unit]\nDescription=Run the LANTIX Projects upgrade helper every %s minute(s)\n\n[Timer]\nOnCalendar=*:0/%s\nAccuracySec=5s\n\n[Install]\nWantedBy=timers.target\n' \
+    printf '[Unit]\nDescription=Run the LANTIX Projex upgrade helper every %s minute(s)\n\n[Timer]\nOnCalendar=*:0/%s\nAccuracySec=5s\n\n[Install]\nWantedBy=timers.target\n' \
       "$EVERY" "$EVERY" > "$UNIT_DIR/$UNIT.timer"
     systemctl daemon-reload
     systemctl enable --now "$UNIT.timer" >/dev/null

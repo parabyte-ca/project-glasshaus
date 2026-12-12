@@ -10,10 +10,10 @@ Use HTTPS in production (cookies become `Secure`, and IdPs usually require HTTPS
 
 1. Register a web application at the IdP with redirect URI
    `https://<glasshaus>/api/v1/auth/sso/oidc/callback` (shown on the provider card).
-2. Add the provider in LANTIX Projects: issuer URL (its `/.well-known/openid-configuration` must be reachable from
+2. Add the provider in LANTIX Projex: issuer URL (its `/.well-known/openid-configuration` must be reachable from
    the API container), client ID and client secret. Scopes default to `openid email profile`.
 
-LANTIX Projects uses the authorization code flow with PKCE (S256), `state` and `nonce`, validates the ID token
+LANTIX Projex uses the authorization code flow with PKCE (S256), `state` and `nonce`, validates the ID token
 signature against the IdP's JWKS, the issuer, audience and expiry, and refuses `email_verified: false`.
 
 ## SAML 2.0 (ADFS, Entra ID, Okta, Authentik, Shibboleth, …)
@@ -67,11 +67,11 @@ ends their sessions (their history is kept).
 
 Limits, so a leaked SCIM token or a compromised IdP cannot take over or lock out administrators:
 
-- Owner and admin accounts are managed in LANTIX Projects only: SCIM cannot change their email, `active` state or
+- Owner and admin accounts are managed in LANTIX Projex only: SCIM cannot change their email, `active` state or
   `externalId` (re-sending unchanged values, as IdPs do on every sync, is fine).
 - SCIM changes the email only of accounts it provisioned or adopted (an `externalId` is set); email
   changes end the person's sessions.
-- An account an admin deactivated in LANTIX Projects is not reactivated through SCIM. Groups are
+- An account an admin deactivated in LANTIX Projex is not reactivated through SCIM. Groups are
 workspaces: members become workspace members with the member role. Deleting a group removes its members
 but keeps the workspace and its projects.
 

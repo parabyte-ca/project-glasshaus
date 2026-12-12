@@ -10,6 +10,7 @@ import { SHORTCUTS, useShortcuts } from '../lib/shortcuts';
 import { NotificationsBell } from './NotificationsBell';
 import { OnboardingChecklist } from './onboarding/OnboardingChecklist';
 import { useStartTour } from './onboarding/useStartTour';
+import { LantixLogo } from './LantixMark';
 import { ThemeToggle } from './ThemeToggle';
 import { TimerIndicator } from './TimeTracking';
 import { GhostButton } from './ui';
@@ -69,11 +70,8 @@ export function Layout() {
           >
             Menu
           </GhostButton>
-          <Link
-            to="/"
-            className="truncate text-lg font-semibold tracking-tight text-sky-700 dark:text-sky-400"
-          >
-            <span className="text-slate-600 dark:text-slate-400">LANTIX </span>Projects
+          <Link to="/" aria-label="LANTIX Projex home" className="min-w-0 text-lg">
+            <LantixLogo />
           </Link>
         </div>
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
@@ -191,7 +189,7 @@ export function Layout() {
             v{version.data.version} ({version.data.build})
           </span>
         )}
-        <span aria-live="polite">{version.isError && 'LANTIX Projects is unavailable right now.'}</span>
+        <span aria-live="polite">{version.isError && 'LANTIX Projex is unavailable right now.'}</span>
       </footer>
     </div>
   );

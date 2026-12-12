@@ -3,15 +3,68 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * House style (from ghsystems.com: #000 page, #121212/#212121/#303030 panels, #1c75bc buttons (sky-700 is a touch deeper so links keep AA contrast on cards),
- * #00aeef bright blue, #ff8900 orange, Inter): near-black surfaces, a clear blue for actions and links, orange for highlights, and
- * Inter with heavy headings. The app's slate and sky utilities are remapped here, so every screen
- * picks the palette up without per-component changes. Text pairs keep WCAG AA contrast:
- * slate-600 and slate-500 on white, slate-400 on black, sky-700 under white text, sky-400 on black.
+ * LANTIX brand: violet #8B62C8 and gold #A8883A on a warm near-black (#1A1A1A). The app's slate and sky
+ * utilities are remapped here, so every screen picks the palette up without per-component changes
+ * (sky is the action and link colour, so here it is the violet ramp; accent is the gold). Text pairs keep
+ * WCAG AA contrast: slate-600 and slate-500 on white, slate-400 on near-black, sky-700 under white text and
+ * on cards, sky-400 on near-black, gold text on white only in accent-700. The earlier blue and orange house
+ * style is kept as the "Ocean" palette below.
  */
 @theme static {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
 
+  --color-slate-50: #f7f6f5;
+  --color-slate-100: #efeeec;
+  --color-slate-200: #e3e1de;
+  --color-slate-300: #cfccc8;
+  --color-slate-400: #a8a49f;
+  --color-slate-500: #6d6963;
+  --color-slate-600: #524f4a;
+  --color-slate-700: #34322e;
+  --color-slate-800: #242220;
+  --color-slate-900: #1a1a1a;
+  --color-slate-950: #121110;
+
+  --color-sky-50: #f6f1fc;
+  --color-sky-100: #ece2f8;
+  --color-sky-200: #d9c7f1;
+  --color-sky-300: #c0a4e6;
+  --color-sky-400: #a888dc;
+  --color-sky-500: #8b62c8;
+  --color-sky-600: #7549b0;
+  --color-sky-700: #5f3a94;
+  --color-sky-800: #4c2f78;
+  --color-sky-900: #3a2459;
+  --color-sky-950: #21143a;
+
+  /* Highlight: section labels and the active page. Light text needs the darker shade for contrast. */
+  --color-accent-400: #c9a652;
+  --color-accent-500: #a8883a;
+  --color-accent-700: #7a611f;
+
+  /* Headings and the surface of cards, so both read apart from body text and the page. */
+  --color-heading: #5f3a94;
+  --color-heading-dark: #c0a4e6;
+  --color-card: #f7f4fa;
+  --color-card-dark: #201e22;
+
+  /* The faint glow behind the page in dark mode. */
+  --glow: rgb(139 98 200 / 0.12);
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+/*
+ * Colour palettes. The default is the LANTIX brand above; each block below swaps the blue ("sky") ramp, the
+ * heading colours and the card surfaces. Set with <html data-palette="...">, which public/theme-init.js
+ * applies before first paint and src/lib/theme.ts changes. Contrast was checked for every palette:
+ * sky-700 under white text and on cards, sky-400 on black and on dark cards, and headings on cards all
+ * stay above 4.5:1 (WCAG AA). Keep that when adding one, and add its id to PALETTES in src/lib/theme.ts
+ * and public/theme-init.js.
+ */
+:root[data-palette='ocean'] {
   --color-slate-50: #f7f7f7;
   --color-slate-100: #efefef;
   --color-slate-200: #e2e2e2;
@@ -23,7 +76,6 @@
   --color-slate-800: #212121;
   --color-slate-900: #121212;
   --color-slate-950: #000000;
-
   --color-sky-50: #eef7fe;
   --color-sky-100: #d8ecfc;
   --color-sky-200: #b3dbf9;
@@ -35,21 +87,71 @@
   --color-sky-800: #155d96;
   --color-sky-900: #114a78;
   --color-sky-950: #0a2a47;
-
-  /* Highlight: section labels and the active page. Light text needs the darker shade for contrast. */
   --color-accent-400: #ff8900;
   --color-accent-500: #ff8900;
   --color-accent-700: #b45309;
-
-  /* Headings and the surface of cards, so both read apart from body text and the page. */
   --color-heading: #0f6b73;
   --color-heading-dark: #4fd1d9;
   --color-card: #f1f6f6;
   --color-card-dark: #111616;
+  --glow: rgb(255 138 0 / 0.1);
 }
 
-:root {
-  color-scheme: light dark;
+:root[data-palette='forest'] {
+  --color-sky-50: #ecfdf5;
+  --color-sky-100: #d1fae5;
+  --color-sky-200: #a7f3d0;
+  --color-sky-300: #6ee7b7;
+  --color-sky-400: #34d399;
+  --color-sky-500: #10b981;
+  --color-sky-600: #059669;
+  --color-sky-700: #047857;
+  --color-sky-800: #065f46;
+  --color-sky-900: #064e3b;
+  --color-sky-950: #022c22;
+  --color-heading: #065f46;
+  --color-heading-dark: #6ee7b7;
+  --color-card: #f0f7f4;
+  --color-card-dark: #101613;
+  --glow: rgb(16 185 129 / 0.1);
+}
+
+:root[data-palette='rose'] {
+  --color-sky-50: #fff1f2;
+  --color-sky-100: #ffe4e6;
+  --color-sky-200: #fecdd3;
+  --color-sky-300: #fda4af;
+  --color-sky-400: #fb7185;
+  --color-sky-500: #f43f5e;
+  --color-sky-600: #e11d48;
+  --color-sky-700: #be123c;
+  --color-sky-800: #9f1239;
+  --color-sky-900: #881337;
+  --color-sky-950: #4c0519;
+  --color-heading: #9f1239;
+  --color-heading-dark: #fda4af;
+  --color-card: #fbf3f4;
+  --color-card-dark: #181112;
+  --glow: rgb(244 63 94 / 0.1);
+}
+
+:root[data-palette='graphite'] {
+  --color-sky-50: #fafafa;
+  --color-sky-100: #f5f5f5;
+  --color-sky-200: #e5e5e5;
+  --color-sky-300: #d4d4d4;
+  --color-sky-400: #a3a3a3;
+  --color-sky-500: #737373;
+  --color-sky-600: #525252;
+  --color-sky-700: #404040;
+  --color-sky-800: #262626;
+  --color-sky-900: #171717;
+  --color-sky-950: #0a0a0a;
+  --color-heading: #262626;
+  --color-heading-dark: #e5e5e5;
+  --color-card: #f5f5f5;
+  --color-card-dark: #161616;
+  --glow: rgb(212 212 212 / 0.06);
 }
 
 /* The page background follows the theme even where content is wider than the layout. */
@@ -77,9 +179,9 @@
     color: var(--color-heading-dark);
   }
 
-  /* Dark mode: a faint warm glow behind the page, as on the house site. */
+  /* Dark mode: a faint glow behind the page in the palette's colour. */
   .dark body {
-    background-image: radial-gradient(60rem 40rem at -10% 45%, rgb(255 138 0 / 0.1), transparent 70%);
+    background-image: radial-gradient(60rem 40rem at -10% 45%, var(--glow), transparent 70%);
     background-attachment: fixed;
   }
 

@@ -1,6 +1,6 @@
 # Accessibility
 
-LANTIX Projects targets **WCAG 2.1 level AA**.
+LANTIX Projex targets **WCAG 2.1 level AA**.
 
 ## How it is checked
 
@@ -52,7 +52,7 @@ Automated tools find roughly a third of issues. Before a release, also check by 
 - Small controls are at least 24 × 24 px; *Reduce motion* turns off animation and smooth scrolling.
 - Scrolling regions (board, table, timeline, wide tables) are focusable so they scroll with the keyboard.
 - Colour is never the only signal (status names, severity labels, text with every chart colour); text
-  contrast is at least 4.5:1 in both themes. The palette lives in `frontend/src/index.css` (`@theme`);
+  contrast is at least 4.5:1 in both themes and in every colour palette. The palettes live in `frontend/src/index.css` (`@theme`);
   the comment there lists the text and background pairs it was checked for.
 - Keyboard shortcuts are single keys only outside text fields and can be ignored entirely; everything
   has a visible control too. Press **?** for the list.

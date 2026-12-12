@@ -60,7 +60,7 @@ GLASSHAUS_SMTP_PORT=587
 GLASSHAUS_SMTP_SECURITY=starttls           # starttls (587), tls (465) or none (local relay)
 GLASSHAUS_SMTP_USERNAME=reports@example.com
 GLASSHAUS_SMTP_PASSWORD=…                  # an app password where the provider offers one
-GLASSHAUS_SMTP_FROM=LANTIX Projects <reports@example.com>
+GLASSHAUS_SMTP_FROM=LANTIX Projex <reports@example.com>
 ```
 
 The worker sends due emails once a minute. Office 365 needs SMTP AUTH turned on for the sending
@@ -85,7 +85,7 @@ has **Ask about this report**.
 
 1. The assistant picks one of your saved reports by name, or fills in a report definition from the
    same lists as the builder.
-2. LANTIX Projects runs it with your access.
+2. LANTIX Projex runs it with your access.
 3. The assistant writes a short answer from that table. The table or chart is shown beside it, and
    **Open in the report builder** lets you adjust and save it.
 

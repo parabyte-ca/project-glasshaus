@@ -26,7 +26,7 @@ async def get_current_user(ctx: Ctx) -> UserRead:
 @router.get(
     "/users/me/export",
     response_class=Response,
-    summary="Download everything LANTIX Projects holds about you (a zip of JSON Lines files)",
+    summary="Download everything LANTIX Projex holds about you (a zip of JSON Lines files)",
 )
 async def export_me(ctx: Ctx) -> Response:
     assert ctx.actor.user_id is not None
