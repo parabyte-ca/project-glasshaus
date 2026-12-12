@@ -89,8 +89,7 @@ backup_image_ready() {
     && compose run --rm --no-deps -T --entrypoint age backup --version >/dev/null 2>&1
 }
 
-# ensure_backup_key -> generate the age key that encrypts backups, once (setup.sh and update.sh)
-# upgrade_dir -> the host folder shared with the API for upgrades started in Admin > Updates.
+# upgrade_dir -> the request inbox: the only folder the app (a container) can write.
 upgrade_dir() {
   local dir
   dir="$(get_env GLASSHAUS_UPGRADE_FOLDER)"
@@ -99,14 +98,91 @@ upgrade_dir() {
   printf '%s\n' "$dir"
 }
 
-# ensure_upgrade_dir -> create the upgrade folder, writable by the app (uid 10001) and root only.
-ensure_upgrade_dir() {
+# upgrade_status_dir -> where the host agent writes status and logs; the app mounts it read-only.
+upgrade_status_dir() {
   local dir
-  dir="$(upgrade_dir)"
-  mkdir -p "$dir"
+  dir="$(get_env GLASSHAUS_UPGRADE_STATUS_FOLDER)"
+  dir="${dir:-./upgrade-status}"
+  [[ "$dir" == /* ]] || dir="$ROOT_DIR/${dir#./}"
+  printf '%s\n' "$dir"
+}
+
+# state_dir -> root-only rollback records and locks; never mounted into a container.
+state_dir() { printf '%s\n' "$ROOT_DIR/.state"; }
+
+# ensure_upgrade_dir -> create the three upgrade folders with their owners and modes.
+ensure_upgrade_dir() {
+  local inbox status state
+  inbox="$(upgrade_dir)"; status="$(upgrade_status_dir)"; state="$(state_dir)"
+  mkdir -p "$inbox" "$status" "$state"
   if [[ "$(id -u)" == 0 ]]; then
-    chown 10001:10001 "$dir" && chmod 0770 "$dir"
+    chown 10001:10001 "$inbox" && chmod 0770 "$inbox"
+    chown root:root "$status" "$state" && chmod 0755 "$status" && chmod 0700 "$state"
   fi
+}
+
+# --- Release verification ----------------------------------------------------------------------
+# Pinned cosign image for hosts without a cosign binary (v2.6.6).
+COSIGN_IMAGE="gcr.io/projectsigstore/cosign@sha256:c0a27beac000421ab241a3e6e5a26e2abf4a1b33b984303f32712903a120b9d5"
+RELEASE_IMAGES=(glasshaus glasshaus-web glasshaus-backup)
+
+# run_cosign ARGS... -> the host's cosign (or GLASSHAUS_COSIGN), else the pinned container image
+run_cosign() {
+  if [[ -n "${GLASSHAUS_COSIGN:-}" ]]; then "$GLASSHAUS_COSIGN" "$@"
+  elif command -v cosign >/dev/null 2>&1; then cosign "$@"
+  else
+    local cfg="${DOCKER_CONFIG:-$HOME/.docker}"
+    mkdir -p "$cfg"
+    docker run --rm -e DOCKER_CONFIG=/dockercfg -v "$cfg:/dockercfg:ro" "$COSIGN_IMAGE" "$@"
+  fi
+}
+
+# verify_release_images VERSION [COMMIT] -> 0 when every release image for VERSION was signed by this
+# repository's release workflow for a tag (and was built from COMMIT, when given).
+verify_release_images() {
+  local version="$1" commit="${2:-}" registry repo identity image digest rev name
+  [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { warn "bad version: $version"; return 1; }
+  registry="${GLASSHAUS_REGISTRY:-$(get_env GLASSHAUS_REGISTRY)}"; registry="${registry:-ghcr.io/parabyte-ca}"
+  repo="${GLASSHAUS_SIGNER_REPO:-parabyte-ca/project-glasshaus}"
+  identity="^https://github.com/${repo}/\.github/workflows/release\.yml@refs/tags/v[0-9]+\.[0-9]+\.[0-9]+\$"
+  for name in "${RELEASE_IMAGES[@]}"; do
+    image="${registry}/${name}:${version}"
+    docker pull -q "$image" >/dev/null 2>&1 || { warn "cannot pull $image"; return 1; }
+    digest="$(docker image inspect -f '{{range .RepoDigests}}{{println .}}{{end}}' "$image" 2>/dev/null \
+      | grep -m 1 "^${registry}/${name}@sha256:")" || { warn "no registry digest for $image"; return 1; }
+    run_cosign verify "$digest" --certificate-identity-regexp "$identity" \
+      --certificate-oidc-issuer https://token.actions.githubusercontent.com >/dev/null 2>&1 \
+      || { warn "signature check FAILED for $image"; return 1; }
+    if [[ -n "$commit" ]]; then
+      rev="$(docker image inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image" 2>/dev/null)"
+      [[ -n "$rev" && "$rev" == "$commit" ]] \
+        || { warn "$image was built from ${rev:-an unknown revision}, not the tag commit ${commit:0:12}"; return 1; }
+    fi
+    ok "verified $name:$version"
+  done
+}
+
+# --- Deployment state (.state/deployed.env: key=value, parsed, never sourced) -------------------
+state_get() {  # state_get KEY -> value
+  local f; f="$(state_dir)/deployed.env"
+  [[ -f "$f" ]] || return 0
+  awk -F= -v k="$1" '$1 == k { sub(/^[^=]*=/, ""); v = $0 } END { print v }' "$f"
+}
+
+state_set() {  # state_set KEY VALUE [KEY VALUE]...
+  local dir f tmp key
+  dir="$(state_dir)"; f="$dir/deployed.env"
+  mkdir -p "$dir"; chmod 0700 "$dir" 2>/dev/null || true
+  tmp="$(mktemp "$f.XXXXXX")"
+  if [[ -f "$f" ]]; then cp "$f" "$tmp"; fi
+  while (( $# )); do
+    key="$1"
+    [[ "$key" =~ ^[a-z_]+$ ]] || die "bad state key: $key"
+    awk -F= -v k="$key" -v v="$2" '$1 == k { print k "=" v; found = 1; next } { print } END { if (!found) print k "=" v }' \
+      "$tmp" > "$tmp.n" && mv "$tmp.n" "$tmp"
+    shift 2
+  done
+  chmod 0600 "$tmp"; mv "$tmp" "$f"
 }
 
 ensure_backup_key() {

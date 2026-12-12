@@ -34,3 +34,5 @@ test-results/
 # Local Redis snapshots
 dump.rdb
 upgrade/
+upgrade-status/
+/.state/

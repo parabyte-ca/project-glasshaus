@@ -88,7 +88,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: shellcheck
-        run: shellcheck -x setup.sh update.sh scripts/*.sh
+        run: shellcheck -x setup.sh update.sh scripts/*.sh scripts/tests/*.sh
+      - name: upgrade agent tests
+        run: sudo scripts/tests/upgrade-agent.test.sh
       - name: Version consistency
         run: scripts/check-version.sh
       - name: Every release is tagged

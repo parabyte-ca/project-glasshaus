@@ -6,7 +6,7 @@ Self-hosted, web-based project management with first-class AI and MCP extensibil
 Every capability is delivered through one service layer and exposed identically via REST (OpenAPI 3.1),
 webhooks and an MCP server.
 
-> **Status:** v0.31.0. See [CHANGELOG.md](CHANGELOG.md) for what each release added and the [roadmap](#roadmap) for what is next.
+> **Status:** v0.32.0. See [CHANGELOG.md](CHANGELOG.md) for what each release added and the [roadmap](#roadmap) for what is next.
 
 ## Contents
 
@@ -154,8 +154,8 @@ lists every setting (server, in-app Admin, host and secrets) with its options. T
 | `GLASSHAUS_AI_RATE_LIMIT_PER_MINUTE` | `10` | AI requests per person per minute (0 disables) |
 | `GLASSHAUS_BACKUP_DIR` | `./backups` | Host directory for database dumps |
 | `GLASSHAUS_UPDATE_CHECK` | `true` | Check GitHub once a day for a new release and tell owners and admins |
-| `GLASSHAUS_UPGRADE_FOLDER` | `./upgrade` | Host folder shared with the upgrade helper (upgrades from Admin → Updates) |
-| `GLASSHAUS_UPGRADE_ARGS` | *(empty)* | Extra `update.sh` options for upgrades started from the app (`--pull`, `--skip-preflight`) |
+| `GLASSHAUS_UPGRADE_FOLDER` | `./upgrade` | Request inbox for upgrades from Admin → Updates (the app writes only here); status goes to `GLASSHAUS_UPGRADE_STATUS_FOLDER` (`./upgrade-status`, read-only in the app) |
+| `GLASSHAUS_UPGRADE_ARGS` | *(empty)* | Extra `update.sh` options for upgrades started from the app (`--pull`, `--build`, `--skip-preflight`) |
 | `GLASSHAUS_BACKUP_INTERVAL_HOURS` | `24` | Scheduled backup interval |
 | `GLASSHAUS_BACKUP_RETENTION_DAYS` | `14` | Days to keep scheduled backups |
 | `GLASSHAUS_BACKUP_KEY` | *generated* | age key that encrypts backups. **Keep a copy off the server**: encrypted backups cannot be restored without it |
@@ -388,10 +388,14 @@ problem. Prometheus can scrape the same numbers from `/metrics` on the API port.
 ## Upgrading
 
 ```bash
-./update.sh           # git pull + rebuild;  --pull uses published images;  --no-git skips git pull
+sudo ./update.sh                  # the latest release tag
+sudo ./update.sh --version 0.32.0 # a specific release;  --pull / --build choose images or source
+sudo ./update.sh --rollback       # undo the last update (restores the pre-update backup)
 ```
 
-`update.sh` backs up the database, fetches the new version and builds or pulls images. Then a
+`update.sh` upgrades to a release tag. It pulls the release images and checks their Sigstore signature and
+build revision **before** changing anything (falling back to a source build with a warning; `--pull` refuses
+to, `--build` skips the registry), then backs up the database. Then a
 **pre-flight check** restores that backup into a scratch database, lets the new release migrate it and
 starts the new API against it; only if the API becomes ready does the real upgrade go ahead. If the
 pre-flight fails, nothing is changed and the running version keeps going (`--skip-preflight` skips it).
@@ -405,17 +409,19 @@ and **Admin → Updates** shows the release notes. Owners can upgrade from there
 set up on the server (once):
 
 ```bash
-sudo ./scripts/upgrade-agent.sh --install   # every 15 minutes via cron or a systemd timer
+sudo ./scripts/upgrade-agent.sh --install   # every 15 minutes: TrueNAS cron job, cron, or systemd timer
 ```
 
-The helper only acts when an owner presses **Upgrade**: it runs `update.sh` (with everything above) and
-writes its progress and log back to the Admin page. The app itself never gets Docker or root access: it
-can only leave a request in the upgrade folder. See [docs/upgrades.md](docs/upgrades.md).
+The helper only acts when an owner presses **Upgrade**: it runs `update.sh --version` (with everything above)
+and writes its progress and log back to the Admin page. The app itself never gets Docker or root access: it
+can only leave a request in the upgrade inbox, and sees the helper's status read-only. See
+[docs/upgrades.md](docs/upgrades.md).
 
 Version-specific upgrade notes:
 
 | Version | Notes |
 | --- | --- |
+| 0.32.0 | The first upgrade to 0.32 runs the older `update.sh`, so it is not signature-checked; later ones are. Afterwards, `sudo ./update.sh` creates `upgrade-status/` and `.state/`. If you use Admin → Updates, run `sudo ./scripts/upgrade-agent.sh --install` once (on TrueNAS the helper also moves an old `/etc/cron.d` entry into a TrueNAS cron job by itself). |
 | 0.26.0 | `sudo ./update.sh` as usual; it creates the `upgrade` folder (owned by uid 10001). To upgrade from Admin → Updates afterwards, run `sudo ./scripts/upgrade-agent.sh --install` once. |
 | 0.23.0 | `./update.sh` as usual. The migration enables the `pg_trgm` extension (built into PostgreSQL) and adds three indexes; on very large databases it may take a minute. |
 | 0.22.0 | `./update.sh` builds a new `backup` image and creates `GLASSHAUS_BACKUP_KEY` in `.env`: **copy it somewhere safe**. Backups from now on are encrypted (`.dump.age`). The audit log becomes append-only (existing entries are sealed); audit retention is at least 30 days. Activity history now defaults to 2 years (organizations on "forever" move to 730 days; change it in Admin → Data & retention). Comment text is removed from past activity entries. With `--pull`, the `glasshaus-backup` image is pulled too. |

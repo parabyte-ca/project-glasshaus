@@ -117,6 +117,15 @@ def _dir() -> Path | None:
     return Path(configured) if configured else None
 
 
+def _status_dir() -> Path | None:
+    """Where the host agent writes status and logs: the read-only status folder once the agent has used it,
+    else the single shared folder older installs have."""
+    configured = get_settings().upgrade_status_dir
+    if configured and (Path(configured) / "agent.json").is_file():
+        return Path(configured)
+    return _dir()
+
+
 def _read_json(path: Path) -> dict[str, Any] | None:
     try:
         if path.stat().st_size > 64 * 1024:
@@ -219,7 +228,7 @@ async def daily_check() -> int:
 
 
 def _helper(now: datetime) -> Helper:
-    folder = _dir()
+    folder = _status_dir()
     if folder is None or not folder.is_dir():
         return Helper(configured=False, connected=False)
     agent = _read_json(folder / "agent.json") or {}
@@ -261,7 +270,8 @@ def _upgrade(now: datetime) -> UpgradeState | None:
                 "The upgrade helper never picked this request up. Check it is running, then try again."
             )
         return state
-    status = _read_json(folder / "status.json")
+    status_folder = _status_dir() or folder
+    status = _read_json(status_folder / "status.json")
     if not status or status.get("state") not in ("running", "succeeded", "failed"):
         return None
     state = UpgradeState(
@@ -281,7 +291,7 @@ def _upgrade(now: datetime) -> UpgradeState | None:
 
 
 def _log_tail() -> str | None:
-    folder = _dir()
+    folder = _status_dir()
     if folder is None:
         return None
     try:

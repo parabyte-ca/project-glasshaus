@@ -1,18 +1,21 @@
 #!/usr/bin/env bash
 # LANTIX Projex first-run installer. Idempotent: safe to re-run at any time.
-#   ./setup.sh [--demo] [--pull] [--no-start]
+#   ./setup.sh [--demo] [--pull|--build] [--no-start]
+# Default: use the signed release images when this checkout is exactly a release tag (signature checked),
+# otherwise build from source. --pull refuses to build; --build never pulls.
 set -euo pipefail
 # shellcheck source=scripts/lib.sh
 source "$(dirname "$0")/scripts/lib.sh"
 cd "$ROOT_DIR"
 
-DEMO=0 PULL=0 START=1
+DEMO=0 PULL=0 BUILD=0 START=1
 for arg in "$@"; do
   case "$arg" in
     --demo) DEMO=1 ;;
     --pull) PULL=1 ;;
+    --build) BUILD=1 ;;
     --no-start) START=0 ;;
-    -h|--help) sed -n '2,3p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,5p' "$0"; exit 0 ;;
     *) die "unknown option: $arg" ;;
   esac
 done
@@ -47,11 +50,26 @@ for var in GLASSHAUS_WEB_PORT GLASSHAUS_API_PORT GLASSHAUS_MCP_PORT; do
   fi
 done
 
-if [[ "$PULL" == 1 ]]; then
-  info "Pulling images"; compose pull || die "image pull failed (run without --pull to build locally)"
-else
-  info "Building images"; compose build
+version="$(tr -d '[:space:]' < VERSION)"
+verified=0
+if [[ "$BUILD" == 0 ]]; then
+  commit=""
+  if [[ -d .git ]]; then
+    git fetch --tags --quiet origin 2>/dev/null || true
+    tag_commit="$(git rev-parse --verify --quiet "v${version}^{commit}" || true)"
+    # Only a checkout that is exactly the release tag may use the release images.
+    [[ -n "$tag_commit" && "$tag_commit" == "$(git rev-parse HEAD)" ]] && commit="$tag_commit"
+  fi
+  if [[ -d .git && -z "$commit" && "$PULL" == 0 ]]; then
+    info "This checkout is not the v${version} release; building from source"
+  else
+    info "Pulling and verifying the signed v${version} images"
+    if verify_release_images "$version" "$commit"; then verified=1
+    elif [[ "$PULL" == 1 ]]; then die "could not verify the release images (use --build to build from source)"
+    else warn "could not verify release images; building from source"; fi
+  fi
 fi
+if [[ "$verified" == 0 ]]; then info "Building images"; compose build; fi
 ensure_backup_key
 ensure_upgrade_dir
 
