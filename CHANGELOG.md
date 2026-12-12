@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.34.0] - 2026-12-12
+
+### Changed
+- New app icon: board tiles arranged as a P, in the violet and gold of the LANTIX stripes. It comes as an SVG, PNGs (192 and 512 px, a maskable version, and an Apple touch icon), a favicon built for 16 px, and a monochrome notification badge. Installed apps and phone notifications now use the PNGs.
+
 ## [0.33.0] - 2026-12-12
 
 ### Added
@@ -1054,7 +1059,8 @@ Phase 0 — scaffold.
   smoke test, dependency/filesystem/image scanning and multi-arch image publishing on tags.
 - Dark mode, skip link and version display in the web shell.
 
-[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.33.0...HEAD
+[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.34.0...HEAD
+[0.34.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.33.0...v0.34.0
 [0.33.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.32.1...v0.33.0
 [0.32.1]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.32.0...v0.32.1
 [0.32.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.31.0...v0.32.0

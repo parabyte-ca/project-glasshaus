@@ -2,7 +2,7 @@
 // It caches only static files (the page shell, hashed /assets/, icons). API, SCIM, health and
 // WebSocket traffic always goes to the network and is never stored, so no project data is cached.
 const CACHE = 'glasshaus-shell-v2';
-const SHELL = ['/', '/manifest.webmanifest', '/icon.svg', '/theme-init.js'];
+const SHELL = ['/', '/manifest.webmanifest', '/icon.svg', '/favicon.svg', '/theme-init.js'];
 const NETWORK_ONLY = /^\/(api|scim|healthz|readyz|nginx-health)(\/|$)/;
 
 self.addEventListener('install', (event) => {
@@ -103,8 +103,8 @@ self.addEventListener('push', (event) => {
     self.registration.showNotification(data.title || 'LANTIX Projex', {
       body: data.body || '',
       tag: data.tag || undefined,
-      icon: '/icon.svg',
-      badge: '/icon.svg',
+      icon: '/icon-192.png',
+      badge: '/badge-96.png',
       data: { url },
     }),
   );
