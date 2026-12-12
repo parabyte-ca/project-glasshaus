@@ -249,7 +249,7 @@ export function People() {
                           Reset password
                         </GhostButton>
                         <GhostButton
-                          aria-label={`Sign out ${u.name} everywhere`}
+                          aria-label={`Sign out everywhere: ${u.name}`}
                           onClick={() => signOut.mutate(u.id)}
                         >
                           Sign out everywhere
@@ -257,7 +257,7 @@ export function People() {
                         <a
                           href={`/api/v1/admin/users/${u.id}/export`}
                           download
-                          aria-label={`Download ${u.name}’s data`}
+                          aria-label={`Download data: ${u.name}`}
                           className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-100 dark:border-slate-600 dark:hover:bg-slate-800"
                         >
                           Download data

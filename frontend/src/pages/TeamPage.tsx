@@ -116,7 +116,7 @@ function PersonCard({ m, onOpen }: { m: Member; onOpen: () => void }) {
               ` · ${m.level === 2 ? 'reports to one of your reports' : `${m.level} levels down`}`}
           </p>
         </div>
-        <GhostButton onClick={onOpen} aria-label={`See ${m.name}'s tasks`}>
+        <GhostButton onClick={onOpen} aria-label={`See tasks: ${m.name}`}>
           See tasks
         </GhostButton>
       </div>

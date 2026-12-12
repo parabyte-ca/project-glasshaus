@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.36.2] - 2026-12-12
+
+### Fixed
+- Four buttons ("Post now" for scheduled channel posts, "See tasks" on My team, and "Sign out everywhere" and "Download data" on People) now have accessible names that start with the words on the button, as WCAG 2.5.3 (Label in Name) asks, so voice control ("click Post now") works and newer accessibility checkers pass. The person or item is named after a colon, for example "See tasks: Grace Hopper".
+
 ## [0.36.1] - 2026-12-12
 
 ### Fixed
@@ -1083,7 +1088,8 @@ Phase 0 — scaffold.
   smoke test, dependency/filesystem/image scanning and multi-arch image publishing on tags.
 - Dark mode, skip link and version display in the web shell.
 
-[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.36.1...HEAD
+[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.36.2...HEAD
+[0.36.2]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.36.1...v0.36.2
 [0.36.1]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.36.0...v0.36.1
 [0.36.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.35.0...v0.36.0
 [0.35.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.34.1...v0.35.0

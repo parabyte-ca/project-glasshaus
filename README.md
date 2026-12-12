@@ -2,7 +2,7 @@
 
 > Self-hosted project management with first-class AI and MCP extensibility.
 
-![Version](https://img.shields.io/badge/version-0.36.1-blue)
+![Version](https://img.shields.io/badge/version-0.36.2-blue)
 
 > Formerly Project Glasshaus. Commands, settings, image names and API paths still use `glasshaus` for now (see [Update](#update)).
 

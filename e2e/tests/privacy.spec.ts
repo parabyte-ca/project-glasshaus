@@ -42,7 +42,7 @@ test("an admin erases a person after typing their email", async ({ page }) => {
   await page.goto("/admin");
   await page.getByLabel("Search people").fill(stamp);
   const download = page.getByRole("link", {
-    name: `Download Eve ${stamp}’s data`,
+    name: `Download data: Eve ${stamp}`,
   });
   await expect(download).toHaveAttribute(
     "href",
