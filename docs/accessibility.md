@@ -6,8 +6,8 @@ LANTIX Projex targets **WCAG 2.1 level AA**.
 
 - **Automated (every CI run):** the Playwright suite in [`e2e/`](../e2e) runs
   [axe-core](https://github.com/dequelabs/axe-core) with the WCAG 2.0/2.1 A and AA rules on every main
-  screen — sign-in, home, all five project layouts, the task drawer, report and settings, account, time,
-  workload, dashboards, portfolios, goals, every admin tab, the command palette and the shortcut help —
+  screen, sign-in, home, all five project layouts, the task drawer, report and settings, account, time,
+  workload, dashboards, portfolios, goals, every admin tab, the command palette and the shortcut help ,
   in both light and dark themes, plus a phone-sized viewport (which also checks nothing scrolls
   sideways). Any violation fails the build.
 - **Keyboard tests:** skip link, focus trapped in dialogs and returned on close, shortcuts and the

@@ -70,7 +70,7 @@ export function Backups() {
             <dt className="font-medium">Last restore drill</dt>
             <dd>
               {s.drill
-                ? `${s.drill.ok ? 'Passed' : 'Failed'} ${dateTime(s.drill.finished_at)} — ${s.drill.dump}, ${s.drill.tables} tables, ${s.drill.rows.users ?? 0} people, ${s.drill.rows.projects ?? 0} projects, ${s.drill.rows.tasks ?? 0} tasks, ${s.drill.seconds} s`
+                ? `${s.drill.ok ? 'Passed' : 'Failed'} ${dateTime(s.drill.finished_at)} - ${s.drill.dump}, ${s.drill.tables} tables, ${s.drill.rows.users ?? 0} people, ${s.drill.rows.projects ?? 0} projects, ${s.drill.rows.tasks ?? 0} tasks, ${s.drill.seconds} s`
                 : s.drill_days > 0
                   ? `None yet (runs every ${s.drill_days} days after a backup)`
                   : 'Turned off'}

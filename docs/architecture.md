@@ -5,8 +5,8 @@
 1. **One service layer.** REST routes, MCP tools, webhooks and background jobs are thin adapters over the
    same domain services. No capability exists only in the UI. The coverage matrix
    ([coverage-matrix.md](coverage-matrix.md)) is the contract.
-2. **Modular monolith.** Domain modules — `tasks`, `projects`, `automation`, `scheduling`, `resources`,
-   `reporting`, `identity`, `integrations` — own their models and services and talk to each other through
+2. **Modular monolith.** Domain modules, `tasks`, `projects`, `automation`, `scheduling`, `resources`,
+   `reporting`, `identity`, `integrations`, own their models and services and talk to each other through
    service interfaces and domain events, never each other's tables.
 3. **Events, not callbacks.** Domain services publish events; automations, webhooks, notifications, realtime
    fan-out and the audit log are consumers.

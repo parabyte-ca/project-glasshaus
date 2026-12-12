@@ -233,7 +233,7 @@ function NewObjective({ period, onCreated }: { period: string; onCreated: () => 
                     <option value="">Choose…</option>
                     {projects.data?.map((p) => (
                       <option key={p.id} value={p.id}>
-                        {p.key} — {p.name}
+                        {p.key}: {p.name}
                       </option>
                     ))}
                   </Select>

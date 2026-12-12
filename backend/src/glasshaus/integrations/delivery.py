@@ -136,7 +136,7 @@ async def render(session: AsyncSession, integration: Integration, event: dict[st
     text = _clip(facts["text"])
     quote = _clip(facts["quote"], 500) if facts.get("quote") else None
     if integration.kind == "slack":
-        line = f"{_slack_escape(text)} — <{facts['url']}|Open in LANTIX Projex>"
+        line = f"{_slack_escape(text)}: <{facts['url']}|Open in LANTIX Projex>"
         blocks: list[dict[str, Any]] = [{"type": "section", "text": {"type": "mrkdwn", "text": line}}]
         if quote:
             blocks.append(

@@ -1107,7 +1107,7 @@ describe('automations', () => {
     await userEvent.type(value, 'high, urgent');
     await userEvent.type(within(form).getByLabelText('Test against task (e.g. WEB-12)'), 'WEB-1');
     await userEvent.click(within(form).getByRole('button', { name: 'Dry run' }));
-    expect(await within(form).findByText('Conditions match — it would:')).toBeInTheDocument();
+    expect(await within(form).findByText('Conditions match, so it would:')).toBeInTheDocument();
     await userEvent.click(within(form).getByRole('button', { name: 'Create rule' }));
     await waitFor(() =>
       expect(created).toEqual({

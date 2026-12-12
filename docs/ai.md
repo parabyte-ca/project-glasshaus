@@ -111,7 +111,7 @@ try a larger model.
 - **Permissions:** every request runs as the person asking, so the assistant only sees what they can see
   (projects they cannot read return 404).
 - **Audit:** each request is recorded as `ai.summaries`, `ai.drafting`, `ai.risks`, `ai.search` or `ai.reports` with the
-  outcome, provider, model, token counts and duration — **not** the prompt or the answer.
+  outcome, provider, model, token counts and duration, **not** the prompt or the answer.
 - **Limits:** per-person rate limit, input caps (brief 4,000 characters, question 500) and output caps
   (15 drafts, 10 risks).
 - **Your provider's terms apply** to data sent to it. Use `openai` with a local model to keep everything

@@ -37,7 +37,7 @@ needs nothing extra. Output is kept in `.state/update.log`.
 restores the **pre-update database backup** and restarts. Anything saved since the update is lost, so it asks
 you to confirm (`--yes` skips the question). It works once per update; the record is in `.state/deployed.env`.
 
-See [Upgrading](../README.md#upgrading).
+See [Update](../README.md#update).
 
 ## Upgrading from the app
 

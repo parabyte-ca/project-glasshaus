@@ -168,7 +168,7 @@ export function TaskTime({ taskId, taskKey, users }: { taskId: string; taskKey: 
             <span>
               <strong className="tabular-nums">{formatMinutes(e.minutes)}</strong> ·{' '}
               {names.get(e.user_id) ?? 'Someone'} · {e.spent_on}
-              {e.note && <span className="text-slate-600 dark:text-slate-400"> — {e.note}</span>}
+              {e.note && <span className="text-slate-600 dark:text-slate-400">: {e.note}</span>}
             </span>
             <button
               type="button"

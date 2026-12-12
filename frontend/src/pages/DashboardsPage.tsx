@@ -348,7 +348,7 @@ function AddWidget({ onAdd }: { onAdd: (w: Widget) => void }) {
     chosenReport?.definition.chart === 'kpi' || chosenReport?.definition.group_by?.length === 0;
   const options =
     needs === 'project'
-      ? projects.data?.map((p) => [p.id, `${p.key} — ${p.name}`] as const)
+      ? projects.data?.map((p) => [p.id, `${p.key}: ${p.name}`] as const)
       : needs === 'portfolio'
         ? portfolios.data?.map((p) => [p.id, p.name] as const)
         : needs === 'report'
@@ -603,7 +603,7 @@ function DashboardView({ id }: { id: string }) {
       <ErrorText error={save.error ?? remove.error} />
       {widgets.length === 0 && (
         <p className="text-sm text-slate-600 dark:text-slate-400">
-          No widgets yet{canEdit ? ' — choose Edit to add some.' : '.'}
+          No widgets yet{canEdit ? '. Choose Edit to add some.' : '.'}
         </p>
       )}
       <div className="grid gap-4 md:grid-cols-3">

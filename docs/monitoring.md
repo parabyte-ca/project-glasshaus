@@ -17,7 +17,7 @@ the server hosts a single organization.
 | Slack, Teams and webhooks | a message gave up in the last 24 hours | — |
 | Backups | see [Backup and restore](../README.md#backup-and-restore) | no backup, an old backup, or a failed restore drill |
 | Disk space (backup disk) | under 15 % free | under 5 % free |
-| Version | — (shows when a new release is out) | — |
+| Version |, (shows when a new release is out) | — |
 
 Backups and disk space appear when the backup folder is mounted (`GLASSHAUS_BACKUP_STATUS_DIR`, set by
 `docker-compose.yml`).
