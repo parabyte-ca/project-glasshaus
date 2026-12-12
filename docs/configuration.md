@@ -192,8 +192,9 @@ See [upgrades.md](upgrades.md).
 | Variable | Default | Options | What it does |
 | --- | --- | --- | --- |
 | `GLASSHAUS_UPDATE_CHECK` | `true` | `true`, `false` | Check GitHub once a day for a new release and notify owners and admins. Only the version and notes come back; nothing about your server is sent. |
-| `GLASSHAUS_UPGRADE_FOLDER` | `./upgrade` | host path | Folder shared between the app and the host's upgrade helper, for upgrades started in **Admin → Updates**. |
-| `GLASSHAUS_UPGRADE_ARGS` | *(empty)* | `--pull` and/or `--skip-preflight` | Extra `update.sh` options for upgrades started from the app. `--pull` downloads published images instead of building. Anything else is ignored. |
+| `GLASSHAUS_UPGRADE_FOLDER` | `./upgrade` | host path | Request inbox: the only folder the app can write, for upgrades started in **Admin → Updates**. |
+| `GLASSHAUS_UPGRADE_STATUS_FOLDER` | `./upgrade-status` | host path | Where the host's upgrade helper writes status and logs. The app mounts it read-only. |
+| `GLASSHAUS_UPGRADE_ARGS` | *(empty)* | `--pull`, `--build` and/or `--skip-preflight` | Extra `update.sh` options for upgrades started from the app. `--pull` refuses to build, `--build` skips the registry. Anything else is ignored. |
 
 ### Monitoring
 
@@ -218,7 +219,8 @@ Compose file.
 | `GLASSHAUS_DATABASE_POOL_SIZE` | `10` | Connections per process. |
 | `GLASSHAUS_REDIS_URL` | the `redis` service | Redis connection. |
 | `GLASSHAUS_BACKUP_STATUS_DIR` | `/backups` | The backup folder as seen inside the containers (read-only), for Admin → Backups and the daily check. |
-| `GLASSHAUS_UPGRADE_DIR` | `/upgrade` | The upgrade folder as seen inside the API container. |
+| `GLASSHAUS_UPGRADE_DIR` | `/upgrade` | The request inbox as seen inside the API container. |
+| `GLASSHAUS_UPGRADE_STATUS_DIR` | `/upgrade-status` | The helper's read-only status folder as seen inside the API container. |
 | `PROMETHEUS_MULTIPROC_DIR` | `/tmp/prometheus` | Shares `/metrics` counters between API processes. |
 | `WEB_CONCURRENCY` | `GLASSHAUS_API_WORKERS` | API process count read by uvicorn. |
 

@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+# Tests for scripts/upgrade-agent.sh against a stub update.sh in a scratch copy. Needs root (the agent
+# does): sudo scripts/tests/upgrade-agent.test.sh
+# shellcheck disable=SC2016  # the check expressions are evaluated later, on purpose
+set -uo pipefail
+SRC="$(cd "$(dirname "$0")/../.." && pwd)"
+[[ "$(id -u)" == 0 ]] || { echo "run as root"; exit 2; }
+
+T="$(mktemp -d)"
+trap 'rm -rf "$T"' EXIT
+mkdir -p "$T/scripts"
+cp "$SRC/scripts/lib.sh" "$SRC/scripts/upgrade-agent.sh" "$T/scripts/"
+printf 'GLASSHAUS_VERSION=0.31.0\nGLASSHAUS_UPGRADE_ARGS=\n' > "$T/.env"
+cat > "$T/update.sh" <<'STUB'
+#!/usr/bin/env bash
+echo "$*" >> "$(dirname "$0")/calls.log"
+echo "stub update running"
+[[ -f "$(dirname "$0")/fail" ]] && exit 1
+sed -i "s/^GLASSHAUS_VERSION=.*/GLASSHAUS_VERSION=$2/" "$(dirname "$0")/.env"
+STUB
+chmod +x "$T/update.sh" "$T/scripts/upgrade-agent.sh"
+
+AGENT="$T/scripts/upgrade-agent.sh"
+INBOX="$T/upgrade" STATUS="$T/upgrade-status"
+fails=0
+check() { if eval "$2"; then echo "ok   $1"; else echo "FAIL $1"; fails=$((fails + 1)); fi; }
+request() {  # request VERSION [BY] -> the exact body the app writes (Python json.dumps defaults)
+  printf '{"id": "%s", "version": "%s", "requested_by": %s, "requested_at": "2026-12-12T10:00:00.123456+00:00"}' \
+    "$(cat /proc/sys/kernel/random/uuid)" "$1" "${2:-null}" > "$INBOX/request.json"
+}
+calls() { cat "$T/calls.log" 2>/dev/null || true; }
+state() { sed -n 's/.*"state": "\([a-z]*\)".*/\1/p' "$STATUS/status.json"; }
+
+"$AGENT" >/dev/null 2>&1
+check "heartbeat is written to the status folder" '[[ -f "$STATUS/agent.json" ]]'
+check "inbox is writable by the app, status is not" '[[ "$(stat -c %a "$INBOX")" == 770 && "$(stat -c %a "$STATUS")" == 755 ]]'
+check "state folder is private" '[[ "$(stat -c %a "$T/.state")" == 700 ]]'
+
+# The exact bytes the app writes (updates.request_upgrade uses json.dumps), including a non-ASCII address.
+python3 - "$INBOX/request.json" <<'PY'
+import json, sys, uuid
+body = {"id": str(uuid.uuid4()), "version": "0.32.0", "requested_by": "zo\u00eb@example.com",
+        "requested_at": "2026-12-12T10:00:00.123456+00:00"}
+open(sys.argv[1], "w").write(json.dumps(body))
+PY
+"$AGENT" >/dev/null 2>&1
+check "a valid request runs update.sh --version" '[[ "$(calls)" == "--version 0.32.0" ]]'
+check "the request is consumed" '[[ ! -e "$INBOX/request.json" ]]'
+check "status says succeeded" '[[ "$(state)" == succeeded ]]'
+check "the log is in the status folder" 'grep -q "stub update running" "$STATUS/upgrade.log"'
+check "history has one entry" '[[ "$(wc -l < "$STATUS/history.jsonl")" == 1 ]]'
+
+: > "$T/calls.log"
+printf '{"id": "x"}' > "$T/outside.json"
+ln -s "$T/outside.json" "$INBOX/request.json"
+"$AGENT" >/dev/null 2>&1
+check "a symlinked request is ignored and removed" '[[ -z "$(calls)" && ! -e "$INBOX/request.json" && -f "$T/outside.json" ]]'
+
+head -c 4000 /dev/zero | tr '\0' 'a' > "$INBOX/request.json"
+"$AGENT" >/dev/null 2>&1
+check "an oversized request is ignored" '[[ -z "$(calls)" && ! -e "$INBOX/request.json" ]]'
+
+request 0.33.0 'null' && sed -i 's/}$/, "extra": "x"}/' "$INBOX/request.json"
+"$AGENT" >/dev/null 2>&1
+check "a request with extra fields is ignored" '[[ -z "$(calls)" ]]'
+
+request '0.33.0; rm -rf /' 'null'
+"$AGENT" >/dev/null 2>&1
+check "a bad version is ignored" '[[ -z "$(calls)" ]]'
+
+request 0.32.0
+"$AGENT" >/dev/null 2>&1
+check "an equal version is refused" '[[ -z "$(calls)" && "$(state)" == failed ]] && grep -q Refused "$STATUS/status.json"'
+
+request 0.31.5
+"$AGENT" >/dev/null 2>&1
+check "a downgrade is refused" '[[ -z "$(calls)" && "$(state)" == failed ]]'
+
+printf 'GLASSHAUS_VERSION=0.32.0\nGLASSHAUS_UPGRADE_ARGS=--pull --evil --build $(touch %s/pwned)\n' "$T" > "$T/.env"
+request 0.33.0
+"$AGENT" >/dev/null 2>&1
+check "only allowed GLASSHAUS_UPGRADE_ARGS reach update.sh" '[[ "$(calls)" == "--version 0.33.0 --pull --build" && ! -e "$T/pwned" ]]'
+
+touch "$T/fail"; : > "$T/calls.log"
+request 0.34.0
+"$AGENT" >/dev/null 2>&1
+check "a failing update is reported as failed" '[[ "$(state)" == failed ]]'
+
+echo
+if (( fails )); then echo "$fails check(s) failed"; exit 1; fi
+echo "all checks passed"

@@ -192,3 +192,37 @@ def test_stale_requests_and_runs_stop_blocking_upgrades(
     # A heartbeat from the future is not a live helper.
     (tmp_path / "agent.json").write_text(json.dumps({"last_seen": (now + timedelta(hours=2)).isoformat()}))
     assert not updates._helper(now).connected
+
+
+def test_status_comes_from_the_read_only_folder_once_the_agent_uses_it(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    inbox, status = tmp_path / "upgrade", tmp_path / "upgrade-status"
+    inbox.mkdir()
+    status.mkdir()
+    monkeypatch.setattr(get_settings(), "upgrade_dir", str(inbox))
+    monkeypatch.setattr(get_settings(), "upgrade_status_dir", str(status))
+    now = datetime.now(UTC)
+
+    # Until the agent has written there, the single shared folder is still read (older installs).
+    _helper(inbox)
+    (inbox / "status.json").write_text(json.dumps({"id": "old", "state": "succeeded"}))
+    assert updates._helper(now).connected
+    legacy = updates._upgrade(now)
+    assert legacy is not None and legacy.id == "old"
+
+    # Then the status folder wins, and whatever the app could write in the inbox is ignored.
+    _helper(status)
+    (status / "status.json").write_text(json.dumps({"id": "new", "state": "failed", "message": "Refused"}))
+    (status / "upgrade.log").write_text("==> from the agent\n")
+    (inbox / "upgrade.log").write_text("planted\n")
+    state = updates._upgrade(now)
+    assert state is not None and state.id == "new" and state.message == "Refused"
+    assert updates._log_tail() == "==> from the agent\n"
+
+    # A request still comes from the inbox.
+    (inbox / "request.json").write_text(
+        json.dumps({"id": "r2", "version": "99.0.0", "requested_at": now.isoformat(), "requested_by": None})
+    )
+    pending = updates._upgrade(now)
+    assert pending is not None and pending.state == "requested"

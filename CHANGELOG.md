@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.32.0] - 2026-12-12
+
+### Added
+- `update.sh` upgrades to a release tag and verifies the Sigstore signature and build revision of the release images before changing anything. It falls back to a source build with a warning (`--pull` refuses to, `--build` skips the registry, `GLASSHAUS_VERIFY=0` opts out).
+- `update.sh --rollback` returns to the previous release and restores the pre-update database backup; the previous release is recorded in `.state/deployed.env`. Updates are logged to `.state/update.log`.
+- `setup.sh` uses the verified release images when the checkout is exactly a release tag, and builds otherwise (`--pull`, `--build`).
+- The upgrade helper creates and migrates its own TrueNAS cron job through `midclt`, so it survives OS updates. `--status` shows what it is doing.
+
+### Changed
+- Upgrades started in the app use three folders: a request inbox the app can write, a status folder it can only read (`upgrade-status/`), and root-only state (`.state/`). Existing installs keep working until the helper first writes the new folder.
+- The helper accepts only an exact request file, refuses links, oversized files and downgrades, and runs `update.sh --version` for the requested release.
+- `GLASSHAUS_UPGRADE_ARGS` also accepts `--build`.
+- CI runs the upgrade helper's tests.
+
 ## [0.31.0] - 2026-12-12
 
 ### Added
@@ -1025,7 +1039,8 @@ Phase 0 — scaffold.
   smoke test, dependency/filesystem/image scanning and multi-arch image publishing on tags.
 - Dark mode, skip link and version display in the web shell.
 
-[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.31.0...HEAD
+[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.32.0...HEAD
+[0.32.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.31.0...v0.32.0
 [0.31.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.30.1...v0.31.0
 [0.30.1]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.30.0...v0.30.1
 [0.30.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.29.1...v0.30.0

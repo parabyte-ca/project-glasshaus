@@ -101,6 +101,9 @@ class Settings(BaseSettings):
     # upgrade folder shared with the host helper (scripts/upgrade-agent.sh), upgrades from Admin.
     update_check: bool = True
     upgrade_dir: str = ""
+    # Where the host upgrade agent writes status and logs (mounted read-only); empty or not yet used
+    # means the single shared folder above, as older installs have.
+    upgrade_status_dir: str = ""
     backup_interval_hours: int = 24
     backup_drill_days: int = 7
 
