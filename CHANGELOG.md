@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.34.1] - 2026-12-12
+
+### Fixed
+- The Notifications button now takes its accessible name from its visible text ("Notifications 2 unread") instead of a separate label, so newer accessibility checkers (WCAG 2.5.3, Label in Name) accept it.
+
 ## [0.34.0] - 2026-12-12
 
 ### Changed
@@ -1059,7 +1064,8 @@ Phase 0 — scaffold.
   smoke test, dependency/filesystem/image scanning and multi-arch image publishing on tags.
 - Dark mode, skip link and version display in the web shell.
 
-[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.34.0...HEAD
+[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.34.1...HEAD
+[0.34.1]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.34.0...v0.34.1
 [0.34.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.33.0...v0.34.0
 [0.33.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.32.1...v0.33.0
 [0.32.1]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.32.0...v0.32.1
