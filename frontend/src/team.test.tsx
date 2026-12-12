@@ -90,7 +90,7 @@ describe('My team', () => {
     await userEvent.click(screen.getByRole('checkbox', { name: /Include everyone below me/ }));
     expect(calls.some((c) => c.url.includes('everyone=true'))).toBe(true);
 
-    await userEvent.click(await screen.findByRole('button', { name: "See Grace Hopper's tasks" }));
+    await userEvent.click(await screen.findByRole('button', { name: 'See tasks: Grace Hopper' }));
     const dialog = await screen.findByRole('dialog', { name: /Grace Hopper: open work/ });
     expect(await within(dialog).findByRole('link', { name: 'Fix login' })).toHaveAttribute(
       'href',

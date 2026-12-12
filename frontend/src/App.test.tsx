@@ -827,7 +827,7 @@ describe('administration', () => {
       },
     ]);
     renderAt('/admin');
-    expect(await screen.findByRole('link', { name: 'Download Lin’s data' })).toHaveAttribute(
+    expect(await screen.findByRole('link', { name: 'Download data: Lin' })).toHaveAttribute(
       'href',
       '/api/v1/admin/users/u2/export',
     );

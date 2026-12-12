@@ -142,7 +142,7 @@ export function ChannelPosts({ integration }: { integration: Integration }) {
                 </td>
                 <td className={`${td} whitespace-nowrap`}>
                   <GhostButton
-                    aria-label={`Post ${p.title} now`}
+                    aria-label={`Post now: ${p.title}`}
                     onClick={() => send.mutate(p.id)}
                     disabled={send.isPending}
                   >
