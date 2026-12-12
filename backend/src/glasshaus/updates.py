@@ -78,6 +78,10 @@ class UpgradeState(Schema):
         None, description="The phase update.sh is in (or was in when it stopped)."
     )
     step_at: datetime | None = Field(None, description="When that phase began.")
+    mode: Literal["pull", "build"] | None = Field(
+        None,
+        description="How a finished upgrade was installed: GitHub's signed images, or built on this server.",
+    )
 
 
 class HistoryItem(Schema):
@@ -86,6 +90,9 @@ class HistoryItem(Schema):
     to_version: str | None = None
     at: datetime | None = None
     seconds: int | None = Field(None, description="How long the upgrade took, when the helper recorded it.")
+    mode: Literal["pull", "build"] | None = Field(
+        None, description="Signed images from GitHub, or built on this server."
+    )
 
 
 class Helper(Schema):
@@ -309,6 +316,8 @@ def _upgrade(now: datetime) -> UpgradeState | None:
         state.message = "The upgrade helper stopped reporting. See the log, and check the server."
     if status.get("step") in STEPS:  # where a finished upgrade got to
         state.step = status["step"]
+    if status.get("mode") in ("pull", "build"):
+        state.mode = status["mode"]
     if state.state == "running":
         progress = _read_json(status_folder / "progress.json") or {}
         if progress.get("step") in STEPS and progress.get("id", state.id) == state.id:
@@ -345,6 +354,7 @@ def _history() -> list[HistoryItem]:
                 to_version=_text(row.get("to"), 32),
                 at=_when(row.get("at")),
                 seconds=seconds if isinstance(seconds, int) and 0 < seconds < 86_400 else None,
+                mode=row["mode"] if row.get("mode") in ("pull", "build") else None,
             )
         )
         if len(items) == HISTORY_SHOWN:

@@ -153,6 +153,12 @@ export function Updates() {
               <p className="text-sm text-slate-700 dark:text-slate-300">
                 {s.upgrade.from_version} → {s.upgrade.to_version}
                 {elapsed !== null && `, took ${formatDuration(elapsed)}`}
+                {s.upgrade.mode === 'build' && (
+                  <>
+                    {' '}
+                    <Badge tone="amber">Built on this server</Badge>
+                  </>
+                )}
               </p>
               <UpgradeSteps upgrade={s.upgrade} />
               {s.upgrade.to_version && s.upgrade.to_version !== __APP_VERSION__ && (
@@ -253,6 +259,7 @@ export function Updates() {
                     <Badge tone={h.state === 'succeeded' ? 'green' : 'red'}>
                       {h.state === 'succeeded' ? 'Succeeded' : 'Failed'}
                     </Badge>
+                    {h.mode === 'build' && <Badge tone="amber">Built on this server</Badge>}
                     <span className="font-medium">
                       {h.from_version} → {h.to_version}
                     </span>

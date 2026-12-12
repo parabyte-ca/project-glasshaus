@@ -49,12 +49,12 @@ body = {"id": str(uuid.uuid4()), "version": "0.32.0", "requested_by": "zo\u00eb@
 open(sys.argv[1], "w").write(json.dumps(body))
 PY
 "$AGENT" >/dev/null 2>&1
-check "a valid request runs update.sh --version" '[[ "$(calls)" == "--version 0.32.0" ]]'
+check "a valid request runs update.sh --version" '[[ "$(calls)" == "--version 0.32.0 --pull" ]]'
 check "the request is consumed" '[[ ! -e "$INBOX/request.json" ]]'
 check "status says succeeded" '[[ "$(state)" == succeeded ]]'
 check "the log is in the status folder" 'grep -q "stub update running" "$STATUS/upgrade.log"'
 check "history has one entry" '[[ "$(wc -l < "$STATUS/history.jsonl")" == 1 ]]'
-check "history records how long it took" 'grep -qE "\"seconds\": [0-9]+\}" "$STATUS/history.jsonl"'
+check "history records how long it took" 'grep -qE "\"seconds\": [0-9]+, " "$STATUS/history.jsonl"'
 check "update.sh could report a step while running" 'grep -q "\"step\": \"backup\"" "$T/progress.seen"'
 check "the last step is kept in the final status" 'grep -q "\"step\": \"backup\"" "$STATUS/status.json"'
 check "the step file is gone once it finishes" '[[ ! -e "$STATUS/progress.json" ]]'
@@ -90,8 +90,25 @@ request 0.33.0
 "$AGENT" >/dev/null 2>&1
 check "only allowed GLASSHAUS_UPGRADE_ARGS reach update.sh" '[[ "$(calls)" == "--version 0.33.0 --pull --build" && ! -e "$T/pwned" ]]'
 
-touch "$T/fail"; : > "$T/calls.log"
+printf 'GLASSHAUS_VERSION=0.33.0\nGLASSHAUS_UPGRADE_ARGS=--build\n' > "$T/.env"
+: > "$T/calls.log"
 request 0.34.0
+"$AGENT" >/dev/null 2>&1
+check "--build in GLASSHAUS_UPGRADE_ARGS is honoured and --pull is not added" '[[ "$(calls)" == "--version 0.34.0 --build" ]]'
+
+printf 'GLASSHAUS_VERSION=0.34.0\nGLASSHAUS_UPGRADE_ARGS=--skip-preflight\n' > "$T/.env"
+request 0.35.0
+: > "$T/calls.log"
+"$AGENT" >/dev/null 2>&1
+check "--pull is added when only other options are set" '[[ "$(calls)" == "--version 0.35.0 --skip-preflight --pull" ]]'
+
+mkdir -p "$T/.state" && printf 'current_mode=build\n' > "$T/.state/deployed.env"
+request 0.36.0
+"$AGENT" >/dev/null 2>&1
+check "how the upgrade was installed is recorded" 'grep -q "\"mode\": \"build\"" "$STATUS/status.json" && tail -n 1 "$STATUS/history.jsonl" | grep -q "\"mode\": \"build\""'
+
+touch "$T/fail"; : > "$T/calls.log"
+request 0.37.0
 "$AGENT" >/dev/null 2>&1
 check "a failing update is reported as failed" '[[ "$(state)" == failed ]]'
 
