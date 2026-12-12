@@ -226,3 +226,46 @@ def test_status_comes_from_the_read_only_folder_once_the_agent_uses_it(
     )
     pending = updates._upgrade(now)
     assert pending is not None and pending.state == "requested"
+
+
+def test_progress_history_and_estimate_come_from_the_status_folder(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(get_settings(), "upgrade_dir", str(tmp_path))
+    monkeypatch.setattr(get_settings(), "upgrade_status_dir", None)
+    now = datetime.now(UTC)
+    started = now.isoformat()
+
+    # While running, the phase comes from progress.json; an unknown phase or another run's file is ignored.
+    (tmp_path / "status.json").write_text(json.dumps({"id": "r1", "state": "running", "started_at": started}))
+    (tmp_path / "progress.json").write_text(json.dumps({"id": "r1", "step": "backup", "at": started}))
+    running = updates._upgrade(now)
+    assert running is not None and running.step == "backup" and running.step_at is not None
+    (tmp_path / "progress.json").write_text(json.dumps({"id": "r1", "step": "rm -rf /", "at": started}))
+    running = updates._upgrade(now)
+    assert running is not None and running.step is None
+    (tmp_path / "progress.json").write_text(json.dumps({"id": "older", "step": "health", "at": started}))
+    running = updates._upgrade(now)
+    assert running is not None and running.step is None
+
+    # A finished upgrade keeps the phase it reached.
+    (tmp_path / "status.json").write_text(json.dumps({"id": "r1", "state": "failed", "step": "test"}))
+    failed = updates._upgrade(now)
+    assert failed is not None and failed.step == "test"
+
+    # History is newest first, tolerates a cut first line and junk, and drives the estimate.
+    rows = [
+        '{"id": "cut", "state": "succ',
+        json.dumps({"state": "succeeded", "from": "0.1.0", "to": "0.2.0", "at": started, "seconds": 100}),
+        "not json",
+        json.dumps({"state": "failed", "from": "0.2.0", "to": "0.3.0", "at": started, "seconds": 40}),
+        json.dumps({"state": "succeeded", "from": "0.2.0", "to": "0.3.0", "at": started, "seconds": 200}),
+        json.dumps({"state": "succeeded", "from": "0.3.0", "to": "0.4.0", "at": started}),
+        json.dumps({"state": "succeeded", "from": "0.3.0", "to": "0.4.0", "at": started, "seconds": 10**9}),
+    ]
+    (tmp_path / "history.jsonl").write_text("\n".join(rows) + "\n")
+    history = updates._history()
+    assert [h.to_version for h in history] == ["0.4.0", "0.4.0", "0.3.0", "0.3.0", "0.2.0"]
+    assert [h.seconds for h in history] == [None, None, 200, 40, 100]
+    assert updates._estimate(history) == 150  # the two good successful runs: (200 + 100) / 2
+    assert updates._estimate([]) is None

@@ -58,6 +58,7 @@ main() {
   local prev_rev="$GLASSHAUS_PREV_REV" commit=""
 
   # 2. Resolve the release tag, verify its images, then (and only then) move the checkout.
+  progress download
   if [[ "$have_git" == 1 ]]; then
     info "Fetching releases"
     if ! git diff --quiet || ! git diff --cached --quiet; then
@@ -104,6 +105,7 @@ main() {
 
   # 3. Back up before touching anything that matters.
   local backup
+  progress backup
   info "Backing up database"
   compose up -d postgres >/dev/null
   wait_healthy 60 postgres || die "postgres is not healthy; aborting before any change"
@@ -112,6 +114,7 @@ main() {
 
   db_touched=0  # set once the new release may have migrated the database
   rollback() {
+    progress rollback
     warn "update failed; rolling back to ${prev_version}"
     set_env GLASSHAUS_VERSION "$prev_version"
     set_env GLASSHAUS_BUILD_SHA "$prev_sha"
@@ -139,6 +142,7 @@ main() {
   ensure_upgrade_dir  # 0.26: upgrades from Admin > Updates; 0.32: separate status and state folders
 
   if [[ "$preflight" == 1 ]]; then
+    progress test
     if ! preflight_check "$backup"; then
       set_env GLASSHAUS_VERSION "$prev_version"
       set_env GLASSHAUS_BUILD_SHA "$prev_sha"
@@ -147,9 +151,11 @@ main() {
     ok "pre-flight: ${target} migrated a copy of the database and started cleanly"
   fi
 
+  progress upgrade
   info "Applying migrations and restarting"
   db_touched=1
   compose up -d --remove-orphans || { compose logs --tail 50 migrate; rollback; }
+  progress health
   wait_healthy 180 api worker mcp web || { compose logs --tail 50 migrate api; rollback; }
   rm -f "$GLASSHAUS_ROLLBACK_COMPOSE"
 

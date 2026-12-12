@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.35.0] - 2026-12-12
+
+### Changed
+- **Admin → Updates** is clearer. This server and the latest release are two cards with an "Update available" or "Up to date" badge. While an upgrade runs, the page shows a progress bar and five steps (download and verify, back up, try on a copy, upgrade, health check), each marked done, in progress, waiting or stopped, with a running timer and how long upgrades usually take here (from the last three). A finished upgrade shows what happened and how long it took; a failed one says which step it stopped at and whether anything changed. Past upgrades are listed under "Upgrade history".
+- Owners and admins see a slim progress strip under the header on every page while an upgrade runs, and a "Reload to use it" link once it has finished.
+
+### Upgrade note
+- The step display needs the updated upgrade helper. After upgrading to 0.35.0, run `sudo ./scripts/upgrade-agent.sh --install` once more; until then upgrades still work, but show a progress bar without steps. History starts filling in from the first upgrade after that.
+
 ## [0.34.1] - 2026-12-12
 
 ### Fixed
@@ -1064,7 +1073,8 @@ Phase 0 — scaffold.
   smoke test, dependency/filesystem/image scanning and multi-arch image publishing on tags.
 - Dark mode, skip link and version display in the web shell.
 
-[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.34.1...HEAD
+[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.35.0...HEAD
+[0.35.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.34.1...v0.35.0
 [0.34.1]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.34.0...v0.34.1
 [0.34.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.33.0...v0.34.0
 [0.33.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.32.1...v0.33.0

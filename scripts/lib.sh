@@ -8,6 +8,17 @@ APP_SERVICES=(api worker mcp web)
 
 if [[ -t 1 ]]; then C_INFO=$'\e[36m'; C_OK=$'\e[32m'; C_WARN=$'\e[33m'; C_ERR=$'\e[31m'; C_END=$'\e[0m'
 else C_INFO=; C_OK=; C_WARN=; C_ERR=; C_END=; fi
+# progress STEP: tell the upgrade helper which phase this is (download|backup|test|upgrade|health|rollback), so
+# Admin > Updates can show it. Only active when the helper sets GLASSHAUS_PROGRESS_FILE; never fails the update.
+progress() {
+  local file="${GLASSHAUS_PROGRESS_FILE:-}" tmp
+  [[ -n "$file" && -d "$(dirname "$file")" ]] || return 0
+  tmp="$(mktemp "$file.XXXXXX" 2>/dev/null)" || return 0
+  printf '{"id": "%s", "step": "%s", "at": "%s"}\n' "${GLASSHAUS_PROGRESS_ID:-}" "$1" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$tmp"
+  if chmod 0644 "$tmp"; then mv -f "$tmp" "$file"; else rm -f "$tmp"; fi
+  return 0
+}
+
 info() { printf '%s==>%s %s\n' "$C_INFO" "$C_END" "$*"; }
 ok()   { printf '%s ok%s %s\n' "$C_OK" "$C_END" "$*"; }
 warn() { printf '%swarn%s %s\n' "$C_WARN" "$C_END" "$*" >&2; }

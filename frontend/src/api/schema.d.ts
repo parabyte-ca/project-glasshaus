@@ -4669,6 +4669,25 @@ export interface components {
        */
       every_minutes: number;
     };
+    /** HistoryItem */
+    HistoryItem: {
+      /**
+       * State
+       * @enum {string}
+       */
+      state: 'succeeded' | 'failed';
+      /** From Version */
+      from_version: string | null;
+      /** To Version */
+      to_version: string | null;
+      /** At */
+      at: string | null;
+      /**
+       * Seconds
+       * @description How long the upgrade took, when the helper recorded it.
+       */
+      seconds: number | null;
+    };
     /** ImportProblem */
     ImportProblem: {
       /** Row */
@@ -8217,6 +8236,16 @@ export interface components {
        * @description The end of the last upgrade's log (owners only).
        */
       log: string | null;
+      /**
+       * History
+       * @description Recent upgrades, newest first.
+       */
+      history: components['schemas']['HistoryItem'][];
+      /**
+       * Estimate Seconds
+       * @description About how long an upgrade takes, from the last few that succeeded.
+       */
+      estimate_seconds: number | null;
     };
     /** UpgradeRequest */
     UpgradeRequest: {
@@ -8249,6 +8278,16 @@ export interface components {
       finished_at: string | null;
       /** Message */
       message: string | null;
+      /**
+       * Step
+       * @description The phase update.sh is in (or was in when it stopped).
+       */
+      step: ('download' | 'backup' | 'test' | 'upgrade' | 'health' | 'rollback') | null;
+      /**
+       * Step At
+       * @description When that phase began.
+       */
+      step_at: string | null;
     };
     /** UserCreate */
     UserCreate: {
