@@ -6,7 +6,7 @@ try {
     mode === 'dark' || (mode !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.classList.toggle('dark', dark);
   const palette = localStorage.getItem('glasshaus.palette');
-  if (palette && ['ocean', 'forest', 'rose', 'graphite'].includes(palette)) {
+  if (palette && ['ocean', 'forest', 'rose', 'gold', 'slate', 'graphite'].includes(palette)) {
     document.documentElement.dataset.palette = palette;
   }
 } catch {

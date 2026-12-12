@@ -2,7 +2,7 @@
 
 > Self-hosted project management with first-class AI and MCP extensibility.
 
-![Version](https://img.shields.io/badge/version-0.32.1-blue)
+![Version](https://img.shields.io/badge/version-0.33.0-blue)
 
 > Formerly Project Glasshaus. Commands, settings, image names and API paths still use `glasshaus` for now (see [Update](#update)).
 
@@ -220,7 +220,7 @@ only in projects they can open (counts elsewhere); admins can widen it. See [doc
   [docs/mobile.md](docs/mobile.md).
 - Board cards move with **Alt+arrow keys** or their **Move** menu; filters and search live in the address,
   so a filtered view can be bookmarked or shared.
-- Light, dark or system mode, and five colour palettes (LANTIX violet and gold by default, Ocean, Forest,
+- Light, dark or system mode, and seven colour palettes (LANTIX violet and gold by default, Gold, Slate, Ocean, Forest,
   Rose, Graphite), chosen under Account, Appearance and saved in the browser. Colours are defined once in
   `frontend/src/index.css`; every palette keeps text at 4.5:1 contrast or better.
 

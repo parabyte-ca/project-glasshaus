@@ -10,6 +10,8 @@ export const PALETTES = [
   { id: 'ocean', label: 'Ocean', swatch: '#1a6cae' },
   { id: 'forest', label: 'Forest', swatch: '#047857' },
   { id: 'rose', label: 'Rose', swatch: '#be123c' },
+  { id: 'gold', label: 'Gold', swatch: '#a8883a' },
+  { id: 'slate', label: 'Slate', swatch: '#666571' },
   { id: 'graphite', label: 'Graphite', swatch: '#404040' },
 ] as const;
 export type PaletteId = (typeof PALETTES)[number]['id'];
