@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.36.0] - 2026-12-12
+
+### Changed
+- **Phone navigation:** a tab bar at the bottom of the screen with Home, My tasks, Time and Dashboards, plus **More**, which opens the full menu as a drawer from the left (every section, your projects, Account, Dark mode and Sign out). It closes when you pick something, tap outside it or press Escape. This replaces the Menu button that expanded the whole sidebar above the page, and gives the header more room. Wider screens are unchanged.
+
 ## [0.35.0] - 2026-12-12
 
 ### Changed
@@ -1073,7 +1078,8 @@ Phase 0 — scaffold.
   smoke test, dependency/filesystem/image scanning and multi-arch image publishing on tags.
 - Dark mode, skip link and version display in the web shell.
 
-[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.35.0...HEAD
+[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.36.0...HEAD
+[0.36.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.35.0...v0.36.0
 [0.35.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.34.1...v0.35.0
 [0.34.1]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.34.0...v0.34.1
 [0.34.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.33.0...v0.34.0

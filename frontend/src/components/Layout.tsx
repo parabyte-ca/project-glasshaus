@@ -7,6 +7,7 @@ import { useAuth } from '../auth/useAuth';
 import { useOnline } from '../lib/offline';
 import { useLiveUpdates } from '../lib/realtime';
 import { SHORTCUTS, useShortcuts } from '../lib/shortcuts';
+import { BottomNav } from './BottomNav';
 import { UpgradeStrip } from './admin/UpgradeStrip';
 import { NotificationsBell } from './NotificationsBell';
 import { OnboardingChecklist } from './onboarding/OnboardingChecklist';
@@ -52,9 +53,18 @@ export function Layout() {
     setMenuOpen(false);
   }
   useFocusOnNavigation(pathname);
+  const closeMenu = useRef<HTMLButtonElement>(null);
+  // Phones: Escape closes the drawer, and focus moves into it when it opens.
+  useEffect(() => {
+    if (!menuOpen) return;
+    closeMenu.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col max-md:pb-[calc(3.75rem+env(safe-area-inset-bottom))]">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded focus:bg-sky-700 focus:px-3 focus:py-2 focus:text-white"
@@ -63,14 +73,6 @@ export function Layout() {
       </a>
       <header className="flex items-center justify-between gap-2 border-b border-slate-200 px-3 py-2 sm:gap-4 sm:px-4 sm:py-3 dark:border-slate-800">
         <div className="flex min-w-0 items-center gap-2">
-          <GhostButton
-            className="md:hidden"
-            aria-expanded={menuOpen}
-            aria-controls="main-nav"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            Menu
-          </GhostButton>
           <Link to="/" aria-label="LANTIX Projex home" className="min-w-0 text-lg">
             <LantixLogo />
           </Link>
@@ -92,7 +94,9 @@ export function Layout() {
           </Link>
           <TimerIndicator />
           <NotificationsBell />
-          <ThemeToggle />
+          <span className="hidden sm:inline">
+            <ThemeToggle />
+          </span>
           <GhostButton onClick={logout} className="hidden sm:inline-block">
             Sign out
           </GhostButton>
@@ -100,11 +104,26 @@ export function Layout() {
       </header>
       <UpgradeStrip enabled={user.org_role === 'owner' || user.org_role === 'admin'} />
       <div className="flex flex-1 flex-col md:flex-row">
+        {menuOpen && (
+          <div
+            className="fixed inset-0 z-40 bg-slate-900/40 md:hidden"
+            aria-hidden="true"
+            onClick={() => setMenuOpen(false)}
+          />
+        )}
         <nav
           id="main-nav"
           aria-label="Main"
-          className={`${menuOpen ? 'block' : 'hidden'} border-b border-slate-200 p-4 md:block md:w-60 md:border-r md:border-b-0 dark:border-slate-800`}
+          // Phones: a drawer from the left, opened by "More" in the tab bar. Wider screens: a fixed column.
+          className={`fixed top-0 left-0 z-50 h-dvh w-72 max-w-[85vw] overflow-y-auto border-r border-slate-200 bg-white p-4 transition-[transform,visibility] duration-200 motion-reduce:transition-none md:static md:z-auto md:block md:h-auto md:w-60 md:max-w-none md:overflow-visible md:bg-transparent dark:border-slate-800 dark:bg-slate-950 md:dark:bg-transparent ${menuOpen ? '' : 'max-md:invisible max-md:-translate-x-full'}`}
+          style={{ paddingTop: 'max(1rem, env(safe-area-inset-top))' }}
         >
+          <div className="mb-3 flex items-center justify-between md:hidden">
+            <span className="text-sm font-semibold">Menu</span>
+            <GhostButton ref={closeMenu} onClick={() => setMenuOpen(false)} aria-label="Close menu">
+              Close
+            </GhostButton>
+          </div>
           <ul className="mb-4 flex flex-col gap-1">
             {[
               ...SECTIONS.slice(0, 2),
@@ -153,7 +172,10 @@ export function Layout() {
             >
               Account ({user.name})
             </Link>
-            <GhostButton onClick={logout}>Sign out</GhostButton>
+            <div className="flex items-center justify-between gap-2">
+              <ThemeToggle labelled />
+              <GhostButton onClick={logout}>Sign out</GhostButton>
+            </div>
           </div>
         </nav>
         <main id="main" className="min-w-0 flex-1 p-4 md:p-6">
@@ -169,6 +191,7 @@ export function Layout() {
           <Outlet />
         </main>
       </div>
+      <BottomNav menuOpen={menuOpen} onMore={() => setMenuOpen((o) => !o)} />
       <Suspense fallback={null}>
         {overlay === 'palette' && <CommandPalette onClose={closeOverlay} onHelp={openHelp} />}
         {overlay === 'help' && <ShortcutHelp onClose={closeOverlay} shortcuts={SHORTCUTS} />}

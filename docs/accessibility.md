@@ -43,8 +43,9 @@ Automated tools find roughly a third of issues. Before a release, also check by 
   `aria-describedby`).
 - Date fields save when you leave them or press Enter (Escape restores the saved date), so partly
   typed dates are never stored.
-- On phones the navigation sits behind a **Menu** button (`aria-expanded`) instead of above every page,
-  and buttons and menu links are at least 44 px tall. Wide tables scroll inside a labelled region.
+- On phones a tab bar (Home, My tasks, Time, Dashboards) sits at the bottom, and its **More** button
+  (`aria-expanded`) opens the full menu as a drawer: focus moves into it, Escape closes it, and it is hidden
+  from assistive technology while closed. Buttons and menu links are at least 44 px tall. Wide tables scroll inside a labelled region.
 - Board cards move with Alt+arrow keys or each card's **Move** menu (which also works on touch); focus
   follows the card and the move is announced. Timeline bars move and resize with arrow keys or by
   dragging on touch screens, and each move is announced. On phones the calendar is an agenda list.
