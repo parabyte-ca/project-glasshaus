@@ -31,7 +31,7 @@ export function OnboardingChecklist() {
         type="button"
         aria-expanded="false"
         onClick={() => update({ checklist: 'open' })}
-        className="fixed right-4 bottom-4 z-30 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium shadow-lg hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-sky-600 dark:border-slate-600 dark:bg-slate-900 dark:hover:bg-slate-800"
+        className="fixed right-4 bottom-20 z-30 md:bottom-4 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium shadow-lg hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-sky-600 dark:border-slate-600 dark:bg-slate-900 dark:hover:bg-slate-800"
       >
         Getting started · {done}/{total}
       </button>
@@ -41,7 +41,7 @@ export function OnboardingChecklist() {
   return (
     <section
       aria-labelledby={headingId}
-      className="fixed right-4 bottom-4 z-30 flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-3 rounded-lg border border-slate-200 bg-white p-4 text-sm shadow-xl dark:border-slate-700 dark:bg-slate-900"
+      className="fixed right-4 bottom-20 z-30 md:bottom-4 flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-3 rounded-lg border border-slate-200 bg-white p-4 text-sm shadow-xl dark:border-slate-700 dark:bg-slate-900"
     >
       <div className="flex items-center justify-between gap-2">
         <h2 id={headingId} className="font-semibold">

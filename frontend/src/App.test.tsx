@@ -1009,11 +1009,37 @@ describe('single sign-on', () => {
   });
 });
 
+describe('phone navigation', () => {
+  it('has a tab bar with four sections and a More button that opens and closes the menu', async () => {
+    mockApi([...baseRoutes, signedIn]);
+    renderAt('/my');
+    const tabs = await screen.findByRole('navigation', { name: 'Quick links' });
+    expect(
+      within(tabs)
+        .getAllByRole('link')
+        .map((a) => a.textContent),
+    ).toEqual(['Home', 'My tasks', 'Time', 'Dashboards']);
+    expect(within(tabs).getByRole('link', { name: 'My tasks' })).toHaveAttribute('aria-current', 'page');
+    const more = within(tabs).getByRole('button', { name: 'More' });
+    expect(more).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(more);
+    expect(more).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('button', { name: 'Close menu' })).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    expect(more).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(more);
+    await userEvent.click(
+      within(screen.getByRole('navigation', { name: 'Main' })).getByRole('link', { name: 'Goals' }),
+    );
+    await waitFor(() => expect(more).toHaveAttribute('aria-expanded', 'false'));
+  });
+});
+
 describe('theme', () => {
   it('toggles dark mode', async () => {
     mockApi([...baseRoutes, signedIn]);
     renderAt('/');
-    const button = await screen.findByRole('button', { name: 'Dark mode' });
+    const button = (await screen.findAllByRole('button', { name: 'Dark mode' }))[0]!;
     const before = document.documentElement.classList.contains('dark');
     await userEvent.click(button);
     expect(document.documentElement.classList.contains('dark')).toBe(!before);
