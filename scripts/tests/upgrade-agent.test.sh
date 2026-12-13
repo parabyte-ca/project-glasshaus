@@ -112,6 +112,18 @@ request 0.37.0
 "$AGENT" >/dev/null 2>&1
 check "a failing update is reported as failed" '[[ "$(state)" == failed ]]'
 
+# The release signature must come from this repository's release workflow, under either of its names.
+# shellcheck source=/dev/null
+source "$SRC/scripts/lib.sh"
+id_ok() { printf '%s\n' "$1" | grep -Eq "$(signer_identity_regexp)"; }
+# shellcheck disable=SC2034  # used by the check expressions, which are evaluated later
+W='.github/workflows/release.yml@refs/tags/v0.37.2'
+check "a release signed as project-glasshaus verifies" 'id_ok "https://github.com/parabyte-ca/project-glasshaus/$W"'
+check "a release signed as projex verifies" 'id_ok "https://github.com/parabyte-ca/projex/$W"'
+check "another repository does not verify" '! id_ok "https://github.com/parabyte-ca/other/$W" && ! id_ok "https://github.com/evil/projex/$W"'
+check "a branch or another workflow does not verify" '! id_ok "https://github.com/parabyte-ca/projex/.github/workflows/ci.yml@refs/tags/v0.37.2" && ! id_ok "https://github.com/parabyte-ca/projex/.github/workflows/release.yml@refs/heads/main"'
+check "a look-alike repository name does not verify" '! id_ok "https://github.com/parabyte-ca/projex-evil/$W" && ! id_ok "https://github.com/parabyte-ca/xprojex/$W"'
+
 echo
 if (( fails )); then echo "$fails check(s) failed"; exit 1; fi
 echo "all checks passed"

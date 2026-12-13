@@ -148,14 +148,21 @@ run_cosign() {
   fi
 }
 
+# signer_identity_regexp -> the certificate identity a release signature must carry: this repository's
+# release workflow, for a tag. The repository was renamed project-glasshaus -> projex, and releases are signed
+# under the name the repository had when they were built, so both are accepted. GLASSHAUS_SIGNER_REPO pins one.
+signer_identity_regexp() {
+  local repo="${GLASSHAUS_SIGNER_REPO:-parabyte-ca/(project-glasshaus|projex)}"
+  printf '%s\n' "^https://github.com/${repo}/\\.github/workflows/release\\.yml@refs/tags/v[0-9]+\\.[0-9]+\\.[0-9]+\$"
+}
+
 # verify_release_images VERSION [COMMIT] -> 0 when every release image for VERSION was signed by this
 # repository's release workflow for a tag (and was built from COMMIT, when given).
 verify_release_images() {
-  local version="$1" commit="${2:-}" registry repo identity image digest rev name
+  local version="$1" commit="${2:-}" registry identity image digest rev name
   [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { warn "bad version: $version"; return 1; }
   registry="${GLASSHAUS_REGISTRY:-$(get_env GLASSHAUS_REGISTRY)}"; registry="${registry:-ghcr.io/parabyte-ca}"
-  repo="${GLASSHAUS_SIGNER_REPO:-parabyte-ca/project-glasshaus}"
-  identity="^https://github.com/${repo}/\.github/workflows/release\.yml@refs/tags/v[0-9]+\.[0-9]+\.[0-9]+\$"
+  identity="$(signer_identity_regexp)"
   for name in "${RELEASE_IMAGES[@]}"; do
     image="${registry}/${name}:${version}"
     docker pull -q "$image" >/dev/null 2>&1 || { warn "cannot pull $image"; return 1; }
