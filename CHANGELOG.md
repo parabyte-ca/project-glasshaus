@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.37.2] - 2026-12-13
+
+### Changed
+- Release verification accepts signatures made under either repository name, `project-glasshaus` or `projex`, ahead of the repository rename. Install this release on every server before the repository is renamed; once it is, older versions would refuse to verify new releases. `GLASSHAUS_SIGNER_REPO` still pins a single name.
+
 ## [0.37.1] - 2026-12-12
 
 ### Changed
@@ -1099,7 +1104,8 @@ Phase 0 — scaffold.
   smoke test, dependency/filesystem/image scanning and multi-arch image publishing on tags.
 - Dark mode, skip link and version display in the web shell.
 
-[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.37.1...HEAD
+[Unreleased]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.37.2...HEAD
+[0.37.2]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.37.1...v0.37.2
 [0.37.1]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.37.0...v0.37.1
 [0.37.0]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.36.2...v0.37.0
 [0.36.2]: https://github.com/parabyte-ca/project-glasshaus/compare/v0.36.1...v0.36.2
